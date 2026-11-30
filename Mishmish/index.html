@@ -512,6 +512,9 @@ main{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-le
 .pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .pass-card{display:grid;gap:4px;justify-items:start;text-align:start;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;background:var(--card);border-inline-start:10px solid var(--uc)}
 .pass-card.done{background:var(--good-l)}
+.exam-card.locked,.lx.locked{background:var(--good-l)}
+.en-lock{margin-inline-end:6px}
+.en-done{margin:8px 0 0;font-weight:700;color:var(--good,#1f8a4c)}
 .p-kind{font-size:13px;font-weight:800;color:var(--ink-soft)}
 .p-title{font-size:19px;font-weight:700;line-height:1.25}
 .pass-card small{font-size:14px;color:var(--ink-soft)}
@@ -10019,17 +10022,17 @@ function examHall(){
     ${hallTab === 'exams' ? `
       <h3 class="sec-title">امتحانات كتاب المدرسة ومستر عبد الباري</h3>
       <div class="exam-grid">${EXAMS.map(e => { const u = BOOK.find(x => x.id === e.u), best = S.exams[e.id];
-        return `<button class="exam-card" data-exam="${e.id}" style="--uc:${u.c};--ucl:${u.cl}">
-          <span class="u-badge">${u.n}</span><span class="u-body"><span class="u-title en">${e.title}</span><span class="u-ar">${u.ar}</span>
+        return `<button class="exam-card ${enLocked(e.id) ? 'locked' : ''}" data-exam="${e.id}" style="--uc:${u.c};--ucl:${u.cl}">
+          <span class="u-badge">${u.n}</span><span class="u-body"><span class="u-title en">${enLock(e.id)}${e.title}</span><span class="u-ar">${u.ar}</span>
           <small>${best != null ? `أحسن درجة: <b>${best}%</b> ${gradeOf(best)[1]}` : `${e.secs.length} أسئلة رئيسية · مع كتابة`}</small>${prizeTag(e)}</span></button>`; }).join('')}
-        <button class="exam-card final" data-exam="final" style="--uc:#2B2233;--ucl:#FFF0BF">
-          <span class="u-badge">★</span><span class="u-body"><span class="u-title en">Final Term Exam</span><span class="u-ar">امتحان شامل على الترم كله · أسئلة جديدة كل مرة</span>
+        <button class="exam-card final ${enLocked('final') ? 'locked' : ''}" data-exam="final" style="--uc:#2B2233;--ucl:#FFF0BF">
+          <span class="u-badge">★</span><span class="u-body"><span class="u-title en">${enLock('final')}Final Term Exam</span><span class="u-ar">امتحان شامل على الترم كله · أسئلة جديدة كل مرة</span>
           <small>${S.exams.final != null ? `أحسن درجة: <b>${S.exams.final}%</b> ${gradeOf(S.exams.final)[1]}` : 'من كل الوحدات'}</small></span></button>
       </div>
       <h3 class="sec-title">امتحانات المعاصر <span class="en">El-Moasser</span></h3>
       <div class="exam-grid">${MEXAMS.map(e => { const u = BOOK.find(x => x.id === e.u) || {n:'★', c:'#2B2233', cl:'#FFF0BF', ar:'على المنهج كله'}, best = S.exams[e.id];
-        return `<button class="exam-card" data-exam="${e.id}" style="--uc:${u.c};--ucl:${u.cl}">
-          <span class="u-badge">${u.n}</span><span class="u-body"><span class="u-title en">${e.title.replace('El-Moasser · ', '')}</span><span class="u-ar">المعاصر · ${u.ar}</span>
+        return `<button class="exam-card ${enLocked(e.id) ? 'locked' : ''}" data-exam="${e.id}" style="--uc:${u.c};--ucl:${u.cl}">
+          <span class="u-badge">${u.n}</span><span class="u-body"><span class="u-title en">${enLock(e.id)}${e.title.replace('El-Moasser · ', '')}</span><span class="u-ar">المعاصر · ${u.ar}</span>
           <small>${best != null ? `أحسن درجة: <b>${best}%</b> ${gradeOf(best)[1]}` : `${e.secs.length} أسئلة رئيسية · فيها استماع`}</small>${prizeTag(e)}</span></button>`; }).join('')}
       </div>
       <h3 class="sec-title" id="lxTitle">امتحانات الدروس <span class="en">Lesson Tests</span></h3>
@@ -10037,16 +10040,16 @@ function examHall(){
       <div class="lx-units">${BOOK.map(u => `<div class="lx-unit sticker" style="--uc:${u.c};--ucl:${u.cl}">
         <b class="lx-uh"><span class="u-badge">${u.id === 'st' ? '★' : u.n}</span>${unitLabel(u.id)} <span class="en">${u.en}</span></b>
         <div class="lx-row">${u.lessons.map((l, i) => { const best = S.exams['L:' + l.id];
-          return `<button class="lx" data-lx="${l.id}"><span class="lx-n">${u.id === 'st' ? '📖' : i + 1}</span><span class="lx-t en">${l.en}</span>
+          return `<button class="lx ${enLocked('L:' + l.id) ? 'locked' : ''}" data-lx="${l.id}"><span class="lx-n">${enLocked('L:' + l.id) ? '🔒' : u.id === 'st' ? '📖' : i + 1}</span><span class="lx-t en">${l.en}</span>
             <small>${best != null ? `أحسن درجة ${best}% ${gradeOf(best)[1]}` : 'لسه ماامتحنتيش'}</small>${prizeTag({id: 'L:' + l.id}, true)}</button>`; }).join('')}</div></div>`).join('')}</div>` : units.map(u => `
       <h3 class="sec-title">${unitLabel(u.id)} <span class="en">${u.en}</span></h3>
       <div class="pass-grid">${PASSAGES.filter(p => p.u === u.id).map(p => `<button class="pass-card ${S.pDone[p.id] ? 'done' : ''}" data-pass="${p.id}" style="--uc:${u.c};--ucl:${u.cl}">
-        <span class="p-kind">${p.kind}</span><span class="en p-title">${p.title}</span><small>${p.qs.length} أسئلة${S.pDone[p.id] != null ? ` · ✔ ${S.pDone[p.id]}%` : ''}</small></button>`).join('')}</div>`).join('')}
+        <span class="p-kind">${p.kind}</span><span class="en p-title">${p.title}</span><small>${enLock('P:' + p.id)}${p.qs.length} أسئلة${S.pDone[p.id] != null ? ` · ✔ ${S.pDone[p.id]}%` : ''}</small></button>`).join('')}</div>`).join('')}
   </section>`;
   screenEl.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => { hallTab = b.dataset.ht; examHall(); });
-  screenEl.querySelectorAll('[data-exam]').forEach(b => b.onclick = () => { roundStars = 0; examRun(b.dataset.exam === 'final' ? finalExam() : [...EXAMS, ...MEXAMS].find(e => e.id === b.dataset.exam), examHall); });
-  screenEl.querySelectorAll('[data-pass]').forEach(b => b.onclick = () => { roundStars = 0; examRun(passageExam(PASSAGES.find(p => p.id === b.dataset.pass)), examHall); });
-  screenEl.querySelectorAll('[data-lx]').forEach(b => b.onclick = () => { roundStars = 0; actx(); examRun(lessonExam(b.dataset.lx), examHall); });
+  screenEl.querySelectorAll('[data-exam]').forEach(b => b.onclick = () => enOpen(b.dataset.exam, () => { roundStars = 0; examRun(b.dataset.exam === 'final' ? finalExam() : [...EXAMS, ...MEXAMS].find(e => e.id === b.dataset.exam), examHall); }));
+  screenEl.querySelectorAll('[data-pass]').forEach(b => b.onclick = () => enOpen('P:' + b.dataset.pass, () => { roundStars = 0; examRun(passageExam(PASSAGES.find(p => p.id === b.dataset.pass)), examHall); }));
+  screenEl.querySelectorAll('[data-lx]').forEach(b => b.onclick = () => { actx(); enOpen('L:' + b.dataset.lx, () => { roundStars = 0; examRun(lessonExam(b.dataset.lx), examHall); }); });
 }
 function passageExam(p){
   return {id:p.id, passageId:p.id, title:p.title, isPassage:true, secs:[{en:"Read the text and answer the questions.", ar:"اقري القطعة وجاوبي", passage:p.id, items:p.qs}]};
@@ -10112,6 +10115,14 @@ function payExam(id, prize, why){ try{ if(!S.bank.paid || typeof S.bank.paid !==
 const examPass = () => { try{ return S.bank.examPass ?? 80; }catch(e){ return 80; } };
 const prizeTag = (ex, short) => { const amt = examPrize(ex); if(!amt) return '';
   return examPaid(ex.id) ? `<span class="x-coin done">🪙 ✔</span>` : `<span class="x-coin">🪙 ${money(amt)} جنيه${short ? '' : ` بـ ${S.bank.examPass}٪`}</span>`; };
+/* a passed English exam, lesson test or passage is locked: it opens again only with the parents' PIN (same as science) */
+const enBest = id => { try{ const v = id.startsWith('P:') ? S.pDone[id.slice(2)] : S.exams[id]; return v == null ? null : +v || 0; }catch(e){ return null; } };
+const enLocked = id => { const b = enBest(id); return b != null && b >= sxPass(); };
+const enLock = id => enLocked(id) ? '<span class="en-lock" aria-label="اتقفل">🔒</span>' : '';
+function enOpen(id, go){
+  if(enLocked(id)) askPin(go, `${KID_AR} جابت ${enBest(id)}٪ في ده فاتقفل 🔒. علشان تحلّه تاني، بابا أو ماما يكتبوا الرقم السري.`);
+  else go();
+}
 function finalExam(){
   const pick = (arr, n) => shuffle(arr).slice(0, n);
   const mcs = pick(EXAMS.flatMap(e => e.secs[0].items), 10);
@@ -10190,7 +10201,10 @@ function examRun(ex, back){
       </div>
     </section>`;
     burst($('.result'));
-    $('#again').onclick = () => { roundStars = 0; examRun(ex.regen ? ex.regen() : ex.id === 'final' ? finalExam() : ex, back); };
+    const lockId = ex.isPassage ? 'P:' + ex.passageId : ex.id, nowLocked = enLocked(lockId);
+    if(nowLocked){ const a = $('#again'); a.textContent = '🔒 امتحني تاني (بالرقم السري)'; a.classList.remove('primary'); }
+    if(nowLocked && pct >= sxPass()) $('.result').insertAdjacentHTML('beforeend', '<p class="en-done">🔒 ✔ خلّصتيه! اتقفل خلاص، برافو عليكي</p>');
+    $('#again').onclick = () => enOpen(lockId, () => { roundStars = 0; examRun(ex.regen ? ex.regen() : ex.id === 'final' ? finalExam() : ex, back); });
     $('#hall').onclick = back;
   }
   next();

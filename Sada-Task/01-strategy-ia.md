@@ -1,0 +1,146 @@
+# Sada — Strategy & Information Architecture
+
+Bnsights · Senior UX Designer task · Draft v1
+
+---
+
+## 1. Assumptions (go into the one-page note)
+
+| # | Assumption | Why |
+|---|---|---|
+| A1 | The brief says both **"Sada"** and **"Sawt"**. I use **Sada** (echo) as the platform name. | The brief defines it and the meaning fits the product: your input comes back as a visible result. |
+| A2 | Fictional country. Ministries and laws are invented, styled like Gulf-region government. | Real-feeling content without misquoting real law. |
+| A3 | Browsing and asking need no login. You sign in with National ID **only when you submit** an opinion. | Login walls kill participation. Identity matters only when you take part. |
+| A4 | Desktop 1440px, English, LTR. The Arabic toggle is visible but not built. | Brief scope. |
+| A5 | The agent answers only from documents published on Sada: drafts, consultation papers and outcome reports. It does not predict outcomes or give legal advice. | It's a government platform, so answers have to be traceable. |
+
+---
+
+## 2. Concept
+
+**"Your voice, echoed."** The core loop is *read → respond → see the echo*. The echo shapes the visual language: concentric ripples and waveforms, used as structure (dividers, progress, status), not as decoration.
+
+**Positioning vs. the two clichés we must avoid:**
+- Not the typical gov site: no blue banner with a crest and a 40-link mega menu, no hero photo of a skyline.
+- Not the typical AI product: no purple gradient, no sparkle icon everywhere, no chat bubble, no "How can I help you today?"
+
+---
+
+## 3. Design principles
+
+1. **AI is a mode of the page, not a widget.** The answer opens *inside* the page, in the hero area, and pushes the content down. There is no floating chat window.
+2. **Browse is first-class.** Everything the agent finds is also reachable by browsing. Agent results use the *same* consultation cards, and you can open them in the normal list as a filter.
+3. **Every claim has a source.** Each finding links to the exact section of an official document. **Quoted text** and **Sada's summary** look different, so you can always tell them apart.
+4. **Show the work, not a spinner.** While it searches, the agent shows what it understood (and you can edit it) and what it is searching.
+5. **The agent never speaks for you.** It can help you put your opinion into words. You always review the text and submit it yourself.
+6. **Honest limits.** When it can't answer, it says why and gives you the next best step. It never makes up an answer.
+
+---
+
+## 4. Homepage IA (top → bottom)
+
+| # | Section | Content | Brief requirement |
+|---|---|---|---|
+| 0 | **Top bar** | Logo · Consultations · What changed · How it works · AR · Sign in | — |
+| 1 | **Hero: Ask + Browse** | Headline: *"Policy is being written. Add your voice."* · One large ask field: *"Ask what's being decided about…"* · 3 example prompts (*"I run a small business"*, *"I'm a parent"*, *"I rent my home"*) · Next to it, the browse entry: *"Browse 24 open consultations →"* · Live strip: 24 open · 3 closing this week · 41,200 voices this month | Ask + browse |
+| 2 | **Find what affects you** (no AI) | *"I am a…"* role chips (Business owner, Parent, Student, Renter, Driver, Employee, Retiree) + emirate/city select. These filter section 3 instantly. Small link: *"Or describe your situation to Sada ↑"* | Personal relevance |
+| 3 | **Open now** | Filter bar (Topic · Ministry · Closing soon · Stage) · Consultation cards: title in plain language, official title underneath, ministry, closes in X days, response count, stage track (Draft → **Consultation** → Review → Decision), CTA "Read & respond" · Optional per-card action: "Ask about this" | Open consultations |
+| 4 | **The echo: what changed** | 3 past consultations shown as *Proposed → You said → Final decision*. Example: *"Proposed: café closing time 11pm · 68% of 9,400 responses asked for midnight · Final: midnight on weekends."* Link to the outcomes archive. | Past input → change |
+| 5 | **How Sada works** + AI trust panel | 3 steps (Read · Respond · See the result) + *"How the assistant works: it only uses published government documents, it cites every source, and it never submits anything for you."* | Trust |
+| 6 | **Footer** | Ministries index, accessibility, privacy, open data | — |
+
+---
+
+## 5. Layla's journey (prototype screens)
+
+**Persona:** Layla, 34, runs a 12-seat café in a residential area. She has little time, doesn't know which ministry handles what, and has never used a consultation platform.
+
+### S1 — Ask
+On the homepage, Layla types: *"Is anything being decided that affects my café?"* (A single click on the "I run a small business" prompt works too.)
+
+### S2 — Searching *(required: what she sees while it searches)*
+The hero expands into an answer area. There is no spinner. It shows two layers:
+- **What Sada understood** (editable chips): `Food & beverage` · `Small business` · `Commercial lease` · `Dubai` *(assumed from your location — change)*. If she removes or fixes a chip, the search runs again.
+- **What it's searching** (lines that tick off as they finish):
+  - ✓ 24 open consultations
+  - ✓ 6 draft regulations
+  - ⟳ 312 published policy documents across 9 ministries
+
+### S3 — Answer *(required: findings + where each came from)*
+- **Headline:** *"3 open consultations and 1 upcoming one could affect your café."*
+- **Finding cards** (ranked by how directly they apply, then by deadline):
+
+| Finding | Why it affects you (Sada's summary) | Fit | Deadline | Source |
+|---|---|---|---|---|
+| Single-use plastics ban for food outlets | Cafés would need to replace plastic cups, lids and stirrers by Jan 2028 | **Directly applies** | Closes in 6 days | Draft Regulation 14/2026, §3.2 [1] |
+| New outdoor-seating permit fees | Fee per m² of sidewalk seating would rise from AED 40 to AED 65 | **Directly applies** | 18 days | Municipal Fees Amendment, Art. 7 [2] |
+| Hospitality minimum wage | Applies if you employ staff | **Likely applies** | 25 days | Labour Policy Paper 03/2026, §2 [3] |
+| Allergen labelling on menus | Opens for consultation on 15 Jan | **Upcoming** | — · "Notify me" | Ministry agenda Q1 2027 [4] |
+
+- **Citations:** clicking [1] opens a **source panel** on the right with the official document and the exact paragraph highlighted. Quoted text is set in a document style. Sada's summaries are marked with a small "Summary by Sada" label.
+- **Bridge to browse:** *"Show these 4 in the consultations list"*. This applies the same result as a normal filter.
+- **Proof of speed** (one quiet line, not a brag): *"Checked 24 consultations and 312 documents from 9 ministries. Only 4 relate to your café."*
+- **Follow-up field** with suggestions: *"When would the plastics ban start?"* · *"What does it cost me?"*
+
+### S4 — From answer to opinion *(required)*
+She clicks **"Give your opinion"** on the plastics card. The consultation page opens with the agent context kept:
+- **30-second summary** (Sada) + the full official document (tab)
+- **The ministry's questions** (official, numbered). Example: *Q2: Is a Jan 2028 deadline workable for your business?*
+- **Response form:** stance (Support · Support with changes · Oppose) + an answer for each question + free text
+- **Optional AI help:** *"Help me put this into words"*. Layla types rough notes (*"cups ok, but compostable lids cost 3x, need more time"*) and Sada drafts a clear answer to Q2. It opens as an **editable draft** with a "Drafted with Sada, review before sending" label.
+- **Context tag** (optional, can be removed): *"Responding as: small business owner · food service"*. This helps the ministry analyse responses by group.
+
+### S5 — Submit & confirm
+- **Sign in with National ID** (only now) → review screen → submit.
+- **Confirmation:** reference number + the *echo timeline*: Consultation closes 8 Dec → Ministry review → Outcome published (we'll notify you).
+- **Continue:** *"2 more consultations affect your café"*. One click takes her back to the findings.
+
+### S6 — When the agent can't answer *(required)*
+Follow-up: *"Will my rent go up next year?"*
+
+> *"I can't answer that. Commercial rent isn't covered by any open or past consultation on Sada, and I don't predict future decisions."*
+
+Then it gives her a way forward:
+- **Closest related:** *Commercial Tenancy Law consultation (closed 2025) → see what changed*
+- **Browse:** Housing & tenancy topic
+- **Who decides this:** Real Estate Regulatory Authority → contact
+- **Suggest it:** *"Suggest this topic for a future consultation"*
+
+Other honest-limit states (show in the prototype if time allows):
+- **Ambiguous input:** it asks one clarifying question.
+- **Low confidence:** the result is labelled "Possibly relevant" with the reason.
+
+---
+
+## 6. Why asking beats browsing (the argument for the walkthrough)
+
+| | Browsing | Asking Sada |
+|---|---|---|
+| Starting point | You have to know the topic or ministry | You describe your life (*"my café"*) |
+| Titles | Official names (*"Amendment to Cabinet Resolution 18/2019"*) | Plain language + *why it affects you* |
+| Effort | Open ~24 consultations across 9 ministries | 1 question → 4 ranked findings |
+| Hidden items | Upcoming consultations aren't in the list | Flags upcoming ones + "Notify me" |
+| Trust | Read the source yourself | Every claim linked to the exact paragraph |
+
+---
+
+## 7. Prototype screen list (build scope)
+
+1. Home: default state
+2. Home: "Find what affects you" filter applied (proves browsing works without AI)
+3. Home: agent searching (S2)
+4. Home: agent answer (S3)
+5. Source panel open (S3)
+6. Consultation page + response form + AI draft help (S4)
+7. Sign-in → review → confirmation (S5)
+8. Can't-answer state (S6)
+
+---
+
+## 8. Decision log (feeds the "what the AI got wrong" note)
+
+Keep this updated during the build. Format: *AI tool suggested → I changed it to → because.*
+
+| Tool | AI suggested | I changed it to | Why |
+|---|---|---|---|
+| — | — | — | — |

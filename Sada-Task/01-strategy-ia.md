@@ -147,6 +147,8 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Claude | Real authority names ("Dubai Municipality") | Fictional names ("Capital Municipality") | Avoid imitating a real government |
 | Claude | Progress bar for "% who asked" | Big number (68%) | Faster to read, and the bar couldn't vary per row |
 | Claude | Stage label "Consultation" | "Open" | It didn't fit and was jargon |
+| Claude | Warm grey / cream "paper" surfaces in light mode | Pure white surfaces, neutral greys only for hairlines and text, pine tints for subtle fills | The warm grey read as dated and dull. Changed once at token level so every screen updated |
+| Claude | 96px Arabic wordmark inside a clipping frame | Frame unclipped with bottom room for descenders | The Arabic "صدى" was cut off at the bottom |
 
 ---
 

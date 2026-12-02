@@ -9,7 +9,7 @@ Bnsights · Senior UX Designer task · Draft v1
 | # | Assumption | Why |
 |---|---|---|
 | A1 | The brief says both **"Sada"** and **"Sawt"**. I use **Sada** (echo) as the platform name. | The brief defines it and the meaning fits the product: your input comes back as a visible result. |
-| A2 | Fictional country. Ministries and laws are invented, styled like Gulf-region government. | Real-feeling content without misquoting real law. |
+| A2 | Fictional country. Ministries, cities and laws are invented (e.g. "Capital Municipality", "All regions"). No real authority names. | Real-feeling content without imitating or misquoting a real government. |
 | A3 | Browsing and asking need no login. You sign in with National ID **only when you submit** an opinion. | Login walls kill participation. Identity matters only when you take part. |
 | A4 | Desktop 1440px, English, LTR. The Arabic toggle is visible but not built. | Brief scope. |
 | A5 | The agent answers only from documents published on Sada: drafts, consultation papers and outcome reports. It does not predict outcomes or give legal advice. | It's a government platform, so answers have to be traceable. |
@@ -43,9 +43,9 @@ Bnsights · Senior UX Designer task · Draft v1
 |---|---|---|---|
 | 0 | **Top bar** | Logo · Consultations · What changed · How it works · AR · Sign in | — |
 | 1 | **Hero: Ask + Browse** | Headline: *"Policy is being written. Add your voice."* · One large ask field: *"Ask what's being decided about…"* · 3 example prompts (*"I run a small business"*, *"I'm a parent"*, *"I rent my home"*) · Next to it, the browse entry: *"Browse 24 open consultations →"* · Live strip: 24 open · 3 closing this week · 41,200 voices this month | Ask + browse |
-| 2 | **Find what affects you** (no AI) | *"I am a…"* role chips (Business owner, Parent, Student, Renter, Driver, Employee, Retiree) + emirate/city select. These filter section 3 instantly. Small link: *"Or describe your situation to Sada ↑"* | Personal relevance |
-| 3 | **Open now** | Filter bar (Topic · Ministry · Closing soon · Stage) · Consultation cards: title in plain language, official title underneath, ministry, closes in X days, response count, stage track (Draft → **Consultation** → Review → Decision), CTA "Read & respond" · Optional per-card action: "Ask about this" | Open consultations |
-| 4 | **The echo: what changed** | 3 past consultations shown as *Proposed → You said → Final decision*. Example: *"Proposed: café closing time 11pm · 68% of 9,400 responses asked for midnight · Final: midnight on weekends."* Link to the outcomes archive. | Past input → change |
+| 2 | **Find what affects you** (no AI) | *"I am a…"* role chips (Business owner, Parent, Student, Renter, Driver, Employee, Retiree) + region select. These filter section 3 instantly. Small link: *"Or describe your situation to Sada ↑"* | Personal relevance |
+| 3 | **Open now** | Filter bar (Topic · Ministry · Closing soon · Stage) · Consultation cards: title in plain language, official title underneath, ministry, closes in X days, response count, stage track (Draft → **Open** → Review → Decided), CTA "Read & respond" · Optional per-card action: "Ask about this" | Open consultations |
+| 4 | **The echo: what changed** | 3 past consultations shown as *Proposed → You said → Final decision*. Example: *"Proposed: cafés close at 11pm · 68% of 9,412 responses asked for midnight on weekends · Final: midnight on Thursdays and Fridays."* One of the three examples is deliberately *not changed*, with reasons published, so the section is honest rather than promotional. Link to the outcomes archive. | Past input → change |
 | 5 | **How Sada works** + AI trust panel | 3 steps (Read · Respond · See the result) + *"How the assistant works: it only uses published government documents, it cites every source, and it never submits anything for you."* | Trust |
 | 6 | **Footer** | Ministries index, accessibility, privacy, open data | — |
 
@@ -60,7 +60,7 @@ On the homepage, Layla types: *"Is anything being decided that affects my café?
 
 ### S2 — Searching *(required: what she sees while it searches)*
 The hero expands into an answer area. There is no spinner. It shows two layers:
-- **What Sada understood** (editable chips): `Food & beverage` · `Small business` · `Commercial lease` · `Dubai` *(assumed from your location — change)*. If she removes or fixes a chip, the search runs again.
+- **What Sada understood** (editable chips): `Food & beverage` · `Small business` · `Commercial lease` · `Capital region` *(assumed from your location — change)*. If she removes or fixes a chip, the search runs again.
 - **What it's searching** (lines that tick off as they finish):
   - ✓ 24 open consultations
   - ✓ 6 draft regulations
@@ -73,7 +73,7 @@ The hero expands into an answer area. There is no spinner. It shows two layers:
 | Finding | Why it affects you (Sada's summary) | Fit | Deadline | Source |
 |---|---|---|---|---|
 | Single-use plastics ban for food outlets | Cafés would need to replace plastic cups, lids and stirrers by Jan 2028 | **Directly applies** | Closes in 6 days | Draft Regulation 14/2026, §3.2 [1] |
-| New outdoor-seating permit fees | Fee per m² of sidewalk seating would rise from AED 40 to AED 65 | **Directly applies** | 18 days | Municipal Fees Amendment, Art. 7 [2] |
+| New fees for outdoor café seating | The yearly fee per m² of sidewalk seating would rise by about 60% | **Directly applies** | 18 days | Municipal Fees Amendment, Art. 7 [2] |
 | Hospitality minimum wage | Applies if you employ staff | **Likely applies** | 25 days | Labour Policy Paper 03/2026, §2 [3] |
 | Allergen labelling on menus | Opens for consultation on 15 Jan | **Upcoming** | — · "Notify me" | Ministry agenda Q1 2027 [4] |
 
@@ -103,7 +103,7 @@ Follow-up: *"Will my rent go up next year?"*
 Then it gives her a way forward:
 - **Closest related:** *Commercial Tenancy Law consultation (closed 2025) → see what changed*
 - **Browse:** Housing & tenancy topic
-- **Who decides this:** Real Estate Regulatory Authority → contact
+- **Who decides this:** Real Estate Authority → contact
 - **Suggest it:** *"Suggest this topic for a future consultation"*
 
 Other honest-limit states (show in the prototype if time allows):
@@ -144,3 +144,19 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Tool | AI suggested | I changed it to | Why |
 |---|---|---|---|
 | — | — | — | — |
+
+---
+
+## 9. Visual direction (as built)
+
+- **Font:** Readex Pro. It's designed for Arabic and Latin together, which suits a bilingual government platform. Headings use Regular weight for a calm, formal tone.
+- **Color:** a warm paper background (`#F6F5F2`), Pine `#1F6B5C` for primary actions, and Copper `#C9693A` used sparingly for "now" (current stage, live signals, closing soon). No gov blue and no AI purple.
+- **Echo motif:** concentric rings in the hero work as a *policy radar*, with live consultations sitting on the rings. The logo is a dot with three echo arcs.
+- **Dark bands:** "What changed" and the footer use the Dark mode of the same token set, applied as a variable mode instead of separate hardcoded colors.
+- **AI identity:** the assistant uses a waveform icon (voice → echo), not a sparkle. AI summaries are labelled "Summary by Sada" in copper.
+
+## 10. Figma
+
+- File: Bnsights-Task (`L8ZTMfYPRN1yAO9x8F0O1E`)
+- Pages: Foundations (tokens and text styles) · Components · Screens
+- Built so far: **01 Home**

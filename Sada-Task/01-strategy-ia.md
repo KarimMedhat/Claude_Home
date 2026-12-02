@@ -143,20 +143,29 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 
 | Tool | AI suggested | I changed it to | Why |
 |---|---|---|---|
-| — | — | — | — |
+| Claude (Figma MCP) | Light beige "paper" homepage, small left-aligned input, boxed cards | Dark, type-led layout with a centered composer and hairline lists (v2) | v1 looked dated and generic. I directed a redo using Mobbin references |
+| Claude | Real authority names ("Dubai Municipality") | Fictional names ("Capital Municipality") | Avoid imitating a real government |
+| Claude | Progress bar for "% who asked" | Big number (68%) | Faster to read, and the bar couldn't vary per row |
+| Claude | Stage label "Consultation" | "Open" | It didn't fit and was jargon |
 
 ---
 
-## 9. Visual direction (as built)
+## 9. Visual direction (v2, as built)
 
-- **Font:** Readex Pro. It's designed for Arabic and Latin together, which suits a bilingual government platform. Headings use Regular weight for a calm, formal tone.
-- **Color:** a warm paper background (`#F6F5F2`), Pine `#1F6B5C` for primary actions, and Copper `#C9693A` used sparingly for "now" (current stage, live signals, closing soon). No gov blue and no AI purple.
-- **Echo motif:** concentric rings in the hero work as a *policy radar*, with live consultations sitting on the rings. The logo is a dot with three echo arcs.
-- **Dark bands:** "What changed" and the footer use the Dark mode of the same token set, applied as a variable mode instead of separate hardcoded colors.
-- **AI identity:** the assistant uses a waveform icon (voice → echo), not a sparkle. AI summaries are labelled "Summary by Sada" in copper.
+**v1 was rejected.** It used a light beige "paper" style, small type, a small input on the left, a thin radar and lots of boxed cards. The result looked dated and generic, which is the opposite of the brief. I kept it in Figma as `01 Home · v1 (rejected)` to show the iteration.
+
+**v2 references (Mobbin):** Grok/xAI (dark, restrained, centered prompt, mono labels), Antimetal (prompt with suggested questions under it), Linear and Spade (hairline columns, stat cells), Metalab (big-number rows).
+
+- **Dark first.** The whole page uses the Dark mode of the same tokens (`#181818` base). A soft Pine glow sits at the top, and thin echo rings radiate from the input: your voice is the source.
+- **Type does the work.** The 96px headline (new style `Heading 7`) uses a white-to-gray gradient. Geist Mono (`Caption 6`, uppercase) is used only for data: deadlines, counts, labels.
+- **AI is the center, browsing is one click away.** There's a large composer with the trust promise *inside* the box ("Answers only from official published documents") and three example questions under it, including Layla's. "Browse all 24 consultations" sits right below.
+- **Proof strip.** 24 open · 41,212 voices · 132 decisions · 61% changed after input.
+- **Browse as a list, not cards.** Rows lead with the deadline in mono, then the plain-language title with the official title under it, topic, stage, responses and an open button. The persona filter ("Show what affects me as a…") sits above the list.
+- **Echo as big numbers.** Each row shows the share of responses (68%), what people asked and what was decided. One of the three was deliberately *not changed*.
+- **"An assistant you can check".** Four hairline columns: official sources only, every finding cited, you stay in control, honest about limits.
 
 ## 10. Figma
 
 - File: Bnsights-Task (`L8ZTMfYPRN1yAO9x8F0O1E`)
 - Pages: Foundations (tokens and text styles) · Components · Screens
-- Built so far: **01 Home**
+- Built so far: **01 Home** (v2). v1 is kept next to it for the before/after.

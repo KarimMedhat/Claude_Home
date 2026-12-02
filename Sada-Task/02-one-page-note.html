@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sada: design note · Karim Medhat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink:#0B1A17; --text:#3D3D3D; --muted:#666666; --pine:#1F6B5C; --pine-deep:#0A1916; --pine-tint:#E5EFEC; --copper:#8A4423; --rule:#E5E5E5; }
+  body { font-family: 'Readex Pro', system-ui, sans-serif; color: var(--text); width: 210mm; height: 297mm; background:#fff; }
+  .page { padding: 12mm 14mm 10mm; height: 297mm; display:flex; flex-direction:column; gap: 4.2mm; }
+  .head { background: var(--pine-deep); color:#fff; border-radius: 4mm; padding: 6mm 7mm; position:relative; overflow:hidden; }
+  .head::after { content:""; position:absolute; right:-30mm; top:-30mm; width:80mm; height:80mm; border-radius:50%; box-shadow: 0 0 0 1px rgba(143,185,175,.35), 0 0 0 9mm rgba(0,0,0,0), 0 0 0 9.3mm rgba(143,185,175,.22), 0 0 0 18mm rgba(0,0,0,0), 0 0 0 18.3mm rgba(143,185,175,.14); }
+  .brand { display:flex; align-items:baseline; gap:2mm; font-size: 9pt; color:#B0B0B0; font-family:'Geist Mono', monospace; text-transform:uppercase; letter-spacing:0; }
+  h1 { font-weight:400; font-size: 22pt; line-height:1.1; margin-top: 2mm; color:#fff; }
+  h1 span { color:#B0B0B0; }
+  .links { margin-top: 3mm; display:flex; gap: 6mm; font-size: 8pt; }
+  .links a { color:#CFE3DD; text-decoration:none; }
+  .links b { font-family:'Geist Mono', monospace; font-weight:500; color:#8FB9AF; text-transform:uppercase; font-size:7pt; margin-right:1.5mm; }
+  h2 { font-family:'Geist Mono', monospace; font-weight:500; font-size: 7.5pt; text-transform:uppercase; color: var(--pine); margin-bottom: 1.6mm; }
+  p, li { font-size: 8.6pt; line-height: 1.45; }
+  strong { color: var(--ink); font-weight:600; }
+  .approach p { font-size: 10pt; line-height:1.45; color: var(--ink); }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  ul.tools { list-style:none; display:flex; flex-direction:column; gap:1.4mm; }
+  ul.tools li { padding-left: 3.5mm; position:relative; }
+  ul.tools li::before { content:""; position:absolute; left:0; top:1.8mm; width:1.4mm; height:1.4mm; border-radius:50%; background: var(--pine); }
+  .wrong { background: var(--pine-tint); border-radius: 4mm; padding: 5mm 6mm; }
+  ol.fixes { list-style:none; display:grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; counter-reset: n; }
+  ol.fixes li { counter-increment:n; position:relative; padding-left: 7mm; }
+  ol.fixes li::before { content: counter(n, decimal-leading-zero); position:absolute; left:0; top:0.2mm; font-family:'Geist Mono', monospace; font-size:7.5pt; color: var(--copper); }
+  ol.fixes li strong { display:block; margin-bottom:0.6mm; }
+  .decisions ul { list-style:none; display:grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+  .decisions li { border-top: 1px solid var(--rule); padding-top: 1.8mm; }
+  .assume { border-top: 1px solid var(--rule); padding-top: 3mm; }
+  .assume p { font-size: 8pt; color: var(--muted); }
+  .foot { margin-top:auto; font-family:'Geist Mono', monospace; font-size:6.8pt; color:#8C8C8C; text-transform:uppercase; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div class="brand">Senior UX Designer task · Bnsights · Karim Medhat</div>
+    <h1>Sada <span>صدى</span> · design note</h1>
+    <div class="links">
+      <div><b>Prototype</b><a href="https://www.figma.com/proto/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task?node-id=78-3&starting-point-node-id=78%3A3">Layla asks about her café (Figma, 8 screens)</a></div>
+      <div><b>File</b><a href="https://www.figma.com/design/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task">Homepage v9 · Layla journey · design system</a></div>
+    </div>
+  </div>
+
+  <div class="approach">
+    <h2>Approach</h2>
+    <p>Sada's assistant is part of the page, not a chat bubble. You ask from the hero and the answer opens in place. Every finding shows where it came from, and Sada's words are always labelled so they never mix with official text. Browsing never depends on AI: the same consultations sit in a normal list, filterable by who you are.</p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h2>Tools I used</h2>
+      <ul class="tools">
+        <li><strong>Claude Code</strong> as a design agent, driving <strong>Figma</strong> through the Figma MCP: tokens with Light and Dark modes, 25+ components with full states, screens and the clickable prototype.</li>
+        <li><strong>Mobbin</strong> (via MCP) for references: Grok, Antimetal, Linear, Spade, Campsite, Flim.</li>
+        <li><strong>Figma AI</strong> for placeholder imagery: the echo render and 4 resident portraits in a UAE context.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Assumptions</h2>
+      <ul class="tools">
+        <li>The brief says both <strong>Sada</strong> and <strong>Sawt</strong>. I chose Sada ("echo"), because it matches the loop of seeing what changed.</li>
+        <li>The platform is fictional, set in a UAE-like context, with no real landmarks or authorities. The agent's replies are scripted.</li>
+        <li>Desktop at 1440px, in English, with the Arabic switch shown but not built.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrong">
+    <h2>What the AI got wrong, and what I changed</h2>
+    <ol class="fixes">
+      <li><strong>A dated, generic first homepage</strong>It used beige "paper", a small input and boxed cards. I rejected it, directed new directions from Mobbin, and pushed through 9 versions before choosing one.</li>
+      <li><strong>AI first, browsing as an afterthought</strong>Suggestion chips had the same weight as "Browse", and the list was pre-filtered for business owners. I set a hierarchy (ask › browse › suggestions) and made the list default to everyone.</li>
+      <li><strong>Fake trust signals</strong>It produced a named testimonial over an AI photo, a hero only for café owners, and real authority names. I removed the testimonial, rotated 4 resident groups, used fictional authorities, and flagged every photo as a placeholder.</li>
+      <li><strong>Accessibility it didn't check</strong>The placeholder was at 2.4:1, the submit button looked disabled, and glass pulled text to 4.1:1. I fixed it at token level, so every screen now reads at 5.1 to 6.2:1, with submit at 13:1.</li>
+      <li><strong>Overdesign</strong>It added a crowded answer preview, then a redundant "One question, not 24 pages" section. I cut both. The proof that asking is faster lives in the journey.</li>
+      <li><strong>Breaking my design system</strong>It used a 2px spacing token, mismatched nested radii and 14px icons. I enforced an 8 grid (4 for small gaps), one radius per shape and nested radius, then audited every screen.</li>
+    </ol>
+  </div>
+
+  <div class="decisions">
+    <h2>Decisions I made</h2>
+    <ul>
+      <li><strong>Two voices, never mixed.</strong> "Summary by Sada" is labelled in copper, and the source panel shows the exact clause it came from.</li>
+      <li><strong>Sada never acts for you.</strong> It drafts from your notes, but you review and submit. You sign in with National ID only at that point.</li>
+      <li><strong>Honest limits.</strong> When it can't answer, it says why, shows what it checked, and offers 4 ways forward.</li>
+      <li><strong>Speed is shown, not claimed.</strong> "Without Sada: 24 consultations from 9 ministries to open one by one."</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>Sada is a fictional platform. All policies, numbers and ministries are invented.</span><span>December 2026</span></div>
+</div>
+</body>
+</html>

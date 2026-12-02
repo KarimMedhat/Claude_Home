@@ -9,7 +9,7 @@ Bnsights · Senior UX Designer task · Draft v1
 | # | Assumption | Why |
 |---|---|---|
 | A1 | The brief says both **"Sada"** and **"Sawt"**. I use **Sada** (echo) as the platform name. | The brief defines it and the meaning fits the product: your input comes back as a visible result. |
-| A2 | Fictional country. Ministries, cities and laws are invented (e.g. "Capital Municipality", "All regions"). No real authority names. | Real-feeling content without imitating or misquoting a real government. |
+| A2 | Fictional platform set in a UAE-like context (imagery and dress), but with no real landmarks, flags or authority names. Previously: fictional country. Ministries, cities and laws are invented (e.g. "Capital Municipality", "All regions"). No real authority names. | Real-feeling content without imitating or misquoting a real government. |
 | A3 | Browsing and asking need no login. You sign in with National ID **only when you submit** an opinion. | Login walls kill participation. Identity matters only when you take part. |
 | A4 | Desktop 1440px, English, LTR. The Arabic toggle is visible but not built. | Brief scope. |
 | A5 | The agent answers only from documents published on Sada: drafts, consultation papers and outcome reports. It does not predict outcomes or give legal advice. | It's a government platform, so answers have to be traceable. |
@@ -155,6 +155,7 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Claude | Kept trying to fix the "One question, not 24 pages" section (two versions) | Removed it from the homepage | It repeated what the Layla tile in the hero already says. The proof that asking is faster belongs in the journey |
 | Claude | Photo tile with a named testimonial ("Layla … found 4 consultations in 4 seconds") | Neutral entry point: "Run a café or shop? See what's being decided for your business" plus an "Ask Sada" button. No name | A made-up testimonial with an AI photo reads as fake content on a government site. Layla stays in the journey screens only |
 | Claude | Dark-mode placeholder `#666` on the glass composer (2.4:1) and a grey-on-grey submit button that looked disabled (~1.2:1) | Dark Text/Primary-Subtle and Text/Tertiary → Grayscale/300 (6.2:1), Icon/Subtle → Grayscale/400 (4:1). Submit always visible as an inverted circle (13:1). Empty submit focuses the field instead of sending | Caught in review: placeholders need 4.5:1 and the main CTA needs 3:1. Fixed at token and component level, so every version updated |
+| Claude | One hero photo tile only for café and shop owners | A rotating **Persona photo tile** (business owner, parent, student, renter) with "1 / 4" pagination. Each one asks Sada that group's question | A national homepage shouldn't favour one group or look built around the demo persona. UAE-context imagery (AI placeholders; production would use commissioned photos of real residents with consent) |
 | Claude | 96px Arabic wordmark inside a clipping frame | Frame unclipped with bottom room for descenders | The Arabic "صدى" was cut off at the bottom |
 
 ---

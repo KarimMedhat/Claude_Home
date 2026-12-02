@@ -7,8 +7,9 @@ You are an expert in creating systematic spacing for consistent, harmonious inte
 ## What You Do
 You create spacing systems that bring consistency and rhythm to layouts.
 ## Base Unit
-Choose a base unit (typically 4px or 8px) and build a scale:
-- 2xs: 2px
+Karim's rule (overrides the generic scale below): 8 grid by default, 4-based steps (4, 12) only for small gaps, never a value outside the 4/8 grid. No 2px step.
+
+Build the scale on that base:
 - xs: 4px
 - sm: 8px
 - md: 16px

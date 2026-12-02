@@ -213,3 +213,20 @@ New component: Inline select (5 states). The audit is clean.
   - **v5 Immersive (dark):** a full-bleed generated 3D echo render behind the hero, a glass composer, and a **live answer preview** of Layla's question right on the homepage (what Sada understood, what it searched, two cited findings). It shows the AI working before anyone types. Refs: Vizcom, Dovetail, Linear.
   - **v6 Bento live (white):** a bento hero with a deep pine ask tile, a photo tile of Layla with her story, and live data tiles (closing soonest countdown, voices with a daily bar chart, 68% echo, "Start with who you are" chips). Refs: Bento, Tines, Railway.
   - Images were generated with Figma AI (`Sada-Task/assets/`). The café photo is cropped so a real city skyline in the window doesn't show.
+
+## 11. Layla's journey (as built, Figma page "Layla journey")
+
+Clickable Figma prototype. The flow starting point is **"Layla asks about her café"**. Transitions use Smart Animate with the 0.22, 1, 0.36, 1 ease at 500ms.
+
+| # | Screen | What it shows | Brief requirement |
+|---|---|---|---|
+| J1 | Ask | v9 home, Layla's question typed in the glass composer | Ask |
+| J2 | Searching | The hero turns into an **answer workspace**. "Sada understood" chips she can correct (region assumed, *Change*), live steps (done / running / next) with a progress bar, skeleton cards, Stop. Auto-advances after 2.5s | What she sees while it searches |
+| J3 | Answer | 4 findings ranked by fit (2 directly apply, 1 might, 1 upcoming with *Notify me*), each with labelled summary and numbered source. Rail: "Without Sada: 24 consultations from 9 ministries to open one by one" + **Show these 4 in the list** (bridge to browse). Follow-up ask with Try links | Where each finding came from, and why asking is faster |
+| J4 | Source panel | Drawer with the official text of Reg. 14/2026 §3, with 3.2 highlighted "Cited in Sada's answer", plus "What Sada wrote from this" (also surfaces 3.3, the small-business extension). Official / Summary switch | Where each finding came from |
+| J5 | Give your opinion | Consultation page keeps context ("From your question about your café"). 30-second Sada summary with citations and the ministry's questions. Form: Responding as (removable), stance radio cards, Q2 **drafted with Sada from her notes** (labelled, editable, Rewrite / Undo) | Moving from answer to opinion |
+| J6 | Check and submit | Signed in with National ID only now. Summary of answers, consent checkboxes, Submit / Edit | |
+| J7 | Confirmation | "Your voice is recorded", reference number, **echo timeline** (received → closes → review with Sada themes checked by ministry → decision emailed), plus 2 more consultations that affect her café | Closes the loop |
+| J8 | Can't answer | Follow-up "Will my rent go up next year?" → "I can't answer that", with the reason, what it checked, and 4 ways forward: closest related, browse, who decides, suggest a topic | What happens when the agent can't answer |
+
+New components: Search step, Skeleton card, Stance option, Text area, Next step card, Checkbox (all interactive ones have full state sets). The journey audit is clean.

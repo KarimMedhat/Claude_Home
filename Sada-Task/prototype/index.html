@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sada · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* VOICE  formal, calm, civic. A national platform that answers with sources.
+   IDEA   your voice and its echo: ask in the hero, the answer opens in place, every finding cites its clause.
+   PICTURE deep pine ask tile with echo rings, rotating resident photos, a live answer workspace.
+   COLOUR white page, deep pine #0a1916 fields, pine #1f6b5c actions, copper #c9693a only for Sada's own words and "now".
+   TYPE   Readex Pro (Arabic + Latin), Geist Mono only for data and labels. LAYOUT 1280 grid, bento hero, question-led sections. */
+:root{color-scheme:light;
+ --bg:#fff;--ink:#07100e;--t2:#3d3d3d;--t3:#525252;--sub:#666;--pine:#1f6b5c;--pine-h:#15463d;--deep:#0a1916;--tint:#e3ecea;--tint2:#cddeda;
+ --cu:#c9693a;--cu-ink:#814527;--cu-tint:#f8ece6;--b1:#e5e5e5;--b2:#d6d6d6;--b3:#b0b0b0;--ok:#2e8a4e;--ok-ink:#1f5a34;--ok-tint:#e4f0e9;--warn-tint:#faf4e3;--warn-ink:#644e13;--err:#a52f2f;--err-tint:#f8e6e6;
+ --d1:#f7f7f7;--d2:#d6d6d6;--d3:#b0b0b0;--d-info:#60968b;--d-cu:#dea386;--d-ok:#57a170;--glass:#ffffff14;--glass2:#ffffff29;--gb:#ffffff3d;
+ --ease:cubic-bezier(.22,1,.36,1);--mono:'Geist Mono',ui-monospace,monospace}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--t2);font:16px/1.5 'Readex Pro',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main.view{overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:8px}
+.dark :focus-visible{outline-color:#8fb9af}
+.wrap{max-width:1440px;margin:0 auto;padding:0 80px}
+.mono{font:500 12px/16px var(--mono);text-transform:uppercase}
+.ico{width:1em;height:1em;flex:none;fill:currentColor}
+h1,h2,h3,h4{font-weight:400;color:var(--ink);text-wrap:balance}
+.dark{color:var(--d2)}.dark h1,.dark h2,.dark h3,.dark h4{color:var(--d1)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;white-space:nowrap;transition:background .3s var(--ease),border-color .3s,transform .2s}
+.btn .ico{font-size:16px}
+.btn.md{padding:8px 16px;font-size:16px;line-height:24px}.btn.sm{padding:4px 12px;font-size:14px;line-height:20px}
+.btn.primary{background:var(--pine);color:#fff}.btn.primary:hover{background:var(--pine-h)}
+.btn.tert{border:1px solid var(--b3);color:var(--ink)}.btn.tert:hover{background:var(--tint)}
+.btn.sec{background:var(--tint);color:var(--ink)}.btn.sec:hover{background:var(--tint2)}
+.btn.glass{background:var(--glass);border:1px solid var(--gb);color:var(--d1);backdrop-filter:blur(16px)}.btn.glass:hover{background:var(--glass2)}
+.btn.glass2{background:var(--glass2);border:1px solid var(--gb);color:#fff}.btn.glass2:hover{background:#ffffff3a}
+.btn:active{transform:scale(.98)}
+.btn[aria-busy=true]{pointer-events:none;opacity:.85}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font:600 12px/16px 'Readex Pro';white-space:nowrap}
+.tag.n{background:var(--tint);color:var(--t2)}.tag.w{background:var(--warn-tint);color:var(--warn-ink)}.tag.ok{background:var(--ok-tint);color:var(--ok-ink)}.tag.i{background:var(--tint);color:var(--pine)}
+.dark .tag.ok{background:#102a1a;color:var(--d-ok)}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:4px;background:var(--tint);color:var(--pine);font:600 12px/16px 'Readex Pro'}
+.cite.on{background:var(--pine);color:#fff}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--tint)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.logo b{font-weight:400;font-size:24px}.logo i{font-style:normal;color:var(--t3);font-size:18px}
+.links{display:flex;gap:40px;font-weight:500;color:var(--t2)}
+.links a{text-decoration:none}.links a:hover{color:var(--pine)}
+.util{display:flex;gap:24px;align-items:center;font-size:14px}
+/* hero bento */
+.hero{padding:24px 0 64px}
+.bento{display:grid;gap:16px;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;min-height:620px}
+.row2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{border-radius:24px;position:relative;overflow:hidden}
+.ask{background:var(--deep);padding:48px 48px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.rings{position:absolute;right:-160px;top:-160px;width:640px;height:640px;pointer-events:none}
+.glow{position:absolute;width:560px;height:280px;border-radius:50%;background:#1f6b5c;filter:blur(120px);opacity:.35;pointer-events:none}
+.ask .glow{right:-40px;bottom:120px}
+.ask>:not(.glow):not(.rings){position:relative}
+.status{display:flex;gap:8px;align-items:center;color:var(--d2)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cu);display:inline-block;animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #c9693a30}}
+.ask h1{font-size:60px;line-height:60px;margin:24px 0;background:linear-gradient(90deg,var(--d1),var(--d3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ask .lead{font-size:20px;line-height:28px;color:var(--d2);max-width:560px}
+/* composer */
+.composer{display:flex;flex-direction:column;gap:24px;padding:24px 16px 16px 24px;border-radius:24px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(24px);box-shadow:0 16px 40px -8px #00000040;transition:border-color .3s,box-shadow .3s}
+.composer:focus-within{border-color:#8fb9af;box-shadow:0 0 0 2px #4a887c66,0 16px 40px -8px #00000040}
+.composer .in{display:flex;gap:12px;align-items:center}
+.composer .in .ico{font-size:24px;color:var(--d-info)}
+.composer input{flex:1;background:none;border:0;outline:0;font-size:20px;line-height:28px;color:var(--d1)}
+.composer input::placeholder{color:var(--d3)}
+.composer .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--d3)}
+.composer .trust{display:flex;gap:8px;align-items:center}.composer .trust .ico{font-size:16px;color:#8c8c8c}
+.send{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);transition:transform .2s,background .2s}
+.send .ico{font-size:20px}.send:hover{transform:translateY(-2px)}
+.hint{color:var(--d-cu);font-size:14px;min-height:0;transition:opacity .3s}
+.try{display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:var(--d3);margin-top:8px}
+.try .mono{margin-right:4px}
+.trylink{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;color:var(--d2);font-size:14px;line-height:20px;transition:background .2s,color .2s}
+.trylink .ico{color:#8c8c8c}.trylink:hover{background:var(--glass);color:#fff}
+.browse{display:flex;gap:16px;align-items:center;margin-top:24px;color:var(--d2);font-size:14px;font-weight:500}
+/* persona tile */
+.photo{background:#ddd}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s linear}
+.slide.on img{transform:scale(1)}
+.pcard{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 32px #0000001f}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;color:var(--pine)}
+.pdots{display:flex;gap:4px;align-items:center;color:var(--t3)}
+.pdots button{width:8px;height:8px;border-radius:999px;background:var(--tint2);padding:0;transition:width .4s var(--ease),background .4s}
+.pdots button.on{width:16px;background:var(--deep)}
+.pdots .n{margin-right:8px}
+.pcard p{color:var(--ink);font-weight:500}
+.pcard .btn{align-self:flex-start}
+/* data tiles */
+.dt{padding:32px;display:flex;flex-direction:column;gap:24px;border:1px solid var(--b1);background:#fff}
+.dt.info{background:var(--tint);border:0}.dt.cu{background:var(--cu-tint);border:0}
+.big{font-size:60px;line-height:60px;color:var(--ink)}
+.dt .mono{color:var(--t3)}.dt.info .mono{color:var(--pine)}.dt.cu .mono,.dt.cu .big{color:var(--cu-ink)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:72px}
+.bars i{flex:1;border-radius:999px;background:var(--pine);transform-origin:bottom;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--b2);background:#fff;color:var(--t2);font-size:14px;font-weight:500;transition:background .2s,border-color .2s}
+.chip .ico{font-size:16px}.chip:hover{background:var(--tint);border-color:var(--b3)}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--pine);color:#fff}
+.dark .chip{background:#fff;color:var(--ink)}
+.dark .chip.sel{background:var(--deep);color:#fff;border-color:#4a887c}
+/* workspace */
+.ws{display:none;border-radius:24px;background:var(--deep);padding:40px;position:relative;overflow:hidden;color:var(--d2)}
+.ws.show{display:block;animation:open .6s var(--ease) both}
+@keyframes open{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.ws .glow{right:0;top:-120px;opacity:.25}
+.ws>:not(.glow){position:relative}
+.wtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.wbody{display:grid;grid-template-columns:360px minmax(0,1fr);gap:48px;margin-top:40px}
+.rail{display:flex;flex-direction:column;gap:40px}
+.lbl{color:var(--d3);margin-bottom:16px;display:block}
+.uchips{display:flex;flex-wrap:wrap;gap:8px}
+.uchip{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .4s var(--ease),transform .4s var(--ease),background .2s}
+.uchip.in{opacity:1;transform:none}
+.uchip[aria-pressed=false]{background:transparent;color:var(--d3);border:1px dashed var(--gb);text-decoration:line-through}
+.assume{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--d3);margin-top:12px;opacity:0;transition:opacity .4s}
+.assume.in{opacity:1}.assume button{color:var(--d-info);font-weight:500}
+.rerun{margin-top:12px;display:none}.rerun.show{display:inline-flex}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:12px;align-items:center;font-size:14px;color:#8c8c8c;transition:color .3s}
+.step .ico{font-size:20px}.step .m{margin-left:auto;color:var(--d3)}
+.step.run{color:#fff;font-weight:600}.step.run .ico{color:#d38660;animation:spin 1s linear infinite}.step.run .m{color:var(--d-cu)}
+.step.done{color:var(--d2)}.step.done .ico{color:var(--d-ok)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{height:4px;border-radius:999px;background:var(--glass);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--cu);border-radius:999px;transition:width .3s linear}
+.bridge{display:flex;flex-direction:column;gap:16px;opacity:0;transition:opacity .5s}
+.bridge.in{opacity:1}.bridge p{font-size:14px;color:var(--d3)}.bridge b{color:var(--d1);font-weight:500}
+.thread{display:flex;flex-direction:column;gap:32px}
+.ahead{display:flex;gap:12px;align-items:flex-start;font-size:20px;line-height:28px;font-weight:500;color:var(--d1)}
+.ahead .ico{font-size:20px;color:var(--d-info);margin-top:4px}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--d-cu);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.sk{border-radius:16px;background:var(--glass);border:1px solid var(--gb);padding:24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+.sk i{display:block;height:12px;border-radius:999px;background:var(--glass2)}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff14 50%,transparent 70%);animation:shim 1.4s infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.find{background:#fff;color:var(--t2);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.find.in{opacity:1;transform:none}
+.find .row{display:flex;justify-content:space-between;gap:8px}
+.find h4{font-size:20px;line-height:28px;font-weight:500}
+.by{display:flex;gap:4px;align-items:center;font-size:12px;font-weight:500;color:var(--cu-ink)}.by .ico{color:#a55731}
+.src{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid var(--b1);color:var(--pine);font-size:14px;font-weight:500;text-align:left;transition:background .2s,border-color .2s}
+.src:hover{background:var(--tint);border-color:var(--tint2)}.src span:not(.cite){flex:1}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.followup{margin-top:8px}
+.qline{display:flex;flex-direction:column;gap:8px}.qline .mono{color:var(--d3)}.qline p{font-size:30px;line-height:36px;color:var(--d1)}
+.earlier{display:flex;gap:12px;align-items:center;padding:12px 16px 12px 24px;border-radius:16px;background:var(--glass);border:1px solid var(--gb);animation:open .4s var(--ease)}
+.earlier .ico{font-size:20px;color:var(--d-ok)}.earlier div{flex:1}.earlier p{font-size:14px;color:var(--d2)}
+.textans{padding:24px;border-radius:16px;background:var(--glass);border:1px solid var(--gb);color:var(--d1);font-size:18px;line-height:28px}
+.textans .by{color:var(--d-cu);margin-bottom:8px}.textans .by .ico{color:#d38660}
+.cant{padding:40px;border-radius:24px;background:var(--glass);border:1px solid var(--gb);display:flex;flex-direction:column;gap:24px}
+.cant h3{font-size:24px;line-height:32px;display:flex;gap:16px;align-items:center}
+.cant h3 span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);font-size:20px;color:#fff}
+.cant>p{font-size:20px;line-height:28px;color:var(--d2)}
+.checked{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--d2)}
+.checked span{display:flex;gap:8px;align-items:center}.checked .ico{color:#8c8c8c}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.nx{background:#fff;color:var(--t2);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:left;opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease),background .2s}
+.nx.in{opacity:1;transform:none}.nx:hover{background:var(--tint)}
+.nx .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pine);font-size:20px}
+.nx .mono{color:var(--t3)}.nx b{font-weight:500;font-size:18px;color:var(--ink)}.nx p{font-size:14px;line-height:20px}.nx em{font:500 12px/16px var(--mono);text-transform:uppercase;font-style:normal;color:var(--pine);margin-top:auto}
+/* sections */
+.sec{padding:96px 0}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:40px}
+.qh .q{display:flex;gap:24px;align-items:center}
+.qh .bub{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pine);font-size:24px;flex:none}
+.qh h2{font-size:48px;line-height:48px}
+.qh .meta{text-align:right}.qh .meta .mono{color:var(--t3)}.qh .meta p{font-size:14px;color:var(--t2)}
+.dark .qh .bub{background:var(--glass2);color:#fff}.dark .qh .meta .mono{color:var(--d3)}.dark .qh .meta p{color:var(--d2)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--b1);flex-wrap:wrap}
+.tabs button{padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;line-height:20px;color:var(--t2);display:inline-flex;gap:8px;align-items:center;transition:background .3s var(--ease),color .3s}
+.tabs button[aria-selected=true]{background:var(--deep);color:#fff}
+.tabs .lab{padding:8px 8px 8px 12px;font-size:14px;color:var(--t3);font-weight:500}
+.sum{margin:40px 0 8px;font-size:30px;line-height:36px;color:var(--ink)}
+.shint{display:flex;gap:8px;align-items:center;color:var(--cu-ink);font-weight:500;font-size:14px}
+.list{margin-top:24px;border-top:1px solid var(--tint)}
+.rowi{display:flex;align-items:center;gap:32px;padding:24px;border-bottom:1px solid var(--tint);border-radius:16px;text-align:left;width:100%;transition:background .25s;animation:rowin .5s var(--ease) both}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
+.rowi:hover{background:var(--tint)}.rowi:hover .go{background:var(--deep);color:#fff}
+.date{width:72px;text-align:center;flex:none}.date b{display:block;font-size:36px;line-height:40px;font-weight:400;color:var(--ink)}.date span{color:var(--t3)}
+.rowi .pol{flex:1;display:flex;flex-direction:column;gap:4px}
+.rowi .pol b{font-size:20px;line-height:28px;font-weight:500;color:var(--ink)}.rowi .pol small{font-size:12px;color:var(--t3)}
+.rowi .fy{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--cu-ink)}.rowi .fy .ico{color:#a55731}
+.resp{width:96px;text-align:right}.resp b{display:block;font:500 12px/16px var(--mono);color:var(--ink)}.resp small{font-size:12px;color:var(--t3)}
+.go{width:40px;height:40px;border-radius:50%;border:1px solid var(--b2);display:grid;place-items:center;flex:none;transition:background .25s,color .25s}
+.lfoot{display:flex;gap:16px;align-items:center;margin-top:24px;font-size:14px;color:var(--t3)}
+/* listen */
+.listen{background:var(--deep)}
+.story{border-radius:24px;padding:48px;background:#3d3d3d29;border:1px solid #313131}
+.story .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;gap:16px}
+.story .head .mono{color:var(--d3)}.story h3{font-size:30px;line-height:36px;margin-top:4px}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.st .rail{display:flex;align-items:center;gap:0;margin-bottom:16px}
+.st .mk{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#4a887c;color:#fff;font-size:16px;flex:none}
+.st .mk.ai{background:var(--cu)}
+.st .ln{height:2px;flex:1;background:#4a887c;transform-origin:left}
+.reveal .st .ln{animation:draw 1s var(--ease) both}
+@keyframes draw{from{transform:scaleX(0)}}
+.st .tx{padding-right:24px}.st .mono{color:var(--d3)}.st .mono.ai{color:var(--d-cu)}
+.st b{display:block;font-weight:500;font-size:18px;line-height:28px;color:var(--d1);margin:8px 0 4px}.st p{font-size:14px;line-height:20px;color:var(--d2)}
+.morebar{display:flex;gap:16px;align-items:center;margin-top:24px;font-size:14px;color:var(--d3);flex-wrap:wrap}
+/* trust */
+.trustb{display:grid;grid-template-columns:420px minmax(0,1fr);gap:64px}
+.trustb .say{font-size:24px;line-height:32px;color:var(--ink)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:var(--tint);color:var(--pine);font-size:14px;font-weight:500;margin-top:24px}
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc details{border-radius:16px;padding:0;transition:background .3s}
+.acc details[open]{background:var(--tint)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px;font-size:20px;line-height:28px;font-weight:500;color:var(--ink);cursor:pointer;border-radius:16px}
+.acc summary::-webkit-details-marker{display:none}.acc summary:hover{background:var(--tint)}
+.acc summary .ico{font-size:20px;transition:transform .3s var(--ease)}.acc details[open] summary .ico{transform:rotate(180deg)}
+.acc p{padding:0 24px 24px;color:var(--t2)}
+/* footer */
+.askband{background:var(--deep);padding:96px 0;position:relative;overflow:hidden;text-align:center}
+.askband .glow{left:50%;top:40%;transform:translateX(-10%);opacity:.2;width:720px;height:320px}
+.askband .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.askband h2{font-size:48px;line-height:48px}
+.askband .composer{width:min(760px,100%);text-align:left}
+.links2{background:var(--deep);color:var(--d2);padding:64px 0 40px}
+.links2 .wrap{display:flex;flex-direction:column;gap:40px}
+.ltop{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;border-top:1px solid #ffffff14;padding-top:64px}
+.lcols{display:flex;gap:80px;flex-wrap:wrap}.lcols div{display:flex;flex-direction:column;gap:8px;font-size:14px}.lcols .mono{color:var(--d3);margin-bottom:4px}
+.legal{font-size:12px;color:var(--d3)}
+/* consultation view */
+.view{display:none}.view.on{display:block;animation:fade .5s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.chead{background:var(--tint);padding:40px 0 48px}
+.crumb{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--t3);margin-bottom:32px;gap:16px;flex-wrap:wrap}
+.ctx{display:flex;gap:8px;align-items:center;color:var(--cu-ink);font-weight:500}
+.chead h1{font-size:48px;line-height:48px;margin:16px 0 8px}
+.cmeta{display:flex;gap:40px;align-items:center;margin-top:32px;font-size:14px;flex-wrap:wrap}
+.stage{display:flex;gap:4px;width:320px}.stage div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--sub)}
+.stage i{height:4px;border-radius:999px;background:var(--tint2)}.stage .p i{background:var(--pine)}.stage .c i{background:var(--cu)}.stage .c{color:var(--cu-ink);font-weight:600}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:64px;padding:48px 0 96px}
+.ctabs{display:flex;gap:40px;border-bottom:1px solid var(--b1);margin-bottom:32px}
+.ctabs button{padding:0 0 8px;font-weight:500;color:var(--t3);border-bottom:2px solid transparent}.ctabs button[aria-selected=true]{color:var(--ink);border-color:var(--cu)}
+.points{display:flex;flex-direction:column;gap:32px;margin-top:24px}
+.pt{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;font-size:20px;line-height:28px;color:var(--ink)}
+.pt .mono{color:var(--t3);margin-top:6px}
+.asks{margin-top:40px;padding:24px;border-radius:16px;border:1px solid var(--b1)}
+.asks b{font-weight:500;font-size:18px;color:var(--ink);display:block;margin-bottom:16px}.asks li{font-size:14px;margin:8px 0 0 16px}
+.form{border-radius:24px;border:1px solid var(--b1);padding:40px;display:flex;flex-direction:column;gap:32px;box-shadow:0 24px 56px -12px #0f292114;align-self:start;position:sticky;top:88px}
+.form h3{font-size:24px;line-height:32px}
+.ras{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--t3);flex-wrap:wrap}
+.ras .chip{background:var(--deep);color:#fff;border-color:var(--pine)}
+.ras button.lnk{color:var(--pine);font-weight:500}
+fieldset{border:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend,.ql{font-weight:500;color:var(--ink);margin-bottom:8px;display:block}
+.opt{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:12px;border:1px solid var(--b2);cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{background:var(--tint)}
+.opt input{appearance:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--b3);margin:2px 0 0;flex:none;transition:border-width .2s,border-color .2s}
+.opt input:checked{border:6px solid var(--pine)}
+.opt:has(input:checked){background:var(--tint);border:2px solid var(--pine);padding:15px}
+.opt b{display:block;font-weight:500;color:var(--ink)}.opt small{font-size:14px;color:var(--t3)}
+.err{color:var(--err);font-size:14px;display:none}.err.show{display:block}
+.drafted{display:none;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:var(--cu-tint)}
+.drafted.show{display:flex;animation:fade .4s var(--ease)}
+.drafted .by{font-size:12px}
+.notes{display:none;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--tint)}
+.notes.show{display:flex;animation:fade .4s var(--ease)}
+.notes input{border:1px solid var(--b2);border-radius:8px;padding:8px 12px;background:#fff;font-size:16px}
+textarea{width:100%;min-height:136px;resize:vertical;border:1px solid var(--b2);border-radius:12px;padding:16px;font-size:16px;line-height:24px;color:var(--ink);background:#fff;outline:0;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+textarea.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.tfoot{display:flex;justify-content:space-between;font-size:14px;color:var(--t3)}
+.aibar{display:flex;gap:8px;flex-wrap:wrap}
+.wide{width:100%;justify-content:center}
+.small{font-size:14px;color:var(--t3)}
+/* review & done */
+.center{min-height:calc(100vh - 64px);background:var(--tint);padding:48px 0 96px}
+.card{max-width:720px;margin:0 auto;background:#fff;border-radius:24px;padding:48px;display:flex;flex-direction:column;gap:32px;box-shadow:0 32px 72px -16px #0f29211a}
+.card h2{font-size:30px;line-height:36px}
+.okbox{display:flex;gap:12px;align-items:center;padding:16px;border-radius:12px;background:var(--ok-tint);color:var(--ok-ink);font-weight:500;font-size:14px}.okbox .ico{font-size:20px}
+.kv{border-top:1px solid var(--tint)}.kv div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:16px 0;border-bottom:1px solid var(--tint);font-size:14px}
+.kv dt{color:var(--t3)}.kv dd{color:var(--ink);font-weight:500;margin:0}
+.cb{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink);cursor:pointer;padding:8px;border-radius:8px}
+.cb input{appearance:none;width:20px;height:20px;border-radius:4px;border:1.5px solid var(--b3);display:grid;place-items:center;flex:none;margin:0}
+.cb input:checked{background:var(--pine);border-color:var(--pine)}
+.cb input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.donev{padding:24px 0 96px}
+.dband{background:var(--deep);border-radius:24px;padding:64px;position:relative;overflow:hidden}
+.dband .glow{right:0;top:-140px;opacity:.25}
+.dband>:not(.glow){position:relative}
+.bigok{width:56px;height:56px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#fff;font-size:28px;animation:popin .6s var(--ease) both}
+@keyframes popin{from{transform:scale(.4);opacity:0}}
+.dband h1{font-size:60px;line-height:60px;margin:24px 0 16px;animation:fade .7s .15s var(--ease) both}
+.dband .ref{color:var(--d3);animation:fade .7s .25s var(--ease) both}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px}
+.tl .st .mk{background:var(--glass);border:1px solid var(--gb);color:var(--d2)}
+.tl .st:first-child .mk{background:var(--ok);border:0;color:#fff}
+.tl .st .ln{background:var(--glass2)}
+.tl .st .mono{color:var(--d3)}.tl .st:first-child .mono{color:var(--d-ok)}
+.tl .st{opacity:0;animation:fade .6s var(--ease) both}
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:#3d3d3d66;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-16px 0 48px #0000002e;overflow:auto;padding:40px;display:flex;flex-direction:column;gap:24px}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh div{display:flex;gap:8px;align-items:center;color:var(--t3)}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--b2);display:grid;place-items:center;font-size:20px}.x:hover{background:var(--tint)}
+.drawer h3{font-size:24px;line-height:32px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--b1);align-self:flex-start}
+.seg button{padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}.seg button[aria-selected=true]{background:var(--deep);color:#fff}
+.docb{border:1px solid var(--b1);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:24px}
+.docb b{font-weight:500;font-size:18px;color:var(--ink)}
+.cl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;color:var(--t3)}
+.cl.hi{background:var(--cu-tint);border-radius:8px;padding:12px;color:var(--ink);animation:flash 1.6s .4s var(--ease) both}
+@keyframes flash{0%{box-shadow:0 0 0 0 #c9693a66}40%{box-shadow:0 0 0 6px #c9693a33}100%{box-shadow:0 0 0 0 #c9693a00}}
+.cl .mono{margin-top:4px}.cl.hi .mono,.cl em{color:var(--cu-ink)}.cl em{font:500 12px/16px var(--mono);text-transform:uppercase;font-style:normal;display:block;margin-top:8px}
+.dsum{background:var(--tint);border-radius:16px;padding:16px 24px;display:flex;flex-direction:column;gap:8px}
+.dsum p{color:var(--ink);font-weight:500}.dsum small{font-size:14px;color:var(--t2)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:50;pointer-events:none}
+.modal .box{background:#fff;border-radius:24px;padding:40px;width:min(440px,92vw);text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center;opacity:0;transform:scale(.96);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.modal.on{pointer-events:auto}.modal.on .box{opacity:1;transform:none}
+.modal .ib{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pine);font-size:28px}
+.code{font:500 30px/36px var(--mono);letter-spacing:0;color:var(--ink)}
+.spin{animation:spin 1s linear infinite}
+.badge{position:fixed;left:16px;bottom:16px;z-index:60;background:var(--deep);color:var(--d2);padding:8px 12px;border-radius:999px;font:500 12px/16px var(--mono);text-transform:uppercase;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1100px){.wrap{padding:0 24px}.row1{grid-template-columns:1fr}.photo{min-height:480px}.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.wbody,.cbody,.trustb{grid-template-columns:1fr}.next{grid-template-columns:repeat(2,minmax(0,1fr))}.form{position:static}}
+@media (max-width:700px){.row2,.grid,.next,.stepper,.tl{grid-template-columns:1fr}.ask{padding:32px 24px}.ask h1{font-size:40px;line-height:44px}.qh{flex-direction:column;align-items:flex-start}.qh h2{font-size:36px;line-height:40px}.qh .meta{text-align:left}.rowi{flex-wrap:wrap;gap:16px;padding:24px 16px}.rowi .pol{flex:1 1 100%;order:-1}.rowi .go{display:none}.resp{text-align:left}.ws,.dband,.story,.card,.form{padding:24px}.pt{grid-template-columns:1fr}.util .lang{display:none}.browse{flex-wrap:wrap;gap:12px}.sug{flex-wrap:wrap}.story .head{flex-wrap:wrap;align-items:flex-start}.lfoot{flex-wrap:wrap}.nav .xl{display:none}.lfoot .btn,.morebar .btn{white-space:normal}.story h3{font-size:24px;line-height:32px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#home" data-home aria-label="Sada home">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="8" cy="16" r="4" fill="#1f6b5c"/><path d="M15 8.5a10 10 0 0 1 0 15" stroke="#1f6b5c" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4.5a15.5 15.5 0 0 1 0 23" stroke="#1f6b5c" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M25 1.5a20 20 0 0 1 0 29" stroke="#1f6b5c" stroke-width="2.4" stroke-linecap="round" opacity=".3"/></svg>
+    <b>Sada</b><i lang="ar">صدى</i></a>
+  <nav class="links" aria-label="Main"><a href="#open" data-scroll="open">Consultations</a><a href="#listen" data-scroll="listen">What changed</a><a href="#open" data-scroll="open">Ministries</a><a href="#trust" data-scroll="trust">How it works</a></nav>
+  <div class="util"><span class="lang" style="display:flex;gap:8px;align-items:center"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg><span lang="ar">العربية</span></span><button class="btn tert sm" id="signinNav">Sign in<span class="xl"> with National ID</span></button></div>
+</div></header>
+
+<main id="home" class="view on">
+  <section class="hero"><div class="wrap">
+    <div class="bento" id="bento">
+      <div class="row1">
+        <div class="tile ask">
+          <svg class="rings" viewBox="0 0 640 640" fill="none" aria-hidden="true"><g stroke="#1f6b5c"><circle cx="320" cy="320" r="150" opacity=".6"/><circle cx="320" cy="320" r="230" opacity=".47"/><circle cx="320" cy="320" r="310" opacity=".34"/></g></svg>
+          <div class="glow"></div>
+          <div>
+            <div class="status"><span class="dot"></span><span class="mono">24 consultations open · 3 close this week</span></div>
+            <h1>Policy is being written<br>Add your voice</h1>
+            <p class="lead">Read what the government is proposing, say what you think, and see what changed because of it.</p>
+          </div>
+          <div>
+            <form class="composer" data-ask>
+              <label class="in"><span class="sr">Ask Sada</span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg><input name="q" autocomplete="off" placeholder="Ask what's being decided about your work, home or family"></label>
+              <div class="foot"><span class="trust"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><span class="mono">Answers only from official published documents</span></span><button class="send" aria-label="Ask"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button></div>
+            </form>
+            <p class="hint" aria-live="polite"></p>
+            <div class="try"><span class="mono">Try</span>
+              <button class="trylink" data-q="Is anything being decided that affects my café?"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Anything affecting my café?</button>
+              <button class="trylink" data-q="What's changing at my kids' school?"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>Changes at my kids' school</button>
+              <button class="trylink" data-q="Are there new rules for renters?"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg>New rules for renters</button>
+            </div>
+            <div class="browse">Prefer to look yourself?<button class="btn glass2 md" data-scroll="open" data-tab="everyone">Browse all 24 consultations<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
+          </div>
+        </div>
+        <div class="tile photo" id="personas" aria-roledescription="carousel" aria-label="Who is Sada for"></div>
+      </div>
+      <div class="row2">
+        <div class="tile dt"><span class="mono">Closing soonest</span><span class="big" style="color:var(--cu-ink)">06 days</span><b style="font-weight:500;color:var(--ink)">Single-use plastics ban for food outlets</b><button class="btn primary sm" style="align-self:flex-start;margin-top:auto" data-consult="plastics">Read and respond<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
+        <div class="tile dt info"><span class="mono">Voices this month</span><span class="big" data-count="41212">0</span><div class="bars" id="bars"></div><small class="small">Responses per day, last 20 days</small></div>
+        <div class="tile dt cu"><span class="mono">Your voice, echoed</span><span class="big">68%</span><p style="color:var(--ink);font-size:14px">asked cafés to open until midnight. The municipality agreed for Thursdays and Fridays.</p><button class="mono" style="color:var(--cu-ink);text-align:left;margin-top:auto" data-scroll="listen">See all 132 decisions →</button></div>
+        <div class="tile dt"><span class="mono">Start with who you are</span><b style="font-weight:500;font-size:18px;color:var(--ink)">See what affects you, no AI needed</b><div class="chips" id="startChips"></div></div>
+      </div>
+    </div>
+    <div class="ws" id="ws" aria-live="polite"></div>
+  </div></section>
+
+  <section class="sec" id="open"><div class="wrap">
+    <div class="qh"><div class="q"><span class="bub"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg></span><h2>What's open for me?</h2></div><div class="meta"><span class="mono">Asked 3,104 times this week</span><p>Answered from 24 open consultations</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Show what affects me as" id="tabs"></div>
+    <p class="sum" id="sum"></p>
+    <p class="shint" id="shint"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg><span></span></p>
+    <div class="list" id="list"></div>
+    <div class="lfoot"><span id="more">19 more are open.</span><button class="btn tert sm">See all 24 open consultations<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
+  </div></section>
+
+  <section class="sec listen dark" id="listen"><div class="wrap">
+    <div class="qh"><div class="q"><span class="bub"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg></span><h2>Did anyone listen?</h2></div><div class="meta"><span class="mono">61% of decisions changed</span><p>Across 132 decisions published this year</p></div></div>
+    <div class="story" id="story">
+      <div class="head"><div><span class="mono">One decision, start to finish</span><h3>Café and restaurant closing hours</h3></div><span class="tag ok">Changed after public input</span></div>
+      <div class="stepper" id="stepper"></div>
+    </div>
+    <div class="morebar">More decisions:<button class="btn glass sm">End of the school year · changed<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button><button class="btn glass sm">Delivery app commission · kept, with reasons<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div>
+  </div></section>
+
+  <section class="sec" id="trust"><div class="wrap">
+    <div class="qh"><div class="q"><span class="bub"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg></span><h2>Can I trust Sada's answers?</h2></div><div class="meta"><span class="mono">The most asked question about Sada</span><p>Answered by the Government Digital Office</p></div></div>
+    <div class="trustb">
+      <div><p class="say">Sada is a reading assistant, not a decision maker. It finds and explains what has been published. Nothing more.</p><span class="pill"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg>Every answer cites a source like this one</span></div>
+      <div class="acc" id="acc"></div>
+    </div>
+  </div></section>
+
+  <section class="askband dark"><div class="glow"></div><div class="wrap">
+    <h2>What would you like to ask?</h2>
+    <form class="composer" data-ask>
+      <label class="in"><span class="sr">Ask Sada</span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg><input name="q" autocomplete="off" placeholder="Ask what's being decided about your work, home or family"></label>
+      <div class="foot"><span class="trust"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg><span class="mono">Answers only from official published documents</span></span><button class="send" aria-label="Ask"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button></div>
+    </form>
+  </div></section>
+  <footer class="links2 dark"><div class="wrap">
+    <div class="ltop"><div><a class="logo" href="#home" data-home style="color:#fff"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="8" cy="16" r="4" fill="#60968b"/><path d="M15 8.5a10 10 0 0 1 0 15" stroke="#60968b" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4.5a15.5 15.5 0 0 1 0 23" stroke="#60968b" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M25 1.5a20 20 0 0 1 0 29" stroke="#60968b" stroke-width="2.4" stroke-linecap="round" opacity=".3"/></svg><b style="color:#fff">Sada</b><i lang="ar" style="color:var(--d3)">صدى</i></a><p class="small" style="color:var(--d3);margin-top:16px">The national platform for public consultation</p></div>
+      <div class="lcols"><div><span class="mono">Take part</span><a href="#open" data-scroll="open">Open consultations</a><a href="#open" data-scroll="open">Closing soon</a><a href="#listen" data-scroll="listen">What changed</a></div><div><span class="mono">About</span><a href="#trust" data-scroll="trust">How Sada works</a><a href="#trust" data-scroll="trust">How the assistant works</a><span>Open data</span></div><div><span class="mono">Help</span><span>Accessibility</span><span>Privacy</span><span>Contact</span></div></div></div>
+    <p class="legal">Sada is a fictional platform designed for a UX task. All policies, numbers and ministries are invented, and the assistant's replies are scripted.</p>
+  </div></footer>
+</main>
+
+<main id="consultation" class="view"></main>
+<main id="review" class="view"></main>
+<main id="done" class="view"></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Source"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Sign in with National ID"><div class="box" id="mbox"></div></div>
+<div class="badge">Prototype · scripted replies</div>
+
+<script>
+{
+const P={"waveform": "M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z", "arrow-up": "M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z", "arrow-right": "M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z", "arrow-up-right": "M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z", "arrow-left": "M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z", "check": "M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z", "check-circle": "M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z", "x": "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z", "caret-down": "M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z", "file-text": "M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z", "lock-simple": "M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z", "info": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z", "clock": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z", "users": "M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z", "storefront": "M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z", "buildings": "M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z", "user": "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z", "bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "globe": "M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z", "chat-circle-text": "M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z", "identification-card": "M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z", "circle-notch": "M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a8,8,0,0,1,6.68,14.54C60.15,61.59,40,93.27,40,128a88,88,0,0,0,176,0c0-34.73-20.15-66.41-51.34-80.73a8,8,0,0,1,6.68-14.54C208.19,49.64,232,87,232,128Z", "list-checks": "M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"};
+const I=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 256 256" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- data ---------- */
+const C={
+ plastics:{t:'Single-use plastics ban for food outlets',o:'Draft Regulation No. 14 of 2026',m:'Ministry of Climate and Environment',topic:'Environment',d:'08',mo:'Dec',cl:'Closes in 6 days',urgent:1,r:'2,184',
+   fy:{business:'Plastic cups, lids and stirrers would need to be replaced by January 2028'},why:'Cafés would have to replace plastic cups, lids and stirrers with compostable ones by January 2028.',src:'Draft Regulation 14/2026, §3.2',
+   sec:'Section 3. Food service items',clauses:[['3.1','This section applies to every outlet that serves food or drinks to the public.'],['3.2','Food outlets shall replace single-use plastic cups, lids and stirrers with compostable alternatives no later than 1 January 2028.',1],['3.3','Outlets with fewer than 10 staff may apply for a 6 month extension under Article 9.']],extra:'Sada also found 3.3: small outlets can ask for 6 more months.',
+   points:[['What changes','Cups, lids and stirrers must be compostable. Single-use plastic versions are banned for food outlets.'],['When','From 1 January 2028. Outlets with fewer than 10 staff can ask for 6 more months.'],['Who it affects','Every outlet that serves food or drinks to the public, including cafés, restaurants and food trucks.']],
+   qs:['Do you support banning single-use plastic items in food outlets?','Is 1 January 2028 workable for your business?','What support would help you switch?'],notes:'cups ok, compostable lids cost 3x, need more time',
+   drafts:['Switching cups is fine, but compostable lids cost about three times more. Small cafés like mine need until mid 2029 to use up stock and find suppliers.','Cups are fine. Lids cost three times more, so small cafés need until mid 2029.']},
+ transport:{t:'School transport fees for public schools',o:'Ministerial Decision Draft 7 of 2026',m:'Ministry of Education',topic:'Education',d:'14',mo:'Dec',cl:'Closes in 12 days',r:'5,930',fy:{parent:'The school bus fee would rise by about 28% a term'},why:'The termly school bus fee would rise by about 28%, with a discount for a second child.',src:'Ministerial Decision Draft 7/2026, §2'},
+ seating:{t:'New fees for outdoor café seating',o:'Municipal Fees Amendment, Article 7',m:'Capital Municipality',topic:'Business',d:'20',mo:'Dec',cl:'Closes in 18 days',r:'812',fy:{business:'Your sidewalk seating fee would rise by about 60% a year'},why:'The yearly fee per square metre of sidewalk seating would rise by about 60%.',src:'Municipal Fees Amendment, Art. 7'},
+ leave:{t:'Paid leave for new fathers',o:'Labour Policy Paper 05 of 2026',m:'Ministry of Human Resources',topic:'Employment',d:'23',mo:'Dec',cl:'Closes in 21 days',r:'11,407',fy:{business:'Applies if you employ staff. New fathers would get 10 paid days',parent:'New fathers would get 10 paid days instead of 5',employee:'New fathers would get 10 paid days instead of 5'},why:'Applies if you employ staff. New fathers would get 10 paid days.',src:'Labour Policy Paper 05/2026, §2'},
+ speed:{t:'Lower speed limits near schools',o:'Traffic Rules, Draft Amendment 2',m:'Ministry of Interior',topic:'Transport',d:'01',mo:'Jan',cl:'Closes in 30 days',r:'3,276',fy:{parent:'The limit outside schools would drop to 30 km/h at drop-off times'},why:'The limit outside schools would drop to 30 km/h at morning and afternoon drop-off.',src:'Traffic Rules Draft Amendment 2, §4'},
+ water:{t:'Water tariffs for homes',o:'Utilities Tariff Review 2027',m:'Ministry of Energy and Infrastructure',topic:'Utilities',d:'04',mo:'Jan',cl:'Closes in 33 days',r:'7,840',fy:{renter:'Water would be billed to the tenant, not the landlord, from 2027'},why:'From 2027 water would be billed to whoever lives in the home, including tenants.',src:'Utilities Tariff Review 2027, §5'},
+ deposit:{t:'Cap on rental deposits',o:'Tenancy Regulation, Draft Article 12',m:'Real Estate Authority',topic:'Housing',d:'09',mo:'Jan',cl:'Closes in 38 days',r:'4,112',fy:{renter:'Deposits would be capped at one month of rent',student:'Student housing deposits would be capped at one month'},why:'Deposits for homes would be capped at one month of rent, returned within 30 days.',src:'Tenancy Regulation, Draft Art. 12'},
+ pass:{t:'Student public transport pass',o:'Mobility Strategy, Measure 6',m:'Public Transport Authority',topic:'Transport',d:'12',mo:'Jan',cl:'Closes in 41 days',r:'2,906',fy:{student:'Full-time students would pay half price on buses and metro'},why:'Full-time students would pay half price on buses and the metro.',src:'Mobility Strategy, Measure 6'},
+ grants:{t:'University grant rules',o:'Higher Education Grants Policy 2027',m:'Ministry of Education',topic:'Education',d:'15',mo:'Jan',cl:'Closes in 44 days',r:'6,233',fy:{student:'Grants would be linked to family income, not only grades'},why:'Grants would be linked to family income as well as grades.',src:'Higher Education Grants Policy, §3'},
+ wage:{t:'Hospitality minimum wage',o:'Ministry agenda, Q1 2027',m:'Ministry of Human Resources',topic:'Employment',why:'A minimum wage for café and restaurant staff. Not open yet, so you can\'t respond today.',src:'Ministry agenda, Q1 2027',upcoming:'Opens 15 Jan'}
+};
+const ORDER=['plastics','transport','seating','leave','speed'];
+const PERS={everyone:{l:'Everyone'},business:{l:'Business owner',i:'storefront',list:['plastics','seating','leave']},parent:{l:'Parent',i:'users',list:['transport','speed','leave']},student:{l:'Student',i:'user',list:['pass','grants','deposit']},renter:{l:'Renter',i:'buildings',list:['water','deposit']},employee:{l:'Employee',i:'buildings',list:['leave']}};
+const SLIDES=[{k:'parent',img:'img/parent.jpg',alt:'A father walking his daughter to school',lab:'Have children at school?',txt:"See what's changing for schools, fees and school transport.",q:"What's changing at my kids' school?"},
+ {k:'business',img:'img/business.jpg',alt:'A café owner checking a tablet behind her counter',lab:'Run a café or shop?',txt:"See what's being decided for your business, with one question.",q:'Is anything being decided that affects my café?'},
+ {k:'student',img:'img/student.jpg',alt:'A university student walking across campus',lab:'Studying or about to?',txt:"See what's being decided about universities, grants and housing.",q:'What is being decided for students?'},
+ {k:'renter',img:'img/renter.jpg',alt:'A tenant at the door of his apartment',lab:'Renting your home?',txt:"See what's being decided about rent, deposits and contracts.",q:'Are there new rules for renters?'}];
+const ANS={
+ cafe:{u:['Food and beverage','Small business','Commercial lease','Capital region'],h:'3 open consultations and 1 upcoming one could affect your café',f:[['plastics','ok','Directly applies'],['seating','ok','Directly applies'],['leave','i','Might apply'],['wage','n','Upcoming']],who:'a café',persona:'business'},
+ parent:{u:['Parent','School transport','Capital region'],h:'3 open consultations could affect your family',f:[['transport','ok','Directly applies'],['speed','ok','Directly applies'],['leave','i','Might apply']],who:'a parent',persona:'parent'},
+ renter:{u:['Renting a home','Housing','Capital region'],h:'2 open consultations could affect you as a renter',f:[['water','ok','Directly applies'],['deposit','ok','Directly applies']],who:'a renter',persona:'renter'},
+ student:{u:['Student','Higher education','Capital region'],h:'3 open consultations could affect you as a student',f:[['pass','ok','Directly applies'],['grants','ok','Directly applies'],['deposit','i','Might apply']],who:'a student',persona:'student'}};
+const STEPS=[['Open consultations',24,'checked'],['Draft regulations',6,'checked'],['Published documents',312,'read'],['Ranking by how they affect you',0,'found']];
+const FAQ=[['Where do its answers come from?','Only from drafts, consultation papers and decision reports published on Sada. Every finding links to the exact section it came from.'],['What happens when it doesn\'t know?','It says so, explains why, and points you to the closest consultation, the authority responsible, or a way to suggest the topic.'],['Can it submit an opinion for me?','No. It can help you put your thoughts into words, but only you can review and submit.'],['Does it keep what I ask?','Questions are used to answer you and deleted after 30 days. They are never linked to your National ID.']];
+const ST=[['12 Jan','Draft published','Cafés would close at 11 pm every day'],['12 Jan – 9 Feb','9,412 people responded','Owners, residents and workers took part'],['20 Feb','Sada grouped the responses','68% asked for later weekend hours. Checked by the Municipality',1],['14 Mar','Decision published','Midnight on Thursdays and Fridays, with reasons'],['1 Apr','In effect','Applies to every food outlet in the city']];
+
+/* ---------- state ---------- */
+const S={persona:'everyone',ans:null,consult:'plastics',stance:'',answer:'',signed:false,busy:false};
+
+/* ---------- home: personas carousel ---------- */
+const pv=$('#personas'); let si=0, timer;
+pv.innerHTML=SLIDES.map((s,i)=>`<div class="slide${i?'':' on'}" aria-hidden="${i?'true':'false'}"><img src="${s.img}" alt="${esc(s.alt)}"></div>`).join('')+
+ `<div class="pcard"><div class="top"><span class="mono" id="plab"></span><span class="pdots"><span class="mono n" id="pn"></span>${SLIDES.map((s,i)=>`<button aria-label="Show ${esc(s.lab)}" data-i="${i}"></button>`).join('')}</span></div><p id="ptxt"></p><button class="btn tert sm" id="pask">Ask Sada${I('arrow-right')}</button></div>`;
+function showSlide(i){si=(i+SLIDES.length)%SLIDES.length;$$('.slide',pv).forEach((e,j)=>{e.classList.toggle('on',j===si);e.setAttribute('aria-hidden',j!==si)});$$('.pdots button',pv).forEach((b,j)=>b.classList.toggle('on',j===si));$('#plab').textContent=SLIDES[si].lab;$('#pn').textContent=`${si+1} / ${SLIDES.length}`;$('#ptxt').textContent=SLIDES[si].txt;}
+const play=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>showSlide(si+1),6000)};
+showSlide(0);play();
+pv.addEventListener('mouseenter',()=>clearInterval(timer));pv.addEventListener('mouseleave',play);pv.addEventListener('focusin',()=>clearInterval(timer));
+pv.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d){showSlide(+d.dataset.i);play();}if(e.target.closest('#pask'))ask(SLIDES[si].q);});
+
+/* ---------- home: tiles ---------- */
+$('#bars').innerHTML=[18,24,20,30,26,34,40,32,44,38,52,46,58,50,64,56,48,60,70,66].map((v,i,a)=>`<i style="height:${v}px;opacity:${i===a.length-2?1:.35+.03*i};${i===a.length-2?'background:var(--cu);':''}animation-delay:${i*30}ms"></i>`).join('');
+$('#startChips').innerHTML=['business','parent','student','renter','employee'].map(k=>`<button class="chip" data-persona="${k}">${I(PERS[k].i)}${PERS[k].l}</button>`).join('');
+const countEl=$('[data-count]');
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){countUp(countEl,41212,1200,v=>v.toLocaleString('en'));o.disconnect();}})}).observe(countEl);
+function countUp(el,to,ms,fmt=v=>v){if(RM){el.textContent=fmt(to);return Promise.resolve();}return new Promise(r=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+
+/* ---------- home: what's open ---------- */
+$('#tabs').innerHTML=`<span class="lab">I am</span>`+Object.entries(PERS).map(([k,p])=>`<button role="tab" data-persona="${k}" aria-selected="${k==='everyone'}">${p.i?I(p.i):''}${p.l}</button>`).join('');
+function row(id,pk){const c=C[id];const fy=pk&&c.fy&&c.fy[pk];return `<button class="rowi" data-consult="${id}"><span class="date"><b>${c.d}</b><span class="mono">${c.mo}</span></span><span class="pol"><b>${esc(c.t)}</b><small>${esc(c.o)} · ${esc(c.m)}</small>${fy?`<span class="fy">${I('waveform')}For you: ${esc(fy)}</span>`:''}</span><span class="tag n">${esc(c.topic)}</span><span class="resp"><b>${c.r}</b><small>responses</small></span><span class="go">${I('arrow-right')}</span></button>`}
+function setPersona(k){S.persona=k;$$('#tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.persona===k));
+ const ids=k==='everyone'?ORDER:PERS[k].list;
+ $('#sum').textContent=k==='everyone'?'24 consultations are open. These 5 close first.':`${ids.length} open consultation${ids.length>1?'s':''} affect${ids.length>1?'':'s'} you as ${/^[aeiou]/i.test(PERS[k].l)?'an':'a'} ${PERS[k].l.toLowerCase()}. Sada explains why under each one.`;
+ $('#shint span').textContent=k==='everyone'?'Pick who you are above and Sada will show only what affects you, and why.':'Sorted by Sada for you. Choose Everyone to see all open consultations.';
+ $('#list').innerHTML=ids.map((id,i)=>row(id,k==='everyone'?null:k).replace('class="rowi"',`class="rowi" style="animation-delay:${i*60}ms"`)).join('');
+ $('#more').textContent=`${24-ids.length} more are open.`;}
+setPersona('everyone');
+$('#acc').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${esc(f[0])}${I('caret-down')}</summary><p>${esc(f[1])}</p></details>`).join('');
+$('#stepper').innerHTML=ST.map((s,i)=>`<div class="st"><div class="rail"><span class="mk${s[3]?' ai':''}">${I(s[3]?'waveform':'check')}</span>${i<ST.length-1?`<span class="ln" style="animation-delay:${i*200}ms"></span>`:''}</div><div class="tx"><span class="mono${s[3]?' ai':''}">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div></div>`).join('');
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){$('#story').classList.add('reveal');o.disconnect();}})},{threshold:.4}).observe($('#story'));
+
+/* ---------- routing ---------- */
+function go(v,scrollTop=true){$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(scrollTop)window.scrollTo({top:0,behavior:RM?'auto':'smooth'});}
+function toSection(id,tab){go('home',false);if(S.ans)closeWs();if(tab)setPersona(tab);requestAnimationFrame(()=>$('#'+id).scrollIntoView({behavior:RM?'auto':'smooth'}));}
+
+/* ---------- the agent ---------- */
+const ws=$('#ws');
+function route(q){const s=q.toLowerCase();
+ if(/renter|renting|tenant|landlord/.test(s))return'renter';
+ if(/\brent\b/.test(s))return'cant';
+ if(/school|kid|child|parent/.test(s))return'parent';
+ if(/student|universit|study|grant/.test(s))return'student';
+ if(/caf|coffee|restaurant|shop|business|food/.test(s))return'cafe';
+ return'unknown';}
+function ask(q){q=(q||'').trim();const hint=$('.ask .hint');
+ if(!q){hint.textContent='Type a question, or pick one of the examples below.';$('.ask input').focus();return;}
+ hint.textContent='';const r=route(q);$$('[data-ask] input').forEach(i=>i.value='');
+ go('home',false);window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+ if(r==='cant'||r==='unknown'){openWs(q,null);return;}
+ openWs(q,r);}
+function openWs(q,key){S.ans={q,key,run:(S.ans?.run||0)+1};
+ $('#bento').style.display='none';ws.classList.remove('show');void ws.offsetWidth;ws.classList.add('show');
+ const A=key?ANS[key]:null;
+ ws.innerHTML=`<div class="glow"></div><div class="wtop"><button class="btn glass sm" id="wsBack">${I('arrow-left')}Back to home</button><span class="mono" style="color:var(--d3)">Answers only from official published documents</span></div>
+ <form class="composer" data-ask data-new><label class="in"><span class="sr">Your question</span>${I('waveform')}<input name="q" autocomplete="off" value="${esc(q)}"></label><div class="foot"><span class="trust">${I('lock-simple')}<span class="mono">Edit and ask again to start a new search</span></span><button class="send" aria-label="Ask again">${I('arrow-up')}</button></div></form>
+ <div class="wbody"><div class="rail">
+   <div><span class="mono lbl">Sada understood</span><div class="uchips" id="uchips"></div><p class="assume" id="assume">${I('info')}Region assumed from your location.<button>Change</button></p><button class="btn glass sm rerun" id="rerun">Update results${I('arrow-right')}</button></div>
+   <div><span class="mono lbl" id="steplbl">Working</span><div class="steps" id="steps"></div><div class="prog"><i id="prog"></i></div></div>
+   <div class="bridge" id="bridge"><p>Without Sada: <b><span id="wo">0</span> consultations from 9 ministries</b> to open one by one.</p><button class="btn glass sm" id="inlist">Show these in the list${I('arrow-right')}</button></div>
+   <button class="btn glass sm" id="stop" style="align-self:flex-start">Stop</button>
+ </div><div class="thread" id="thread"></div></div>`;
+ runSearch(q,A);}
+function closeWs(){S.ans=null;ws.classList.remove('show');ws.innerHTML='';$('#bento').style.display='';}
+async function runSearch(q,A){const run=S.ans.run;const alive=()=>S.ans&&S.ans.run===run;
+ const th=$('#thread');
+ const uc=$('#uchips');const chips=A?A.u:['Your question','Published documents'];
+ uc.innerHTML=chips.map(c=>`<button class="uchip" aria-pressed="true">${esc(c)}${I('check')}</button>`).join('');
+ $('#steps').innerHTML=STEPS.map(s=>`<div class="step">${I('clock')}<span>${s[0]}</span><span class="m mono">Next</span></div>`).join('');
+ th.innerHTML=`<p class="ahead">${I('waveform')}<span id="ah">Looking for what affects ${A?esc(A.who):'you'} in the Capital region</span></p><div class="grid" id="grid">${'<div class="sk"><i style="width:112px;height:16px"></i><i style="width:70%;height:24px"></i><i></i><i style="width:80%"></i><i style="height:32px;border-radius:8px"></i></div>'.repeat(A?Math.min(A.f.length,4):2)}</div>`;
+ for(const [i,c] of $$('.uchip',uc).entries()){await sleep(140);if(!alive())return;c.classList.add('in');}
+ await sleep(120);$('#assume').classList.add('in');
+ const stepEls=$$('.step');const prog=$('#prog');
+ for(let i=0;i<STEPS.length;i++){if(!alive())return;const el=stepEls[i],[lab,n,unit]=STEPS[i];
+  el.className='step run';el.firstElementChild.outerHTML=I('circle-notch');const m=$('.m',el);
+  if(i<3){await countUp({set textContent(v){m.textContent=`${v} ${unit}`}},n,i===2?1400:500);}else{await sleep(600);m.textContent=A?`${A.f.length} found`:'0 found';}
+  prog.style.width=`${(i+1)/STEPS.length*100}%`;
+  el.className='step done';el.firstElementChild.outerHTML=I('check-circle');if(i<3)m.textContent=`${n} ${unit}`;await sleep(120);}
+ if(!alive())return;
+ $('#steplbl').textContent='Searched in 4.2 seconds';$('#stop').remove();
+ if(!A){th.innerHTML='';renderCant(th,S.ans.q,true);return;}
+ await typeIn($('#ah'),A.h);
+ const g=$('#grid');g.innerHTML=A.f.map(([id,fit,fitl],n)=>findCard(id,fit,fitl,n+1)).join('');
+ for(const c of $$('.find',g)){await sleep(140);c.classList.add('in');}
+ const b=$('#bridge');b.classList.add('in');countUp($('#wo'),24,900);
+ th.insertAdjacentHTML('beforeend',followup(A));}
+function findCard(id,fit,fitl,n){const c=C[id];const up=!!c.upcoming;
+ return `<article class="find"><div class="row"><span class="tag ${fit}">${fitl}</span><span class="tag ${c.urgent?'w':'n'}">${esc(c.upcoming||c.cl)}</span></div><h4>${esc(c.t)}</h4><div><p class="by">${I('waveform')}Summary by Sada</p><p style="margin-top:4px">${esc(c.why)}</p></div>
+ <button class="src" data-src="${id}" data-n="${n}">${I('file-text')}<span>${esc(c.src)}</span><span class="cite">${n}</span></button>
+ <div class="acts">${up?`<button class="btn sec sm" data-notify>${I('bell')}Notify me</button>`:`<button class="btn primary sm" data-consult="${id}">Give your opinion${I('arrow-right')}</button>`}<button class="btn tert sm" data-about="${id}">Ask about this</button></div></article>`}
+function followup(A){const qs=A===ANS.cafe?['When would the plastics ban start?','What would it cost me?','Will my rent go up next year?']:['When do these close?','Will my rent go up next year?'];
+ return `<div class="followup" id="fu"><form class="composer" data-ask data-follow><label class="in"><span class="sr">Ask a follow-up</span>${I('waveform')}<input name="q" autocomplete="off" placeholder="Ask a follow-up about these"></label><div class="foot"><span class="trust">${I('lock-simple')}<span class="mono">Answers only from official published documents</span></span><button class="send" aria-label="Ask">${I('arrow-up')}</button></div></form>
+ <div class="try"><span class="mono">Try</span>${qs.map(q=>`<button class="trylink" data-follow="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`}
+async function typeIn(el,text){el.classList.add('caret');el.textContent='';if(RM){el.textContent=text;el.classList.remove('caret');return;}for(const ch of text){el.textContent+=ch;await sleep(14);}el.classList.remove('caret');}
+async function streamWords(el,text,ms=40){el.textContent='';const w=text.split(' ');for(let i=0;i<w.length;i++){el.textContent+=(i?' ':'')+w[i];await sleep(ms);}}
+const FOLLOW={
+ 'when would the plastics ban start?':['text','From <b>1 January 2028</b>. Outlets with fewer than 10 staff can ask for 6 more months under Article 9.','plastics',1],
+ 'what would it cost me?':['text','The draft doesn\'t set prices. The ministry\'s impact note says compostable lids cost about three times more than plastic ones today, and expects the gap to shrink by 2028. Your exact cost depends on your supplier.','plastics',1],
+ 'when do these close?':['text','The first one closes in 12 days. You can respond any time before the closing date, and Sada can remind you.',null,0]};
+async function follow(q){q=q.trim();if(!q||S.busy)return;S.busy=true;const th=$('#thread');const fu=$('#fu');
+ const k=q.toLowerCase();const f=FOLLOW[k];const rentish=route(q)==='cant'||!f;
+ if(rentish){const grid=$('#grid');if(grid){const summary=`<div class="earlier">${I('check-circle')}<div><span class="mono" style="color:var(--d3)">Earlier</span><p>${esc(S.ans.q)} · ${grid.children.length} findings</p></div><button class="btn glass sm" data-show-earlier>Show</button></div>`;grid.style.display='none';$('.ahead',th).style.display='none';th.insertAdjacentHTML('afterbegin',summary);}}
+ fu.remove();
+ th.insertAdjacentHTML('beforeend',`<div class="qline"><span class="mono">You asked</span><p>${esc(q)}</p></div><p class="ahead" id="thinking">${I('circle-notch','spin')}<span>Reading the published documents…</span></p>`);
+ await sleep(900);$('#thinking').remove();
+ if(rentish){renderCant(th,q,false);}
+ else{const [_, txt, src, n]=f;const box=document.createElement('div');box.className='textans';box.innerHTML=`<p class="by">${I('waveform')}Summary by Sada</p><p class="t"></p>${src?`<button class="src" style="margin-top:16px" data-src="${src}" data-n="${n}">${I('file-text')}<span>${esc(C[src].src)}</span><span class="cite">${n}</span></button>`:''}`;th.appendChild(box);
+  const t=$('.t',box);const plain=txt.replace(/<[^>]+>/g,'');await streamWords(t,plain,45);t.innerHTML=txt;}
+ th.insertAdjacentHTML('beforeend',followup(S.ans.key?ANS[S.ans.key]:ANS.cafe));S.busy=false;}
+function renderCant(th,q,first){const box=document.createElement('div');box.className='cant';
+ const isRent=/\brent\b/i.test(q);
+ const steps=isRent?[['Closest related','Commercial Tenancy Law','Closed in 2025. See what changed after 6,120 responses.','See what changed →','file-text','listen'],['Browse it yourself','Housing and tenancy','3 open consultations on homes, deposits and contracts.','Open the topic →','buildings','renter'],['Who decides this','Real Estate Authority','Rent rules for shops are set here, not through public consultation.','Contact the authority →','globe',null],['Suggest it','Ask for a consultation','Tell the government you\'d like commercial rent opened for public input.','Suggest this topic →','chat-circle-text',null]]
+  :[['Browse it yourself','All open consultations','24 proposals from 9 ministries, sorted by deadline.','Open the list →','list-checks','everyone'],['Start with who you are','Pick your situation','Business owner, parent, student or renter.','Choose →','users','everyone'],['Who decides this','Ministries index','Find the authority responsible for a topic.','Open the index →','globe',null],['Suggest it','Ask for a consultation','Tell the government what you want opened for public input.','Suggest a topic →','chat-circle-text',null]];
+ box.innerHTML=`<h3><span>${I('info')}</span><span class="t">I can't answer that</span></h3><p class="r"></p><div class="checked"><span class="mono" style="color:var(--d3)">I checked</span><span>${I('check-circle')}24 open consultations</span><span>${I('check-circle')}132 decisions</span><span>${I('check-circle')}312 documents</span></div><div class="next">${steps.map(s=>`<button class="nx" ${s[5]?`data-go="${s[5]}"`:''}><span class="ib">${I(s[4])}</span><span class="mono">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p><em>${s[3]}</em></button>`).join('')}</div>`;
+ th.appendChild(box);
+ const reason=isRent?'Commercial rent isn\'t covered by any open or past consultation on Sada, and I don\'t predict future decisions. Here is where you can go next.':'I couldn\'t find anything published on Sada about that. This prototype answers a few scripted questions, so try one of the examples. Here is where you can go next.';
+ (async()=>{await streamWords($('.r',box),reason,30);for(const n of $$('.nx',box)){await sleep(120);n.classList.add('in');}})();
+ if(first)th.insertAdjacentHTML('beforeend',followup(ANS.cafe));}
+
+/* ---------- source drawer ---------- */
+const dr=$('#drawer'),scrim=$('#scrim');let lastFocus;
+function openSource(id,n){const c=C[id];lastFocus=document.activeElement;$$('.cite.on').forEach(e=>e.classList.remove('on'));$$(`[data-src="${id}"] .cite`).forEach(e=>e.classList.add('on'));
+ const cl=c.clauses||[['§',c.why,1]];
+ dr.innerHTML=`<div class="dh"><div><span class="cite on">${n}</span><span class="mono">Source ${n}</span></div><button class="x" id="dx" aria-label="Close source">${I('x')}</button></div>
+ <div><h3>${esc(c.o)}</h3><p class="small" style="margin-top:4px">${esc(c.m)} · Published 2 November 2026</p></div>
+ <div class="seg" role="tablist"><button role="tab" aria-selected="true">Official text</button><button role="tab" aria-selected="false">Summary by Sada</button></div>
+ <div class="docb"><b>${esc(c.sec||c.src)}</b>${cl.map(x=>`<div class="cl${x[2]?' hi':''}"><span class="mono">${esc(x[0])}</span><div>${esc(x[1])}${x[2]?'<em>Cited in Sada\'s answer</em>':''}</div></div>`).join('')}</div>
+ <div class="dsum"><p class="by">${I('waveform')}What Sada wrote from this</p><p>${esc(c.why)}</p>${c.extra?`<small>${esc(c.extra)}</small>`:''}</div>
+ <div class="acts">${c.upcoming?'':`<button class="btn primary md" data-consult="${id}">Give your opinion${I('arrow-right')}</button>`}<a class="btn tert md" href="#" onclick="return false">Open full document${I('arrow-up-right')}</a></div>`;
+ dr.classList.add('on');scrim.classList.add('on');setTimeout(()=>$('#dx').focus(),50);}
+function closeSource(){dr.classList.remove('on');scrim.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus();}
+scrim.addEventListener('click',()=>{closeSource();closeModal();});
+
+/* ---------- consultation ---------- */
+function openConsult(id){closeSource();S.consult=id;const c=C[id];if(c.upcoming)return;
+ const fromAsk=!!S.ans;const pk=S.ans?ANS[S.ans.key]?.persona:(S.persona!=='everyone'?S.persona:null);
+ const points=c.points||[['What changes',c.why],['Who decides',c.m]];const qs=c.qs||['Do you support this proposal?','What should change, if anything?'];
+ S.stance='';S.answer='';
+ $('#consultation').innerHTML=`<div class="chead"><div class="wrap"><div class="crumb"><span>Home / Consultations / ${esc(c.topic)}</span>${fromAsk?`<span class="ctx">${I('waveform')}From your question about ${esc(ANS[S.ans.key]?.who||'you')}<button class="btn tert sm" data-back-answer>Back to answer</button></span>`:`<button class="btn tert sm" data-home>${I('arrow-left')}Back to home</button>`}</div>
+ <div style="display:flex;gap:8px"><span class="tag n">${esc(c.topic)}</span><span class="tag ${c.urgent?'w':'n'}">${esc(c.cl)} · ${c.d} ${c.mo}</span></div><h1>${esc(c.t)}</h1><p class="small">${esc(c.o)} · ${esc(c.m)}</p>
+ <div class="cmeta"><div class="stage"><div class="p"><i></i>Draft</div><div class="c"><i></i>Open</div><div><i></i>Review</div><div><i></i>Decided</div></div><span class="small" style="display:flex;gap:8px;align-items:center">${I('users')}${c.r} responses so far</span></div></div></div>
+ <div class="wrap cbody"><div><div class="ctabs" role="tablist"><button role="tab" aria-selected="true">Summary by Sada</button><button role="tab" aria-selected="false" data-src="${id}" data-n="1">Official document</button><button role="tab" aria-selected="false">Ministry's questions</button></div>
+ <p class="by" style="font:500 12px/16px var(--mono);text-transform:uppercase">${I('waveform')}In 30 seconds, summarised by Sada from the official text</p>
+ <div class="points">${points.map((p,i)=>`<div class="pt"><span class="mono">${esc(p[0])}</span><span>${esc(p[1])}</span><button class="cite" data-src="${id}" data-n="1" aria-label="Source">${i+1}</button></div>`).join('')}</div>
+ <div class="asks"><b>What the ministry is asking</b><ol>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div></div>
+ <form class="form" id="rform" novalidate><div><h3>Your response</h3><p class="mono" style="color:var(--t3);margin-top:4px">Step 1 of 2 · About 5 minutes</p></div>
+ ${pk?`<div class="ras" id="ras">Responding as<span class="chip">${I(PERS[pk].i)}${esc(pk==='business'?'Small business · Food service':PERS[pk].l)}</span><button type="button" class="lnk" id="rasx">Remove</button></div>`:''}
+ <fieldset><legend>Q1. ${esc(qs[0])}</legend>${[['Support','I agree with the proposal as it is'],['Support with changes','I agree with the aim, but something needs to change'],['Oppose','I disagree with the proposal']].map(o=>`<label class="opt"><input type="radio" name="stance" value="${o[0]}"><span><b>${o[0]}</b><small>${o[1]}</small></span></label>`).join('')}<p class="err" id="e1">Choose one option to continue.</p></fieldset>
+ <div style="display:flex;flex-direction:column;gap:12px"><label class="ql" for="ans">Q2. ${esc(qs[1])}</label>
+  <div class="drafted" id="drafted"><p class="by">${I('waveform')}Drafted with Sada from your notes. Review before sending</p><p class="small" id="dnotes"></p></div>
+  <button type="button" class="btn tert sm" id="help" style="align-self:flex-start">${I('waveform')}Help me put this into words</button>
+  <div class="notes" id="notes"><label class="small" for="nin">Your rough notes. Sada turns them into a clear answer, you edit it.</label><input id="nin" value="${esc(c.notes||'')}" placeholder="A few words are enough"><button type="button" class="btn primary sm" id="draft" style="align-self:flex-start">Draft my answer</button></div>
+  <textarea id="ans" placeholder="Write your answer"></textarea><div class="tfoot"><span id="e2help">Plain words are fine. The ministry reads every response.</span><span class="mono" id="cnt">0 / 1,000</span></div>
+  <div class="aibar" id="aibar" hidden><button type="button" class="btn tert sm" id="simpler">Rewrite simpler</button><button type="button" class="btn tert sm" id="undo">Undo draft</button></div></div>
+ <div><button class="btn primary md wide" id="cont">Continue to sign in${I('arrow-right')}</button><p class="small" style="margin-top:8px">You'll sign in with National ID to submit. Your name is never published.</p></div></form></div>`;
+ go('consultation');bindForm(c);}
+function bindForm(c){const f=$('#rform'),ta=$('#ans'),cnt=$('#cnt');let prev='',di=0;
+ const upd=()=>{cnt.textContent=`${ta.value.length} / 1,000`;S.answer=ta.value;if(ta.value.length>=20){ta.classList.remove('bad');$('#e2help').style.color='';$('#e2help').textContent='Plain words are fine. The ministry reads every response.';}};
+ ta.addEventListener('input',upd);
+ f.addEventListener('change',e=>{if(e.target.name==='stance'){S.stance=e.target.value;$('#e1').classList.remove('show');}});
+ $('#help').onclick=()=>{$('#notes').classList.add('show');$('#help').hidden=true;$('#nin').focus();};
+ $('#rasx')&&($('#rasx').onclick=()=>$('#ras').remove());
+ const draft=async(text)=>{prev=prev||ta.value;ta.readOnly=true;$('#drafted').classList.add('show');$('#dnotes').textContent=`Your notes: "${$('#nin').value}"`;await streamWords(ta,text,55);ta.readOnly=false;upd();$('#aibar').hidden=false;$('#e2help').textContent='This is your answer now. Edit anything before you continue.';};
+ $('#draft').onclick=async e=>{const b=e.currentTarget;b.setAttribute('aria-busy','true');b.innerHTML=`${I('circle-notch','spin')}Drafting`;$('#notes').classList.remove('show');
+   const d=c.drafts?c.drafts[0]:`${$('#nin').value.replace(/^\w/,m=>m.toUpperCase())}. I'd like the ministry to consider this before deciding.`;await draft(d);};
+ $('#simpler').onclick=()=>{di=1;draft(c.drafts?c.drafts[1]:ta.value.split('.')[0]+'.');};
+ $('#undo').onclick=()=>{ta.value=prev;prev='';upd();$('#drafted').classList.remove('show');$('#aibar').hidden=true;$('#help').hidden=false;};
+ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  if(!S.stance){$('#e1').classList.add('show');ok=false;}
+  if(ta.value.trim().length<20){ta.classList.add('bad');const h=$('#e2help');h.textContent='Please write at least 20 characters so the ministry understands your view.';h.style.color='var(--err)';ok=false;}
+  if(!ok){(S.stance?ta:f.querySelector('input[name=stance]')).focus();return;}
+  S.answer=ta.value.trim();S.signed?openReview():openSignin();});}
+
+/* ---------- sign in, review, done ---------- */
+const modal=$('#modal'),mbox=$('#mbox');
+async function openSignin(){mbox.innerHTML=`<span class="ib">${I('identification-card')}</span><h3 style="font-size:24px;line-height:32px">Sign in with National ID</h3><p class="small">Open your National ID app and approve the request with this code.</p><p class="code">48 21</p><p class="small" style="display:flex;gap:8px;align-items:center" id="mst">${I('circle-notch','spin')}Waiting for approval</p><button class="btn tert sm" id="mcancel">Cancel</button>`;
+ modal.classList.add('on');scrim.classList.add('on');$('#mcancel').onclick=closeModal;$('#mcancel').focus();
+ await sleep(1800);if(!modal.classList.contains('on'))return;$('#mst').innerHTML=`${I('check-circle')}Approved. Signed in as Layla Hassan`;$('#mst').style.color='var(--ok-ink)';
+ S.signed=true;$('#signinNav').textContent='Layla H. · Signed in';await sleep(800);closeModal();openReview();}
+function closeModal(){modal.classList.remove('on');if(!dr.classList.contains('on'))scrim.classList.remove('on');}
+function openReview(){const c=C[S.consult];const qs=c.qs||['Do you support this proposal?','What should change, if anything?'];
+ $('#review').innerHTML=`<div class="center"><div class="wrap"><div class="card"><div><p class="mono" style="color:var(--t3)">Step 2 of 2</p><h2>Check and submit</h2></div>
+ <p class="okbox">${I('identification-card')}Signed in with National ID as Layla Hassan. Your name won't be published.</p>
+ <dl class="kv"><div><dt>Consultation</dt><dd>${esc(c.t)}</dd></div><div><dt>Q1. Overall view</dt><dd>${esc(S.stance||'Support with changes')}</dd></div><div><dt>Q2. ${esc(qs[1])}</dt><dd>${esc(S.answer||(c.drafts?c.drafts[0]:''))}</dd></div></dl>
+ <div><label class="cb"><input type="checkbox" checked>Include my response in the public report, without my name</label><label class="cb"><input type="checkbox" checked>Email me when the ministry publishes its decision</label></div>
+ <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="btn primary md" id="submit">Submit my response${I('arrow-right')}</button><button class="btn tert md" id="edit">Edit</button></div></div></div></div>`;
+ go('review');$('#edit').onclick=()=>go('consultation');
+ $('#submit').onclick=async e=>{const b=e.currentTarget;b.setAttribute('aria-busy','true');b.innerHTML=`${I('circle-notch','spin')}Submitting`;await sleep(900);openDone();};}
+function openDone(){const c=C[S.consult];const pk=S.ans?ANS[S.ans.key]?.persona:'business';const others=(PERS[pk]?.list||[]).filter(x=>x!==S.consult);
+ const tl=[['Today','Response received','You\'re one of '+(parseInt(c.r.replace(',',''))+1).toLocaleString('en')+' voices'],[`${c.d} ${c.mo}`,'Consultation closes','No more responses after this'],['Jan to Feb','Ministry reviews every response','Sada groups them into themes, checked by the ministry'],['March','Decision published','We\'ll email you what changed and why']];
+ $('#done').innerHTML=`<div class="donev"><div class="wrap"><div class="dband dark"><div class="glow"></div><span class="bigok">${I('check')}</span><h1>Your voice is recorded</h1><p class="mono ref">Response SADA-R-48213 · ${esc(c.t)}</p>
+ <p class="mono" style="color:var(--d2);margin-top:48px">What happens next</p><div class="tl reveal">${tl.map((s,i)=>`<div class="st" style="animation-delay:${400+i*220}ms"><div class="rail"><span class="mk">${I(i===0?'check':i===3?'bell':'clock')}</span>${i<3?`<span class="ln" style="animation-delay:${600+i*220}ms"></span>`:''}</div><div class="tx"><span class="mono">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div></div>`).join('')}</div></div>
+ ${others.length?`<div style="display:flex;justify-content:space-between;align-items:center;margin:64px 0 24px;gap:16px;flex-wrap:wrap"><p style="display:flex;gap:8px;align-items:center;font-size:24px;line-height:32px;color:var(--ink)">${I('waveform')}${others.length} more consultation${others.length>1?'s':''} affect${others.length>1?'':'s'} you</p>${S.ans?'<button class="btn tert sm" data-back-answer>Back to Sada\'s answer</button>':''}</div><div class="list">${others.map(id=>row(id,pk)).join('')}</div>`:''}</div></div>`;
+ go('done');}
+
+/* ---------- events ---------- */
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-ask]');if(!f)return;e.preventDefault();const q=f.q.value;
+ if(f.hasAttribute('data-follow'))follow(q);else if(f.hasAttribute('data-new')){if(q.trim())openWs(q.trim(),['cant','unknown'].includes(route(q))?null:route(q));}else ask(q);});
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.q){ask(t.dataset.q);return;}
+ if(t.dataset.follow){follow(t.dataset.follow);return;}
+ if(t.dataset.src){openSource(t.dataset.src,t.dataset.n||1);return;}
+ if(t.dataset.consult){openConsult(t.dataset.consult);return;}
+ if(t.dataset.about){follow(t.dataset.about==='plastics'?'When would the plastics ban start?':'When do these close?');return;}
+ if(t.dataset.persona){if(t.closest('#tabs'))setPersona(t.dataset.persona);else toSection('open',t.dataset.persona);return;}
+ if(t.dataset.scroll){e.preventDefault();toSection(t.dataset.scroll,t.dataset.tab);return;}
+ if(t.dataset.go){t.dataset.go==='listen'?toSection('listen'):toSection('open',t.dataset.go);return;}
+ if(t.hasAttribute('data-home')){e.preventDefault();closeWs();go('home');return;}
+ if(t.hasAttribute('data-back-answer')){go('home');return;}
+ if(t.hasAttribute('data-show-earlier')){const g=$('#grid');g.style.display='';$('.ahead',$('#thread')).style.display='';t.closest('.earlier').remove();return;}
+ if(t.hasAttribute('data-notify')){t.innerHTML=`${I('check')}We'll tell you on 15 Jan`;t.disabled=true;return;}
+ if(t.id==='dx'){closeSource();return;}
+ if(t.id==='wsBack'){closeWs();return;}
+ if(t.id==='stop'){S.ans.run=-1;$('#steplbl').textContent='Stopped';t.remove();return;}
+ if(t.id==='inlist'){const k=ANS[S.ans.key]?.persona||'business';toSection('open',k);return;}
+ if(t.id==='signinNav'&&!S.signed){openSignin().then(()=>{});return;}
+ if(t.closest('#uchips')&&t.classList.contains('uchip')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='false');$('#rerun').classList.add('show');return;}
+ if(t.id==='rerun'){openWs(S.ans.q,S.ans.key);return;}
+ if(t.closest('#assume')){t.textContent='Capital region ✓';return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSource();closeModal();}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='home'||!h)go('home',false);});
+const h0=location.hash.slice(1);if(h0==='consultation')openConsult('plastics');else if(h0==='review'){S.stance='Support with changes';openReview();}else if(h0==='done')openDone();
+}
+</script>
+</body>
+</html>

@@ -59,7 +59,8 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 
 ## Spacing
 
-- Use only the `spacing/*` number variables: 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96. Nothing in between.
+- **8 grid by default, 4 grid for small gaps, nothing else.** Most padding and gaps are multiples of 8. Use 4 or 12 only for small, tight spacing. Never use a value outside the 4/8 grid (no 2, 6, 10, 14…).
+- Use only the `spacing/*` number variables: 0, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96. Nothing in between.
 - Bind `paddingTop/Right/Bottom/Left` and `itemSpacing` to them with `setBoundVariable`. Give spacing variables the `GAP` scope, which covers both padding and gap.
 - When a design value falls between tokens, snap it to the nearest token and bind it.
 - Main buttons use 8 vertical padding (`spacing/75`) and 12 horizontal (`spacing/100`).
@@ -67,6 +68,7 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 ## Corner radius
 
 - Use Tailwind radius values only (0, 2, 4, 6, 8, 12, 16, 24, full), as `radius/*` variables with the `CORNER_RADIUS` scope. Bind each corner (`topLeftRadius`…).
+- **One radius per shape.** All four corners of a shape are bound to the same `radius/*` token. Never mix corners (for example 12 on the bottom and 18 or 20 on the top).
 - **Nested radius rule.** When a shape sits inside another and the gap between them is under 32:
   `inner radius = outer radius − gap`
   Apply it only when the result is greater than 2. Example: a card at 16 with 8 padding gives inner elements 8.
@@ -166,7 +168,8 @@ When the task is a landing page, also follow the user's `landing-page-design` sk
 ## Checklist (run before reporting)
 
 - [ ] Every text layer uses a named text style (Heading, Title, Body, Button, Caption) on the Tailwind scale
-- [ ] Every padding and gap is bound to a spacing variable
+- [ ] Every padding and gap is bound to a spacing variable on the 4/8 grid (mostly 8, 4 only for small gaps)
+- [ ] Every shape has one radius on all four corners, no mixed corners
 - [ ] Every radius is bound to a radius variable, and nested radii follow the formula
 - [ ] Every fill and stroke is bound to a `Color System` token (never a raw hex or a Core Color), and Light and Dark modes both work
 - [ ] Core Colors palettes have at least 10 shades each, and every Color System token is an alias
@@ -189,7 +192,6 @@ Collection `spacing`, one mode, `FLOAT`, scope `GAP`.
 | Token | Value |
 |---|---|
 | spacing/0 | 0 |
-| spacing/25 | 2 |
 | spacing/50 | 4 |
 | spacing/75 | 8 |
 | spacing/100 | 12 |

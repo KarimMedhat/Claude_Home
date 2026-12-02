@@ -150,6 +150,7 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Claude | Warm grey / cream "paper" surfaces in light mode | Pure white surfaces, neutral greys only for hairlines and text, pine tints for subtle fills | The warm grey read as dated and dull. Changed once at token level so every screen updated |
 | Claude | Composer and suggestions at radius 24 inside a 24 radius palette with 8 padding (v3) | 16 (outer 24 − gap 8) | My audit against the nested radius rule caught it. Every padding, gap and radius is bound to a token |
 | Claude (Figma MCP) | Cloned the dark answer preview into a light page | Rebuilt it natively in the light page | The clone kept stale dark colors even with the right tokens. Rebuilding was faster than fighting it |
+| Claude | A 2px spacing token used in tags and the suggestion list | 4px, and the 2px token was deleted | My rule: 8 grid, 4 only for small gaps, nothing outside it. 14px icons were also resized to 16 |
 | Claude | 96px Arabic wordmark inside a clipping frame | Frame unclipped with bottom room for descenders | The Arabic "صدى" was cut off at the bottom |
 
 ---

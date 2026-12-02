@@ -184,6 +184,18 @@ The hero stays. The goal was to weave AI into the *rest* of the page, not just t
 
 New components: Docket row, Timeline bar, Question header, Accordion item (all with Default / Hover / Pressed / Focus / Disabled), plus the Body 7 (strikethrough) text style for the redline. An audit of v7–v9 found no off-grid spacing, no mixed corners and no nested radius issues.
 
+### v10 Signature (best of everything, art-directed)
+
+One big idea per section and more space, using the strongest ideas from v5–v9:
+1. **v6 hero** (bento), unchanged, as the user asked.
+2. **Live ticker:** "Being decided now" with every open consultation and its days left.
+3. **Personalisation as a sentence:** "I run a [café ▾] in the [Capital region ▾]". The result is only the 3 that matter, each with a copper "For you" line from Sada. 21 others are collapsed.
+4. **The echo as a document:** Article 4 as a redline on a sheet, with **margin notes** like comments. One is from Sada (summary of 9,412 responses in themes), one is the official decision note from the Municipality. AI and official voice are visibly separate.
+5. **Anatomy of an answer** (from v7).
+6. **Cinematic close:** "Your voice has an echo" over the generated echo render, with a glass composer, then a solid dark footer.
+
+New component: Inline select (5 states). The audit is clean.
+
 ## 10. Figma
 
 - File: Bnsights-Task (`L8ZTMfYPRN1yAO9x8F0O1E`)

@@ -168,4 +168,7 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 
 - File: Bnsights-Task (`L8ZTMfYPRN1yAO9x8F0O1E`)
 - Pages: Foundations (tokens and text styles) · Components · Screens
-- Built so far: **01 Home** (v2). v1 is kept next to it for the before/after.
+- Built so far: three homepage directions to choose from, with v1 kept for the before/after:
+  - **v2 Echo (dark):** centered composer, echo rings, hairline list. Refs: Grok, Antimetal, Linear.
+  - **v3 Daylight (light):** white page, a command palette style composer with a shadow, an echo *waveform* under the hero, persona tiles ("Start with who you are"), and a deep pine panel for "What changed". Refs: Campsite, Cosmos, Loom.
+  - **v4 Front page (split):** a poster headline ("Have your say before it becomes law") on dark next to a pine panel with a live "Being decided now" disc, then numbered chapters (01 Open now / 02 The echo / 03 The assistant) and a giant bilingual wordmark. Refs: Flim, TinyWins.

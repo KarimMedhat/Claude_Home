@@ -154,6 +154,7 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Claude | Full answer preview on the homepage (chips, search steps, two finding cards) | Two calm cards: "If you browse: 24" vs "If you ask: 4, in 4 seconds" | Far too crowded for a homepage. The detail belongs in Layla's journey screens |
 | Claude | Kept trying to fix the "One question, not 24 pages" section (two versions) | Removed it from the homepage | It repeated what the Layla tile in the hero already says. The proof that asking is faster belongs in the journey |
 | Claude | Photo tile with a named testimonial ("Layla … found 4 consultations in 4 seconds") | Neutral entry point: "Run a café or shop? See what's being decided for your business" plus an "Ask Sada" button. No name | A made-up testimonial with an AI photo reads as fake content on a government site. Layla stays in the journey screens only |
+| Claude | Dark-mode placeholder `#666` on the glass composer (2.4:1) and a grey-on-grey submit button that looked disabled (~1.2:1) | Dark Text/Primary-Subtle and Text/Tertiary → Grayscale/300 (6.2:1), Icon/Subtle → Grayscale/400 (4:1). Submit always visible as an inverted circle (13:1). Empty submit focuses the field instead of sending | Caught in review: placeholders need 4.5:1 and the main CTA needs 3:1. Fixed at token and component level, so every version updated |
 | Claude | 96px Arabic wordmark inside a clipping frame | Frame unclipped with bottom room for descenders | The Arabic "صدى" was cut off at the bottom |
 
 ---

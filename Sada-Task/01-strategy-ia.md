@@ -172,6 +172,18 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 - **Echo as big numbers.** Each row shows the share of responses (68%), what people asked and what was decided. One of the three was deliberately *not changed*.
 - **"An assistant you can check".** Four hairline columns: official sources only, every finding cited, you stay in control, honest about limits.
 
+### v7–v9: new lower sections (same nav and bento hero as v6)
+
+The hero stays. The goal was to weave AI into the *rest* of the page, not just the input box.
+
+| | Open now | What changed | The assistant | Footer |
+|---|---|---|---|---|
+| **v7 Redline** | Deadline docket grouped by relevance ("Affects you directly / Might affect you / 21 more"). A Sada bar shows who it's sorted for, and each row has a copper "For you" line | The regulation text as a **redline** (struck-out vs added words) next to "What 9,412 people said", summarised by Sada into 3 themes | **Anatomy of an answer**: a finding card with 4 numbered callouts (fit, labelled summary, exact source, you decide) | Closing "Something being decided about your life?" with the composer |
+| **v8 Timeline** | A **deadline timeline** (Today → 1 Jan) with a Timeline / List / By ministry switch. Sada highlights the bars that affect the chosen persona and mutes the rest | Deep pine band with decision tabs, proposed → decided, the response split into themes, and a representative quote chosen by Sada | **Will / Won't** contract plus a governance line | Pine footer with an "Ask in your own words" composer |
+| **v9 Questions** | Every section is a **question people ask Sada**. "What's open for me?" with persona tabs, then one answer sentence, a featured consultation and 2 findings | "Did anyone listen?": one decision as a 5-step **journey**, where step 3 is Sada grouping the responses (copper) | "Can I trust Sada's answers?": a summary next to a FAQ accordion | "What would you like to ask?" |
+
+New components: Docket row, Timeline bar, Question header, Accordion item (all with Default / Hover / Pressed / Focus / Disabled), plus the Body 7 (strikethrough) text style for the redline. An audit of v7–v9 found no off-grid spacing, no mixed corners and no nested radius issues.
+
 ## 10. Figma
 
 - File: Bnsights-Task (`L8ZTMfYPRN1yAO9x8F0O1E`)

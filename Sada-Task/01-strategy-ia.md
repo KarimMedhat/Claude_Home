@@ -152,6 +152,7 @@ Keep this updated during the build. Format: *AI tool suggested → I changed it 
 | Claude (Figma MCP) | Cloned the dark answer preview into a light page | Rebuilt it natively in the light page | The clone kept stale dark colors even with the right tokens. Rebuilding was faster than fighting it |
 | Claude | A 2px spacing token used in tags and the suggestion list | 4px, and the 2px token was deleted | My rule: 8 grid, 4 only for small gaps, nothing outside it. 14px icons were also resized to 16 |
 | Claude | Full answer preview on the homepage (chips, search steps, two finding cards) | Two calm cards: "If you browse: 24" vs "If you ask: 4, in 4 seconds" | Far too crowded for a homepage. The detail belongs in Layla's journey screens |
+| Claude | Kept trying to fix the "One question, not 24 pages" section (two versions) | Removed it from the homepage | It repeated what the Layla tile in the hero already says. The proof that asking is faster belongs in the journey |
 | Claude | 96px Arabic wordmark inside a clipping frame | Frame unclipped with bottom room for descenders | The Arabic "صدى" was cut off at the bottom |
 
 ---

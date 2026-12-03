@@ -3,15 +3,15 @@
 Karim Medhat · Senior UX Designer task · Bnsights
 
 **Prototype:** https://www.figma.com/proto/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task?node-id=49-2179&starting-point-node-id=49%3A2179
-**Design file:** https://www.figma.com/design/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task (Screens page: homepage v9 · Layla journey page: 8 screens + motion states)
+**Design file:** https://www.figma.com/design/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task (Home + Layla journey page: homepage, 7 journey screens, and every prototype state)
 
 ## Approach
 
-Sada's assistant is part of the page, not a chat bubble. You ask from the hero, and the answer opens in place. Every finding shows where it came from, and Sada's words are always labelled so they never mix with official text. Browsing never depends on AI: the same consultations sit in a normal list, filterable by who you are.
+Sada's assistant is part of the page, not a chat bubble. You ask from the hero, and the answer opens in a calm, dark "Sada space", while official documents stay on white pages. Every finding shows where it came from, so Sada's words never mix with official text. Browsing never depends on AI: the same consultations sit in a normal list, filterable by who you are.
 
 ## Tools I used
 
-- **Claude Code** as a design agent, driving **Figma** through the Figma MCP: design tokens (Light and Dark modes), 25+ components with full state sets, 2 pages of screens and the clickable prototype.
+- **Claude Code** as a design agent, driving **Figma** through the Figma MCP: design tokens (Light and Dark modes), 25+ components with full state sets, the screens and the clickable prototype.
 - **Mobbin** (via MCP) for references: Grok, Antimetal, Linear, Spade, Campsite, Flim and others.
 - **Figma AI** to generate placeholder imagery: the echo render and 4 resident portraits in a UAE context.
 
@@ -21,12 +21,12 @@ Sada's assistant is part of the page, not a chat bubble. You ask from the hero, 
 2. **AI first, browsing as an afterthought.** Suggestion chips had the same weight as "Browse", and the open list was pre-filtered for business owners. I set a clear hierarchy (ask > browse > suggestions) and made the list default to everyone.
 3. **Fake trust signals.** It produced a named testimonial over an AI photo, a hero that only spoke to café owners, and real authority names. I removed the testimonial, made a rotating tile for 4 groups of residents, used fictional authorities, and flagged every photo as a placeholder for real, consented photography.
 4. **Accessibility it didn't check.** The placeholder sat at 2.4:1, the submit button looked disabled, and glass effects pulled text to 4.1:1. I fixed this at token level (now 5.1–6.2:1, submit 13:1), so every screen updated at once.
-5. **Overdesign.** It added a crowded answer preview, then a redundant "One question, not 24 pages" section. I cut both. The proof that asking is faster lives in the journey, not on the homepage.
-6. **Breaking my design system.** It used a 2px spacing token, mismatched nested radii and 14px icons. I enforced an 8 grid (4 only for small gaps), one radius per shape and the nested radius rule, then audited every screen.
+5. **Overdesign.** It added a crowded answer preview, a redundant "One question, not 24 pages" section, and a busy bento answer screen. I cut them and rebuilt the answer as one calm column. The proof that asking is faster lives in the journey, not on the homepage.
+6. **Breaking my design system.** It used a 2px spacing token, mismatched nested radii, 14px icons and up to 10 font sizes on one page. I enforced an 8 grid (4 only for small gaps), one radius per shape, the nested radius rule and 5 type sizes (48, 24, 16, 14, 12), then audited every screen.
 
 ## Decisions I made
 
-- **The AI voice and the official voice are always separate.** "Summary by Sada" is copper and labelled. The source panel shows the exact clause it came from.
+- **The AI voice and the official voice are always separate.** Sada answers in a dark space, official text sits on white, and "Summary by Sada" is labelled in copper. The source panel shows the exact clause it came from.
 - **Sada never acts for you.** It drafts from your notes, but you review and submit, and you sign in with National ID only at that point.
 - **When Sada can't answer**, it says why, shows what it checked, and offers 4 ways forward: a related decision, browse, who decides, suggest the topic.
 - **Speed is shown, not claimed:** "Without Sada: 24 consultations from 9 ministries to open one by one."

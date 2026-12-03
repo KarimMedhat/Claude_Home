@@ -2,8 +2,8 @@
 
 Karim Medhat · Senior UX Designer task · Bnsights
 
-**Prototype:** https://www.figma.com/proto/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task?node-id=78-3&starting-point-node-id=78%3A3
-**Design file:** https://www.figma.com/design/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task (Screens page: homepage v9 · Layla journey page: 8 screens)
+**Prototype:** https://www.figma.com/proto/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task?node-id=90-1047&starting-point-node-id=90%3A1047
+**Design file:** https://www.figma.com/design/L8ZTMfYPRN1yAO9x8F0O1E/Bnsights-Task (Screens page: homepage v9 · Layla journey page: 8 screens + motion states)
 
 ## Approach
 

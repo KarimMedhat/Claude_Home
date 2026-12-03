@@ -30,6 +30,7 @@ These apply to every project, including Techtifai. Where an existing design syst
 - **Spacing grid:** use the 8 grid by default (8, 16, 24, 32, 40, 48, 64, 80, 96…). Use 4-based steps (4, 12) only for small gaps. Never use a value outside the 4/8 grid (no 2, 6, 10, 14, 18…).
 - **Corner radius is one value per shape:** all four corners use the same radius. Never mix corners (for example 12 at the bottom and 18 or 20 at the top). Use only values from the radius scale.
 - **Nested radius:** a shape inside another follows `inner = outer − gap` when the gap is under 32 (see the `figma-designer` skill).
+- **Few font sizes per page:** each page/screen uses 3–4 font sizes at most, never more than 4. Pick them from the type scale and reuse them so the page feels consistent and organised. Vary weight or color for hierarchy before adding another size.
 
 ---
 

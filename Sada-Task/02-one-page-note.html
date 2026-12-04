@@ -9,8 +9,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --ink:#0B1A17; --text:#3D3D3D; --muted:#666666; --pine:#1F6B5C; --pine-deep:#0A1916; --pine-tint:#E5EFEC; --copper:#8A4423; --rule:#E5E5E5; }
   body { font-family: 'Geist', system-ui, sans-serif; color: var(--text); width: 210mm; height: 297mm; background:#fff; }
-  .page { padding: 12mm 14mm 10mm; height: 297mm; display:flex; flex-direction:column; gap: 4.2mm; }
-  .head { background: var(--pine-deep); color:#fff; border-radius: 4mm; padding: 6mm 7mm; position:relative; overflow:hidden; }
+  .page { padding: 11mm 14mm 9mm; height: 297mm; display:flex; flex-direction:column; gap: 3.4mm; }
+  .page > * { flex-shrink: 0; }
+  .head { background: var(--pine-deep); color:#fff; border-radius: 4mm; padding: 6mm 7mm 9mm; position:relative; overflow:hidden; }
   .head::after { content:""; position:absolute; right:-30mm; top:-30mm; width:80mm; height:80mm; border-radius:50%; box-shadow: 0 0 0 1px rgba(143,185,175,.35), 0 0 0 9mm rgba(0,0,0,0), 0 0 0 9.3mm rgba(143,185,175,.22), 0 0 0 18mm rgba(0,0,0,0), 0 0 0 18.3mm rgba(143,185,175,.14); }
   .brand { display:flex; align-items:baseline; gap:2mm; font-size: 9pt; color:#B0B0B0; font-family:'Geist Mono', monospace; text-transform:uppercase; letter-spacing:0; }
   h1 { font-weight:400; font-size: 22pt; line-height:1.1; margin-top: 2mm; color:#fff; }
@@ -26,7 +27,7 @@
   ul.tools { list-style:none; display:flex; flex-direction:column; gap:1.4mm; }
   ul.tools li { padding-left: 3.5mm; position:relative; }
   ul.tools li::before { content:""; position:absolute; left:0; top:1.8mm; width:1.4mm; height:1.4mm; border-radius:50%; background: var(--pine); }
-  .wrong { background: var(--pine-tint); border-radius: 4mm; padding: 5mm 6mm; }
+  .wrong { background: var(--pine-tint); border-radius: 4mm; padding: 4mm 6mm; }
   ol.fixes { list-style:none; display:grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; counter-reset: n; }
   ol.fixes li { counter-increment:n; position:relative; padding-left: 7mm; }
   ol.fixes li::before { content: counter(n, decimal-leading-zero); position:absolute; left:0; top:0.2mm; font-family:'Geist Mono', monospace; font-size:7.5pt; color: var(--copper); }
@@ -59,8 +60,8 @@
     <div>
       <h2>Tools I used</h2>
       <ul class="tools">
-        <li><strong>Claude Code</strong> as a design agent, driving <strong>Figma</strong> through the Figma MCP: tokens with Light and Dark modes, 25+ components with full states, screens and the clickable prototype.</li>
-        <li><strong>Figma Motion</strong> for the prototype: word-by-word text reveals, staggered entrances and Smart Animate across 22 screens and states.</li>
+        <li><strong>Figma</strong>, my main tool for the design and the prototype: tokens with Light and Dark modes, 25+ components with full states, every screen, and the clickable prototype animated with Figma Motion and Smart Animate across 22 screens and states.</li>
+        <li><strong>Claude Code</strong> as a design agent working inside my Figma file through the Figma MCP, under my direction.</li>
         <li><strong>Mobbin</strong> (via MCP) for references: Grok, Antimetal, Linear, Spade, Campsite, Flim.</li>
         <li><strong>Figma AI</strong> for placeholder imagery: the echo render and 4 resident portraits in a UAE context.</li>
       </ul>

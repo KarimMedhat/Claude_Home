@@ -11,8 +11,8 @@ Sada's assistant is part of the page, not a chat bubble. You ask from the hero, 
 
 ## Tools I used
 
-- **Claude Code** as a design agent, driving **Figma** through the Figma MCP: design tokens (Light and Dark modes), 25+ components with full state sets, the screens and the clickable prototype.
-- **Figma Motion** for the prototype: word-by-word text reveals, staggered entrances and Smart Animate across 22 screens and states.
+- **Figma**, my main tool for the design and the prototype: design tokens (Light and Dark modes), 25+ components with full state sets, every screen, and the clickable prototype animated with Figma Motion and Smart Animate across 22 screens and states.
+- **Claude Code** as a design agent working inside my Figma file through the Figma MCP, under my direction.
 - **Mobbin** (via MCP) for references: Grok, Antimetal, Linear, Spade, Campsite, Flim and others.
 - **Figma AI** to generate placeholder imagery: the echo render and 4 resident portraits in a UAE context.
 

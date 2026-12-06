@@ -11,7 +11,8 @@ I wanted Sada to look like neither a government portal nor a chatbot. The assist
 
 ## Tools I used
 
-- **Figma**, my main tool for the design and the prototype: tokens with Light and Dark modes, 25+ components with full states, every screen, and the clickable prototype animated with Figma Motion and Smart Animate across 22 screens and states.
+- **Figma**, my main tool for the design and the prototype: Light and Dark tokens, 25+ components with full states, every screen, and the 22-screen clickable prototype.
+- **Figma Motion** to animate the prototype: the streaming answer, the typed question, the rotating resident tile and the echo rings.
 - **Claude Code** as a design agent working inside my Figma file through the Figma MCP, under my direction.
 - **Mobbin** (via MCP) for references: Grok, Antimetal, Linear, Spade, Campsite, Flim.
 - **Figma AI** for placeholder imagery: the echo render and 4 resident portraits in a UAE context.

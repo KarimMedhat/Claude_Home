@@ -500,6 +500,41 @@ main{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-le
 .exam-door{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;margin-top:18px;padding:16px 20px;border:3px solid var(--ink);border-radius:var(--r);background:#B8EBD9;color:var(--ink);box-shadow:var(--shadow);text-align:start;transition:transform .12s,box-shadow .12s}
 .exam-door:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .exam-door .bd-text small{opacity:1;color:var(--ink-soft)}
+.hw-door{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;margin-top:18px;padding:16px 20px;border:3px solid var(--ink);border-radius:var(--r);background:#FFD9CF;color:var(--ink);box-shadow:var(--shadow);text-align:start;transition:transform .12s,box-shadow .12s}
+.hw-door:hover{transform:translate(-2px,-2px)}
+.hw-door .bd-text small{color:var(--ink-soft)}
+.hw-head{display:grid;gap:12px;padding:16px 18px;background:#FFE6E0}
+.hw-head h2{margin:0}
+.hw-acts{gap:10px;flex-wrap:wrap}
+.hw-lists{display:grid;gap:12px}
+.hw-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:start;padding:12px 14px;border:3px solid var(--ink);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.hw-card .hw-body{display:grid;gap:4px;min-width:0}
+.hw-card small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft)}
+.hw-date{display:grid;place-items:center;min-width:64px;padding:8px;border:3px solid var(--ink);border-radius:14px;background:#FFE6E0;font-weight:800;text-align:center;line-height:1.2}
+.hw-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:12px 0}
+.hw-shot{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+.hw-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.hw-x{min-width:36px;min-height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--card);font-weight:800}
+.hw-shot .hw-x{position:absolute;top:6px;inset-inline-end:6px}
+.hw-add{display:grid;place-items:center;align-content:center;gap:6px;aspect-ratio:3/4;padding:10px;cursor:pointer;background:#FFF0BF;text-align:center}
+.hw-add.alt{background:#DCEBFF}
+.hw-add span{font-size:40px}
+.hw-status{min-height:28px;margin-top:10px;text-align:center;font-weight:700}
+.hw-spin{display:inline-block;animation:hwBob 1s ease-in-out infinite}
+@keyframes hwBob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hw-spin{animation:none}}
+.hw-note{padding:8px 12px;border-radius:12px;background:#FFF0BF}
+.hw-box{width:100%;box-sizing:border-box;padding:12px;border:3px solid var(--ink);border-radius:14px;font:inherit;font-size:18px;background:var(--card);color:var(--ink)}
+.hw-tl{display:grid;gap:6px;font-weight:700;margin-bottom:10px}
+.hw-rows{display:grid;gap:8px}
+.hw-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 52px auto;gap:6px;align-items:center}
+.hw-in{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.hw-in.emo{text-align:center;padding:4px}
+.hw-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.hw-w{display:grid;gap:4px;align-content:start}
+.hw-ex{padding:6px 8px;border:2px dashed var(--ink-soft);border-radius:10px;background:transparent;font-size:14px;text-align:start;color:var(--ink)}
+.hw-par{justify-content:center;gap:10px;margin-top:16px}
+@media (max-width:420px){.hw-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px 36px}}
 .hall-banner{background:#B8EBD9}
 .hall-head{padding:18px 20px;display:grid;gap:12px;background:#B8EBD9}
 .hall-head h2{margin:0;font-size:30px}
@@ -2715,7 +2750,8 @@ const S = {
   catProf: store.get('catProf', {}),
   pets: store.get('pets', {}),
   math: store.get('math', {}),
-  sxToday: store.get('sxToday', null)
+  sxToday: store.get('sxToday', null),
+  hw: store.get('hw', {})
 };
 /* Stars are a per-device ledger so stars earned on two devices add up instead of overwriting each other:
    balance = base (stars from before the ledger) + everything earned on every device - everything spent.
@@ -2733,7 +2769,7 @@ const myLedger = () => { const L = fixLedger(); return (L.dev[DEV] = L.dev[DEV] 
    (copies merge by the larger base), so this spreads to every phone. Returns true when it changed something. */
 function ledgerFloor(){ try{ const L = fixLedger(); const raw = (L.base || 0) + Object.values(L.dev).reduce((t, x) => t + ((x && x.e) || 0) - ((x && x.s) || 0), 0); if(raw < 0){ L.base = (L.base || 0) - raw; return true; } }catch(e){} return false; }
 /* every saved/synced value is forced into the shape the game expects, so an odd copy from another device or an old version can never break a screen */
-const ST_OBJ = ['math','catProf','pets','equip','tricky','famDone','storyDone','wl','gDone','vDone','exams','pDone','wDone','sci','spellOk','fnd','fndHard','gymExt'], ST_ARR = ['gallery','readWords','writings'], ST_NUL = ['room','treats','pet','day','sxToday'];
+const ST_OBJ = ['hw','math','catProf','pets','equip','tricky','famDone','storyDone','wl','gDone','vDone','exams','pDone','wDone','sci','spellOk','fnd','fndHard','gymExt'], ST_ARR = ['gallery','readWords','writings'], ST_NUL = ['room','treats','pet','day','sxToday'];
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 function normState(boot){
   try{
@@ -2759,6 +2795,7 @@ function normState(boot){
     fixLedger();
     Object.keys(S.starLedger.dev).forEach(id => { const x = S.starLedger.dev[id]; if(!isObj(x)) S.starLedger.dev[id] = {e: 0, s: 0}; else { x.e = +x.e || 0; x.s = +x.s || 0; } });
   }catch(e){}
+  try{ hwRegister(); }catch(e){}   /* homework word lists from another phone become lessons (before the word data exists at start-up this just waits) */
 }
 normState(true); fixLedger(); if(ledgerFloor()) store.set('starLedger', S.starLedger); S.stars = ledgerStars(S.starLedger);
 function ledgerMerge(a, b){
@@ -2779,7 +2816,7 @@ const save = k => { store.set(k, S[k]); progStamp(k); };
 /* ---------- whole-game progress synced across devices (artifact db doc progress/farha) ----------
    Every save(k) stamps the key's time. Copies merge per key: lists of things done or owned are united,
    scores keep the best, everything else keeps the newest copy. A reset wins over older data everywhere. */
-const PROG_KEYS = ['starLedger','owned','equip','gallery','tricky','mish','room','treats','pet','day','name','readWords','famDone','storyDone','wl','gDone','vDone','writings','exams','pDone','wDone','sci','spellOk','gymExt','fnd','fndHard','catProf','pets','math','sxToday'];
+const PROG_KEYS = ['starLedger','owned','equip','gallery','tricky','mish','room','treats','pet','day','name','readWords','famDone','storyDone','wl','gDone','vDone','writings','exams','pDone','wDone','sci','spellOk','gymExt','fnd','fndHard','catProf','pets','math','sxToday','hw'];
 const PROG_META = Object.assign({ts:{}, resetTs:0, joined:false}, store.get('sync_meta', {}));
 let progDoc = null, progTimer = null, progWriting = false, progDirty = false, progState = 'wait';
 function progStamp(k){ if(PROG_KEYS.includes(k)){ PROG_META.ts[k] = Date.now(); store.set('sync_meta', PROG_META); progSchedule(); } }
@@ -2799,7 +2836,7 @@ async function progPush(){
   finally{ progWriting = false; if(progDirty){ progDirty = false; progPush(); } }
 }
 /* something changed on the other phone: redraw the page she is on if it is a menu or a map (never in the middle of a lesson, game or exam) */
-const LIVE_SAFE = new Set(['home', 'englishWorld', 'scienceWorld', 'sciChapter', 'sxHall', 'mathWorld', 'mulHub', 'mentalHub', 'bookHome']);
+const LIVE_SAFE = new Set(['home', 'englishWorld', 'scienceWorld', 'sciChapter', 'sxHall', 'mathWorld', 'mulHub', 'mentalHub', 'bookHome', 'hwHome']);
 let liveT = null;
 function liveRefresh(){
   clearTimeout(liveT);
@@ -2826,6 +2863,7 @@ function progMergeKey(k, a, b, ta, tb, joining){
   if(k === 'wl' && pIsObj(a) && pIsObj(b)){ const o = {...b}; Object.keys(a).forEach(x => { if(!o[x] || (a[x].due || 0) > (o[x].due || 0)) o[x] = a[x]; }); return o; }
   if(k === 'writings' && Array.isArray(a) && Array.isArray(b)){ const seen = new Set(), out = []; [...a, ...b].forEach(w => { const id = JSON.stringify([w.wid, w.title, w.text]); if(!seen.has(id)){ seen.add(id); out.push(w); } }); return out.slice(0, 20); }
   if(k === 'starLedger' && pIsObj(a) && pIsObj(b)) return ledgerMerge(a, b);
+  if(k === 'hw' && pIsObj(a) && pIsObj(b)){ const o = {...b}; Object.keys(a).forEach(x => { if(!pIsObj(o[x]) || (pIsObj(a[x]) && (+a[x].ts || 0) >= (+o[x].ts || 0))) o[x] = a[x]; }); return o; }   /* word lists: each list keeps its newest edit */
   if(k === 'math' && pIsObj(a) && pIsObj(b)){   /* math: keep every fact's latest review, every learned table and the best scores from both copies */
     const ob = x => pIsObj(x) ? x : {}, o = {...b, ...a};
     o.f = {...ob(b.f)}; Object.entries(ob(a.f)).forEach(([x, v]) => { const w = o.f[x]; if(!Array.isArray(w) || (Array.isArray(v) && (+v[1] || 0) >= (+w[1] || 0))) o.f[x] = v; });
@@ -3056,6 +3094,12 @@ if(hasTTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catc
 const VOICE = {}, VOICE_LOADING = {}, VOICE_BUF = {};
 const voiceChunk = l => VOICE_LOADING[l] || (VOICE_LOADING[l] = fetch('voice/v_' + l + '.json?v=3').then(r => r.ok ? r.json() : {}).then(d => { Object.assign(VOICE, d); }).catch(() => { delete VOICE_LOADING[l]; }));
 /* load every recording in the background, most used letters first, so answers are spoken without waiting */
+/* extra word clips in the same voice for ~35,000 more English words (wx/<first two letters>.mp3 + .i.json = {word: [offset, length]}),
+   so a word from a homework photo is spoken even on a phone with no English voice. Loaded only for a word that has no other clip. */
+const WX_LOADING = {};
+const wxChunk = p => WX_LOADING[p] || (WX_LOADING[p] = fetch('wx/' + p + '.i.json?v=1').then(r => r.ok ? r.json() : null).then(ix => {
+  if(!ix) return; return fetch('wx/' + p + '.mp3?v=1').then(r => { if(!r.ok) throw new Error('wx'); return r.arrayBuffer(); }).then(buf => {
+    for(const k in ix) if(!VOICE[k]){ const [o, l] = ix[k]; VOICE[k] = buf.slice(o, o + l); } }); }).catch(() => { delete WX_LOADING[p]; }));
 async function prefetchVoice(){ for(const l of 'tsbcpmafwdhlrgeinoyukvjqzx') await voiceChunk(l); }
 let useClips = false;
 function startClips(){ if(useClips) return; useClips = true; }   /* old word clips load only when a word is missing from the new voice pack (saves memory on phones) */
@@ -3079,6 +3123,9 @@ async function sayClips(text){
     .replace(/\d[\d,]*/g, m => numWords(+m.replace(/,/g, '')) || m).toLowerCase();
   const words = t.match(/[a-z][a-z']*/g) || [];
   await Promise.all([...new Set(words.map(w => w[0]))].map(voiceChunk));
+  const vkey = w => [w, w.replace(/'s$/, ''), w.replace(/'/g, '')].find(k => VOICE[k]);
+  const miss = words.filter(w => !vkey(w)).map(w => w.replace(/'s$/, '').replace(/'/g, '')).filter(w => w.length >= 2);
+  if(miss.length) await Promise.all([...new Set(miss.map(w => w.slice(0, 2)))].map(wxChunk));
   if(run !== clipRun) return;
   const bufs = [];
   for(const w of words){
@@ -3086,19 +3133,24 @@ async function sayClips(text){
     if(!key) continue;
     if(!VOICE_BUF[key]){
       try{
-        const bin = atob(VOICE[key]), arr = new Uint8Array(bin.length);
-        for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        VOICE_BUF[key] = await c.decodeAudioData(arr.buffer);
+        const v = VOICE[key]; let ab;
+        if(typeof v === 'string'){ const bin = atob(v), arr = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); ab = arr.buffer; }
+        else ab = v.slice(0);   /* a clip from wx/: keep the original, decoding detaches its copy */
+        VOICE_BUF[key] = await c.decodeAudioData(ab);
       }catch(e){ continue; }
     }
     bufs.push(VOICE_BUF[key]);
     if(run !== clipRun) return;
   }
-  if(!bufs.length){ if(!words.length) return; if(!sayClips.warned){ sayClips.warned = true; toast('الصوت محتاج إنترنت أول مرة. اتأكدي إن النت شغال وجربي تاني.'); } return; }
+  if(!bufs.length){ if(!words.length) return;
+    claudeSay(text).then(ok => { if(ok || sayClips.warned) return; sayClips.warned = true;
+      toast(navigator.onLine === false ? 'الصوت محتاج إنترنت أول مرة. اتأكدي إن النت شغال وجربي تاني.' : 'الكلمة دي مالهاش صوت مسجّل على الجهاز ده، اقريها مكتوبة 📖'); });
+    return; }
   let at = c.currentTime + .05;
   bufs.forEach(buf => { const src = c.createBufferSource(); src.buffer = buf; src.connect(c.destination); src.start(at); clipSrcs.push(src); at += buf.duration + .04; });
 }
-function stopSpeech(){ veStop(); clipRun++; clipSrcs.forEach(x => { try{ x.stop(); }catch(e){} }); clipSrcs = []; if(hasTTS) try{ speechSynthesis.cancel(); }catch(e){} }
+var ttsLive = null;
+function stopSpeech(){ try{ if(ttsLive) ttsLive.stop(); }catch(e){} veStop(); clipRun++; clipSrcs.forEach(x => { try{ x.stop(); }catch(e){} }); clipSrcs = []; if(hasTTS) try{ speechSynthesis.cancel(); }catch(e){} }
 /* ---------- recorded English voice (Leda, a friendly girl's voice): every curriculum word and verb form, the 19 reading
    passages, and a few end-of-set lines. ve/ve-index.json = {chunks: {file: {clipId: [offset, length]}}, lex: {word: clipId},
    pas: {gamePassageId: clipId}, sup: {high|mid|low|done|enc: [clipIds], 'S-01'..'S-03': clipId}}.
@@ -3116,7 +3168,7 @@ const veChunk = ch => VE.loading[ch] || (VE.loading[ch] = arFetch('ve/' + ch + '
 function veFind(text){
   if(!VE.idx || text == null) return null;
   const n = veNorm(text); if(!n) return null;
-  return (VE.idx.sen && VE.idx.sen[n]) || VE.idx.lex[n] || VE.idx.lex[n.replace(/'s$/, '')] || (VE_PAS && VE_PAS[n]) || (VE.idx.lines && VE.idx.lines[n]) || null;   /* recorded sentences first; lines = fixed sentences such as the home greeting */
+  return (VE.idx.sen && VE.idx.sen[n]) || VE.idx.lex[n] || VE.idx.lex[n.replace(/'s$/, '')] || (VE_PAS && VE_PAS[n]) || (VE.idx.lines && VE.idx.lines[n]) || (VE.idx.psen && VE.idx.psen[n]) || null;   /* recorded sentences first; lines = fixed sentences such as the home greeting; psen = the game's other sentences in the old voice (whole sentences, for phones with no English voice) */
 }
 let veRun = 0, veSrc = null;
 function veStop(){ veRun++; if(veSrc){ try{ veSrc.stop(); }catch(e){} veSrc = null; } }
@@ -3166,8 +3218,8 @@ function englishDeviceVoice(){
 }
 let noVoiceAt = 0;
 function noEnglishVoiceNotice(){
-  if(Date.now() - noVoiceAt < 8000) return; noVoiceAt = Date.now();
-  toast('الجهاز ده مفيهوش صوت إنجليزي للجُمل. ممكن تحمّلي صوت إنجليزي أمريكي من إعدادات الجهاز، أو اقري الجملة المكتوبة 📖');
+  if(noVoiceAt) return; noVoiceAt = Date.now();   /* once per visit is enough */
+  toast('الجملة دي مالهاش صوت على الجهاز ده، اقريها مكتوبة 📖. لو فتحتي اللعبة من Chrome بدل تطبيق Claude، كل الجمل هتتقري.');
 }
 function saySentenceFallback(text){
   MISSING_SENTENCES.add(veNorm(text));
@@ -3177,7 +3229,14 @@ function saySentenceFallback(text){
     setTimeout(() => { try{ const u = new SpeechSynthesisUtterance(text); u.lang = v.lang || 'en-US'; u.voice = v; u.rate = 1.0; u.pitch = 1.0; speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){} }, 90);
     return;
   }
-  noEnglishVoiceNotice();
+  claudeSay(text).then(ok => { if(!ok) noEnglishVoiceNotice(); });
+}
+/* last try for a sentence nobody recorded (a homework example): the Claude voice, where the viewer offers it (desktop and browser tabs) */
+let ttsP = null;
+const ttsCap = () => ttsP || (ttsP = (async () => { try{ return window.claude && window.claude.use ? await window.claude.use('tts') : null; }catch(e){ return null; } })());
+async function claudeSay(text){
+  const t = await Promise.race([ttsCap(), new Promise(r => setTimeout(() => r(null), 1500))]); if(!t) return false;
+  try{ ttsLive = t; t.speak(String(text).slice(0, 2000), {language: 'en', rate: .9}).catch(() => {}); return true; }catch(e){ return false; }
 }
 /* a word drill: each word in its own clip, one after another (e.g. a verb and its past: "learn, learnt") */
 async function sayDrillList(ws, rate){
@@ -3791,6 +3850,243 @@ const EMO_ABSTRACT = "follows|👣;during|⏳;enough|✋;through|🚪;suddenly|�
 }));
 const ALL_VERBS = [];
 BOOK.forEach(u => u.lessons.forEach(l => l.verbs.forEach(v => { if(!ALL_VERBS.some(x => x.b === v.b)) ALL_VERBS.push(v); })));
+/* ============ HOMEWORK WORDS (كلمات المس): photos of the words the teacher gave today → games to memorize them ============
+   A parent photographs the page(s); Claude (the sample capability, on the viewer's own account) reads the words, their Arabic
+   meaning, a picture emoji and a short example. The list is checked/edited, saved in S.hw (synced with the rest of the game)
+   and becomes a lesson of its own: plant the words, the 5 spelling games, and a quiz. Without Claude on a phone, the words can
+   be typed in by hand. */
+const HWU = {id:'hw', n:'📸', en:'Homework Words', ar:'كلمات المس', c:'#E8433A', cl:'#FFE6E0', lessons:[]};
+const hwClean = t => String(t == null ? '' : t).replace(/[|;<>]/g, ' ').replace(/\s+/g, ' ').trim();
+const hwEnOk = en => /^[A-Za-z][A-Za-z .'-]{0,40}$/.test(en);
+const HW_AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const hwDateAr = l => { try{ const d = new Date(l.t0 || l.ts || Date.now()); return `${d.getDate()} ${HW_AR_MONTHS[d.getMonth()]}`; }catch(e){ return ''; } };
+let WLOW = null;
+function hwRegister(){
+  if(!isObj(S.hw)) return;
+  if(!WLOW){ WLOW = {}; Object.keys(WORDS).forEach(k => { WLOW[k.toLowerCase()] = k; }); }
+  HWU.lessons = [];
+  Object.values(S.hw).filter(isObj).sort((a, b) => (+b.t0 || 0) - (+a.t0 || 0)).forEach(l => {
+    if(!Array.isArray(l.words)) return;
+    const keys = [];
+    l.words.forEach(w => {
+      if(!isObj(w)) return;
+      const en = hwClean(w.en); if(!hwEnOk(en)) return;
+      let k = WLOW[en.toLowerCase()];
+      if(!k){ k = en; WORDS[k] = {en: k, ar: hwClean(w.ar) || '؟', e: hwClean(w.e) || null, unit: 'hw', lesson: 'hw:' + l.id, hw: true}; WLOW[k.toLowerCase()] = k; }
+      else if(WORDS[k].hw){ if(hwClean(w.ar)) WORDS[k].ar = hwClean(w.ar); if(hwClean(w.e)) WORDS[k].e = hwClean(w.e); }
+      if(!keys.includes(k)) keys.push(k);
+    });
+    const lid = 'hw:' + l.id;
+    LESSONS[lid] = {id: lid, en: hwClean(l.title) || 'Homework Words', ar: `كلمات المس · ${hwDateAr(l)}`, imp: keys.map(k => `${k}|${hwClean(WORDS[k].ar)}|${hwClean(WORDS[k].e || '')}`).join(';'),
+      words: keys, verbs: [], unit: HWU, hw: l.id, ex: Object.fromEntries(l.words.filter(isObj).map(w => [hwClean(w.en).toLowerCase(), hwClean(w.ex)]))};
+    if(!l.del && keys.length) HWU.lessons.push(LESSONS[lid]);
+  });
+}
+function hwSave(list){ list.ts = Date.now(); if(!isObj(S.hw)) S.hw = {}; S.hw[list.id] = list; save('hw'); hwRegister(); }
+
+/* Claude reads the photos. One call per batch of photos, on the parent's tap. */
+const HW_PROMPT = `You are helping a 9-year-old Egyptian girl (4th grade, English is a school subject) memorize the English vocabulary her teacher gave her today.
+The images are phone photos of her homework / word-list page(s). They may be tilted, partly cut, printed or handwritten, and may include Arabic.
+Extract the English vocabulary words or short phrases the teacher wants her to memorize (word lists, word-meaning tables, new or bold words, spelling words).
+Ignore instructions, exercise sentences, page numbers, people's names and stray words.
+For each item give:
+- "en": the English word or phrase exactly as spelled on the page (fix only obvious reading mistakes; lowercase unless it is a proper noun; no punctuation),
+- "ar": its Arabic meaning, short (1 to 3 words). If the page writes an Arabic meaning next to it, use that meaning,
+- "e": one emoji that pictures it, or "" if none fits well,
+- "ex": one very short, simple English example sentence (at most 8 words) a 4th grader understands.
+Also give "title": a short English title for the list (2 to 4 words, e.g. "Unit 3 Words"), and "note": a short Arabic note if some page could not be read, else "".
+Keep the page order, no duplicates, at most 40 items.
+Answer with JSON only, exactly this shape: {"title": "...", "note": "...", "words": [{"en": "...", "ar": "...", "e": "...", "ex": "..."}]}`;
+const HW_FILL = `For each English word below (from a 4th-grade Egyptian girl's English homework), give its short Arabic meaning (1 to 3 words), one emoji that pictures it (or ""), and one very short simple English example sentence (at most 8 words).
+If a word already has an Arabic meaning, keep it.
+Answer with JSON only: {"words": [{"en": "...", "ar": "...", "e": "...", "ex": "..."}]}
+Words:
+`;
+let hwSampleP = null;
+const hwSample = () => hwSampleP || (hwSampleP = (async () => { try{ return window.claude && window.claude.use ? await window.claude.use('sample') : null; }catch(e){ return null; } })());
+async function hwCanPhoto(){ const s = await hwSample(); if(!s) return 0; try{ const L = await s.limits(); return L && L.images ? (L.images.maxCount || 1) : 0; }catch(e){ return 0; } }
+const HW_ERR = {not_granted: 'محتاج توافق إن اللعبة تستخدم Claude علشان تقرا الصور. لما يطلب الإذن، دوس «سماح».', rate_limited: 'Claude مشغول شوية. استنى دقيقة وجرب تاني.',
+  images_unavailable: 'الجهاز ده مش بيقدر يبعت صور لـ Claude. اكتب الكلمات بإيدك من زرار «اكتب الكلمات».', image_rejected: 'في صورة مش مقروءة أو كبيرة أوي. صوّرها تاني.',
+  sampling_disabled: 'Claude مقفول على الحساب ده. اكتب الكلمات بإيدك.', capability_disabled: 'Claude مقفول على الحساب ده. اكتب الكلمات بإيدك.'};
+const hwErrMsg = e => HW_ERR[e && e.code] || 'حصلت مشكلة وClaude ماقدرش يقرا الصفحة. جرب تاني، أو اكتب الكلمات بإيدك.';
+/* phone photos are big: shrink to ≤1600px JPEG before sending */
+async function hwShrink(file){
+  try{
+    const bmp = await createImageBitmap(file); const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(b => r(b || file), 'image/jpeg', .85));
+  }catch(e){ return file; }
+}
+function hwFromAnswer(a){
+  const ws = (a && Array.isArray(a.words) ? a.words : []).filter(isObj).map(w => ({en: hwClean(w.en).replace(/[.,!?:"]+$/g, ''), ar: hwClean(w.ar), e: hwClean(w.e).slice(0, 8), ex: hwClean(w.ex).slice(0, 120)})).filter(w => hwEnOk(w.en));
+  const seen = new Set(); return ws.filter(w => { const k = w.en.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }).slice(0, 40);
+}
+
+function hwHome(){
+  setTop(true);
+  const lists = Object.values(isObj(S.hw) ? S.hw : {}).filter(l => isObj(l) && !l.del && LESSONS['hw:' + l.id] && LESSONS['hw:' + l.id].words.length).sort((a, b) => (+b.t0 || 0) - (+a.t0 || 0));
+  screenEl.innerHTML = `<section class="hub hw">
+    <div class="hw-head sticker">
+      <div><h2>📸 كلمات المس <span class="en">Homework Words</span></h2>
+      <p>صوّري صفحة الكلمات اللي المس إدتهالك النهارده، ومشمش هتحوّلها ألعاب تحفظك الكلمات: تزرعيها، تكتبيها حرف بحرف، وتختبري نفسك.</p></div>
+      <div class="row hw-acts"><button class="btn primary" id="hwSnap">📸 صوّري الكلمات</button><button class="btn" id="hwType">✍️ اكتب الكلمات</button></div>
+      <p class="muted" id="hwHint">التصوير بيستخدم Claude علشان يقرا الصفحة. بابا أو ماما يراجعوا الكلمات قبل الحفظ.</p>
+    </div>
+    ${lists.length ? `<h3 class="sec-title">القوايم بتاعتي <span class="en">My lists</span></h3>
+    <div class="hw-lists">${lists.map(l => { const L = LESSONS['hw:' + l.id], p = planted(L.words), sp = L.words.filter(k => S.spellOk[k]).length;
+      return `<button class="hw-card" data-hwl="${esc(l.id)}"><span class="hw-date">${esc(hwDateAr(l))}</span><span class="hw-body"><b class="en">${esc(L.en)}</b>
+        <small dir="ltr" class="en">${esc(L.words.slice(0, 6).join(' · '))}${L.words.length > 6 ? ' …' : ''}</small>
+        <span class="chips-row"><span class="mini-chip">📝 ${nWords(L.words.length)}</span><span class="mini-chip">🌱 ${p}/${L.words.length}</span><span class="mini-chip">✍️ ${sp}/${L.words.length}</span></span></span></button>`; }).join('')}</div>`
+    : '<p class="empty">لسه مفيش قوايم. دوسي «📸 صوّري الكلمات» وصوّري الصفحة اللي فيها كلمات النهارده.</p>'}
+  </section>`;
+  $('#hwSnap').onclick = () => hwCapture();
+  $('#hwType').onclick = () => hwEdit(null);
+  screenEl.querySelectorAll('[data-hwl]').forEach(b => b.onclick = () => hwList(b.dataset.hwl));
+  hwCanPhoto().then(n => { const b = $('#hwSnap'); if(!b || !document.contains(b)) return; if(!n){ b.disabled = true; b.textContent = '📸 التصوير مش متاح هنا'; const h = $('#hwHint'); if(h) h.textContent = 'التصوير محتاج Claude، ومش متاح على الجهاز ده أو الحساب ده. اكتب الكلمات بإيدك، أو صوّر من تليفون بابا.'; } });
+}
+
+function hwCapture(){
+  setTop(true);
+  const shots = [];   /* {blob, url} */
+  let max = 5, busy = false, ctl = null;
+  const draw = () => {
+    screenEl.innerHTML = `<section class="hub hw">
+      <div class="g-head"><h2>📸 صوّري صفحة الكلمات <span class="en" style="font-size:20px;color:var(--ink-soft)">Take a photo</span></h2>
+        <p class="ask">صوّري كل صفحة فيها كلمات النهارده (لحد ${max} صفحات). خلي الصفحة في النور والكلام واضح.</p></div>
+      <div class="hw-shots">${shots.map((s, i) => `<span class="hw-shot"><img src="${s.url}" alt="صفحة ${i + 1}"><button class="hw-x" data-rm="${i}" aria-label="امسحي الصورة">✕</button></span>`).join('')}
+        ${shots.length < max ? `<label class="hw-add sticker"><input type="file" accept="image/*" capture="environment" id="hwCam" hidden><span>📷</span><b>${shots.length ? 'صفحة كمان' : 'صوّري'}</b></label>
+        <label class="hw-add sticker alt"><input type="file" accept="image/*" multiple id="hwGal" hidden><span>🖼️</span><b>من الصور</b></label>` : ''}</div>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="hwRead" ${shots.length && !busy ? '' : 'disabled'}>✨ خلي مشمش تقرا الكلمات</button></div>
+      <div id="hwStatus" class="hw-status" aria-live="polite"></div>
+    </section>`;
+    const add = async files => { for(const f of [...files].slice(0, max - shots.length)){ const blob = await hwShrink(f); shots.push({blob, url: URL.createObjectURL(blob)}); } draw(); };
+    if($('#hwCam')) $('#hwCam').onchange = e => add(e.target.files);
+    if($('#hwGal')) $('#hwGal').onchange = e => add(e.target.files);
+    screenEl.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const s = shots.splice(+b.dataset.rm, 1)[0]; try{ URL.revokeObjectURL(s.url); }catch(e){} draw(); });
+    $('#hwRead').onclick = read;
+  };
+  async function read(){
+    const s = await hwSample(); const st = $('#hwStatus');
+    if(!s){ st.textContent = 'Claude مش متاح هنا. اكتب الكلمات بإيدك.'; return; }
+    busy = true; $('#hwRead').disabled = true; ctl = new AbortController();
+    st.innerHTML = '<span class="hw-spin">🐱📖</span> مشمش بتقرا الصفحة... ده ممكن ياخد دقيقة. <button class="btn sm" id="hwStop">وقّفي</button>';
+    $('#hwStop').onclick = () => ctl.abort();
+    try{
+      const a = await s.json(HW_PROMPT, {images: shots.map(x => x.blob), signal: ctl.signal});
+      const words = hwFromAnswer(a);
+      if(!words.length){ busy = false; draw(); $('#hwStatus').textContent = 'مشمش مالقتش كلمات إنجليزي في الصور. صوّري تاني أقرب وفي النور، أو اكتب الكلمات بإيدك.'; return; }
+      shots.forEach(x => { try{ URL.revokeObjectURL(x.url); }catch(e){} });
+      hwEdit({id: 'L' + Date.now().toString(36), t0: Date.now(), title: hwClean(a.title).slice(0, 40) || 'Homework Words', words, note: hwClean(a.note)});
+    }catch(e){
+      busy = false; draw();
+      if(e && e.code === 'cancelled') return;
+      $('#hwStatus').textContent = hwErrMsg(e);
+    }
+  }
+  hwCanPhoto().then(n => { if(n){ max = Math.min(5, n); if(!busy && document.contains($('#hwRead') || document.body)) draw(); } });
+  draw();
+}
+
+/* check and fix the words before they are saved (a parent does this) */
+function hwEdit(list){
+  setTop(true);
+  const isNew = !list || !S.hw || !S.hw[list.id];
+  const L = list ? JSON.parse(JSON.stringify(list)) : {id: 'L' + Date.now().toString(36), t0: Date.now(), title: 'Homework Words', words: []};
+  let typing = !list;   /* typed by hand: one big box first */
+  const row = (w, i) => `<div class="hw-row" data-i="${i}">
+      <input class="hw-in en" dir="ltr" data-f="en" value="${esc(w.en)}" placeholder="word" aria-label="الكلمة بالإنجليزي" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input class="hw-in" dir="rtl" data-f="ar" value="${esc(w.ar)}" placeholder="المعنى" aria-label="المعنى بالعربي">
+      <input class="hw-in emo" data-f="e" value="${esc(w.e)}" placeholder="🙂" aria-label="صورة إيموجي">
+      <button class="hw-x" data-del="${i}" aria-label="امسح الكلمة">✕</button></div>`;
+  const pull = () => { screenEl.querySelectorAll('.hw-row').forEach(r => { const w = L.words[+r.dataset.i]; if(!w) return; r.querySelectorAll('[data-f]').forEach(inp => { w[inp.dataset.f] = inp.value; }); }); const t = $('#hwTitle'); if(t) L.title = t.value; };
+  const draw = () => {
+    screenEl.innerHTML = `<section class="hub hw">
+      <div class="g-head"><h2>${typing ? '✍️ اكتب كلمات النهارده' : '✔️ راجع الكلمات'} <span class="en" style="font-size:20px;color:var(--ink-soft)">${typing ? 'Type the words' : 'Check the words'}</span></h2>
+        <p class="ask">${typing ? 'اكتب كل كلمة في سطر، وجنبها المعنى لو حابب: <span class="en" dir="ltr">pencil = قلم رصاص</span>' : 'دي الكلمات اللي مشمش قرتها. صحّح أي غلطة، امسح اللي مش مطلوب، أو زوّد كلمة. وبعدين احفظ.'}</p>
+        ${L.note ? `<p class="hw-note">⚠️ ${esc(L.note)}</p>` : ''}</div>
+      ${typing ? `<textarea id="hwBox" class="hw-box" dir="ltr" rows="10" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="pencil = قلم رصاص&#10;eraser = أستيكة&#10;ruler">${esc(L.words.map(w => w.en + (w.ar ? ' = ' + w.ar : '')).join('\n'))}</textarea>
+        <div class="row" style="justify-content:center"><button class="btn primary" id="hwNext">التالي ←</button></div>`
+      : `<label class="hw-tl">اسم القايمة <input id="hwTitle" class="hw-in en" dir="ltr" value="${esc(L.title)}" maxlength="40"></label>
+        <div class="hw-rows">${L.words.map(row).join('')}</div>
+        <div class="row" style="justify-content:center"><button class="btn" id="hwAddW">➕ كلمة</button><button class="btn" id="hwFill" hidden>✨ كمّل المعاني</button></div>
+        <div id="hwStatus" class="hw-status" aria-live="polite"></div>
+        <div class="row" style="justify-content:center"><button class="btn primary" id="hwSave">💾 احفظ القايمة</button></div>`}
+    </section>`;
+    if(typing){
+      $('#hwNext').onclick = () => {
+        const lines = $('#hwBox').value.split(/\n|,|،/).map(x => x.trim()).filter(Boolean);
+        L.words = lines.map(x => { const m = x.split(/\s*(?:=|:|-|–|—)\s*(?=[^A-Za-z])/); const en = hwClean(m[0]).replace(/[.!?]+$/, ''); const ar = hwClean(m.slice(1).join(' ')); const old = L.words.find(w => w.en.toLowerCase() === en.toLowerCase()); return {en, ar: ar || (old ? old.ar : ''), e: old ? old.e : '', ex: old ? old.ex : ''}; }).filter(w => hwEnOk(w.en));
+        if(!L.words.length){ toast('اكتب كلمة إنجليزي واحدة على الأقل'); return; }
+        typing = false; draw();
+        if(L.words.some(w => !w.ar || !w.e)) fill(true);
+      };
+      return;
+    }
+    screenEl.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { pull(); L.words.splice(+b.dataset.del, 1); draw(); });
+    $('#hwAddW').onclick = () => { pull(); L.words.push({en: '', ar: '', e: '', ex: ''}); draw(); const ins = screenEl.querySelectorAll('.hw-row .en'); if(ins.length) ins[ins.length - 1].focus(); };
+    hwSample().then(s => { const b = $('#hwFill'); if(s && b && document.contains(b)){ b.hidden = false; b.onclick = () => { pull(); fill(false); }; } });
+    $('#hwSave').onclick = () => {
+      pull();
+      const words = L.words.map(w => ({en: hwClean(w.en).replace(/[.!?]+$/, ''), ar: hwClean(w.ar), e: hwClean(w.e).slice(0, 8), ex: hwClean(w.ex).slice(0, 120)})).filter(w => hwEnOk(w.en));
+      const bad = L.words.filter(w => hwClean(w.en) && !hwEnOk(hwClean(w.en)));
+      if(bad.length){ toast(`الكلمة «${hwClean(bad[0].en)}» فيها حروف مش إنجليزي. صححها أو امسحها.`); return; }
+      if(!words.length){ toast('القايمة فاضية'); return; }
+      const seen = new Set(); L.words = words.filter(w => { const k = w.en.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+      L.title = hwClean(L.title).slice(0, 40) || 'Homework Words'; delete L.note; L.del = false;
+      hwSave(L); sfxGood(); toast(isNew ? '✅ القايمة اتحفظت! يلا نحفظ الكلمات' : '✅ اتعدلت');
+      hwList(L.id);
+    };
+  };
+  async function fill(auto){
+    const s = await hwSample(); if(!s) return;
+    const need = L.words.filter(w => hwClean(w.en) && (!w.ar || !w.e || !w.ex)); if(!need.length){ if(!auto) toast('كل الكلمات ليها معاني'); return; }
+    const st = $('#hwStatus'); if(st) st.innerHTML = '<span class="hw-spin">🐱✏️</span> مشمش بتكمّل المعاني...';
+    try{
+      const a = await s.json(HW_FILL + need.map(w => `- ${hwClean(w.en)}${w.ar ? ' (' + hwClean(w.ar) + ')' : ''}`).join('\n'));
+      const got = {}; hwFromAnswer(a).forEach(w => { got[w.en.toLowerCase()] = w; });
+      pull(); L.words.forEach(w => { const g = got[hwClean(w.en).toLowerCase()]; if(!g) return; if(!w.ar) w.ar = g.ar; if(!w.e) w.e = g.e; if(!w.ex) w.ex = g.ex; });
+      if(document.contains($('#hwSave') || document.createElement('i'))) draw();
+    }catch(e){ const st2 = $('#hwStatus'); if(st2) st2.textContent = e && e.code === 'not_granted' ? 'من غير إذن Claude، اكتب المعاني بإيدك.' : 'ماقدرناش نكمّل المعاني دلوقتي. اكتبها بإيدك أو جرب تاني.'; }
+  }
+  draw();
+}
+
+function hwList(id){
+  setTop(true);
+  const raw = S.hw && S.hw[id], L = LESSONS['hw:' + id];
+  if(!raw || !L || !L.words.length) return hwHome();
+  const keys = L.words, back = () => hwList(id);
+  const p = planted(keys), sp = keys.filter(k => S.spellOk[k]).length;
+  const tile = k => { const w = WORDS[k], ex = L.ex[k.toLowerCase()];
+    return `<div class="hw-w ${isDue(k) ? 'thirsty' : ''}"><button class="wtile ${w.e ? '' : 'noimg'}" data-say="${esc(w.en)}">${w.e ? `<span class="emo" aria-hidden="true">${esc(w.e)}</span>` : ''}<span class="en">${esc(w.en)}</span><small>${esc(w.ar)}</small>
+      <span class="wstage">${S.wl[k] ? potSVG(lvl(k), {dry: isDue(k)}) : ''}</span>${S.spellOk[k] ? '<span class="wsp" title="كتبتيها من دماغك">✍️</span>' : ''}</button>
+      ${ex ? `<button class="hw-ex en" dir="ltr" data-say="${esc(ex)}">💬 ${esc(ex)}</button>` : ''}</div>`; };
+  screenEl.innerHTML = `<section class="hub hw" style="--uc:${HWU.c};--ucl:${HWU.cl}">
+    <nav class="crumbs"><button id="hwCrumb">📸 كلمات المس</button><span aria-hidden="true">‹</span><span>${esc(hwDateAr(raw))}</span></nav>
+    <div class="unit-head"><span class="u-badge">📸</span><div><h2 class="en">${esc(L.en)}</h2><p>${esc(hwDateAr(raw))} · ${nWords(keys.length)} · 🌱 ${p} · ✍️ ${sp}</p></div></div>
+    <div class="actions">
+      <button class="act-card a-learn" id="hwPlant"><span class="a-ico">🌱</span><b>١. ازرعي الكلمات</b><small>اتعرفي على كل كلمة: شكلها وصوتها ومعناها</small></button>
+      <button class="act-card a-gym" id="hwGym"><span class="a-ico">🔤</span><b>٢. احفظيها بحروفها</b><small>٥ ألعاب: حرف بحرف · لمحة وابني · بالونات · مطر الحروف · المحققة</small></button>
+      <button class="act-card a-water" id="hwQuiz"><span class="a-ico">🎯</span><b>٣. اختبري نفسك</b><small>الكلمة ومعناها، من الإنجليزي للعربي والعكس</small></button>
+      <button class="act-card a-verb" id="hwListen"><span class="a-ico">🔊</span><b>اسمعي كل الكلمات</b><small>واحدة ورا التانية</small></button>
+    </div>
+    <h3 class="sec-title">الكلمات <span class="en">Words</span></h3>
+    <div class="wgrid hw-grid">${keys.map(tile).join('')}</div>
+    <div class="row hw-par"><button class="btn sm" id="hwEditB">✏️ تعديل (بابا وماما)</button><button class="btn sm" id="hwDelB">🗑️ امسح القايمة</button></div>
+  </section>`;
+  $('#hwCrumb').onclick = hwHome;
+  $('#hwPlant').onclick = () => { roundStars = 0; plantLesson('hw:' + id, back); };
+  $('#hwGym').onclick = () => { const ks = [...keys.filter(k => !S.spellOk[k]), ...keys.filter(k => S.spellOk[k])];
+    if(ks.length <= 10) return wordGym(ks, back);
+    wordPicker({keys, groups: [{title: '📸 كلمات المس', keys}], max: 10, pre: ks.slice(0, 5), title: '🔤 اختاري الكلمات اللي هتحفظيها', sub: 'لحد ١٠ كلمات في المرة.',
+      goLabel: n => n ? `🔤 يلا (${nWords(n)})` : 'اختاري كلمات', go: sel => wordGym(sel, back)}); };
+  $('#hwQuiz').onclick = () => { roundStars = 0; review(shuffle(keys).slice(0, 15), keys, back, 'كلمات المس'); };
+  $('#hwListen').onclick = () => sayDrillList(keys, .8);
+  $('#hwEditB').onclick = () => askPin(() => hwEdit(raw), 'تعديل قايمة الكلمات لبابا وماما بس.');
+  $('#hwDelB').onclick = () => askPin(() => { const l = {...raw, del: true}; hwSave(l); toast('القايمة اتمسحت'); hwHome(); }, 'مسح القايمة لبابا وماما بس.');
+}
+try{ hwRegister(); }catch(e){}
 const bookWordsWithPics = () => { const seen = new Set(); return BOOK.flatMap(u => unitWordsWithPics(u.id)).filter(w => !seen.has(w.e) && seen.add(w.e)); };
 const GAME_TOPICS = () => [{id:'all', en:'My School Book', ar:'كل المنهج'}, ...BOOK.map(u => ({id:u.id, en:u.id === 'st' ? 'The Story' : `Unit ${u.n}`, ar:u.id === 'st' ? 'القصة' : `الوحدة ${u.n}`}))];
 const unitWordsWithPics = uid => {
@@ -3808,7 +4104,7 @@ const STAGE = ['🌰','🌱','🌿','🌷','🌻','🌳'];
 const STAGE_AR = ['بذرة','نبتة','زرعة','وردة','عباد شمس','شجرة'];
 const lvl = k => (S.wl[k] ? S.wl[k].lv : 0);
 const isDue = k => S.wl[k] && S.wl[k].due <= Date.now();
-const dueWords = () => Object.keys(S.wl).filter(isDue);
+const dueWords = () => Object.keys(S.wl).filter(k => WORDS[k] && isDue(k));
 function grow(k, ok){
   const w = S.wl[k] || {lv:0, due:0};
   if(ok){ w.lv = Math.min(5, w.lv + 1); w.due = Date.now() + GAP[w.lv] * DAY - 3600e3; }
@@ -8652,6 +8948,13 @@ function englishWorld(keep){
     <span class="pill">${FND.filter(lv => fDone(lv) === lv.games.length).length}/${FND.length} محطة 🏅</span>
   </button>
 
+  <button class="hw-door" id="hwDoor">
+    <span class="bd-ico" aria-hidden="true">📸</span>
+    <span class="bd-text"><b>كلمات المس</b> <span class="en">Homework Words</span><br>
+      <small>صوّري صفحة الكلمات اللي المس إدتهالك، واحفظيها بالألعاب.</small></span>
+    ${HWU.lessons.length ? `<span class="pill">${HWU.lessons.length} قايمة · ${nWords(new Set(HWU.lessons.flatMap(l => l.words)).size)}</span>` : '<span class="pill">جديد ✨</span>'}
+  </button>
+
   <button class="exam-door" id="examDoor">
     <span class="bd-ico" aria-hidden="true">📝</span>
     <span class="bd-text"><b>قاعة الامتحانات</b> <span class="en">Exam Hall</span><br>
@@ -8690,6 +8993,7 @@ function englishWorld(keep){
   $('#bookDoor').onclick = () => { actx(); bookHome(); };
   $('#fndDoor').onclick = () => { actx(); fndHome(); };
   $('#examDoor').onclick = () => { actx(); examHall(); };
+  $('#hwDoor').onclick = () => { actx(); hwHome(); };
   screenEl.querySelectorAll('[data-gset]').forEach(b => b.onclick = () => { S.mish = {...S.gallery[+b.dataset.gset]}; save('mish'); meow(); toast('مشمش بقت بالألوان بتاعتك!'); englishWorld(true); });
   screenEl.querySelectorAll('[data-gdel]').forEach(b => b.onclick = () => { S.gallery.splice(+b.dataset.gdel, 1); save('gallery'); englishWorld(true); });
 }
@@ -12894,7 +13198,7 @@ sciTerms = navWrap(sciTerms, 'sciTerms');
 sciRunQs = navWrap(sciRunQs, 'sciRunQs');
 sciLab = navWrap(sciLab, 'sciLab');
 /* QA only (never on for Farha): with localStorage mishmish_qa_audio=true, window.__arAudit() lists every spoken part with no matching recording */
-if(store.get('qa_audio', false)){ window.__PASSAGES = PASSAGES; window.__WORDS = WORDS; window.__sayLog = []; window.__veFind = veFind; window.__isSentence = isSentence; }
+if(store.get('qa_audio', false)){ window.__PASSAGES = PASSAGES; window.__WORDS = WORDS; window.__sayLog = []; window.__veFind = veFind; window.__isSentence = isSentence; window.__EN_DATA = {BOOK, STORIES, GRAMMAR, WRITING, PASSAGES, EXAMS, MEXAMS, MONKEY, POSTOFFICE, ALIFIRE, OLDLION, IDLE_LINES, TALK_CHIPS, PRAISE, FAM_RAW, SEC, FND, FND_W, CS, RAW, TOPICS}; }
 if(store.get('qa_audio', false)) window.__arAudit = async () => {
   await Promise.all([arIndex(), arHashLoad()]);
   const have = {}; Object.values(window.__VA_IDX || {}).forEach(c => Object.assign(have, c));
@@ -12932,6 +13236,7 @@ readingHub = navWrap(readingHub, 'readingHub');
 gameFamily = navWrap(gameFamily, 'gameFamily');
 gameStory = navWrap(gameStory, 'gameStory');
 bookHome = navWrap(bookHome, 'bookHome');
+hwHome = navWrap(hwHome, 'hwHome'); hwList = navWrap(hwList, 'hwList'); hwCapture = navWrap(hwCapture, 'hwCapture'); hwEdit = navWrap(hwEdit, 'hwEdit');
 unitScreen = navWrap(unitScreen, 'unitScreen');
 lessonScreen = navWrap(lessonScreen, 'lessonScreen');
 learnSession = navWrap(learnSession, 'learnSession'); fndHome = navWrap(fndHome, 'fndHome'); fndLevel = navWrap(fndLevel, 'fndLevel'); fIntro = navWrap(fIntro, 'fIntro'); fRun = navWrap(fRun, 'fRun'); plantPick = navWrap(plantPick, 'plantPick');

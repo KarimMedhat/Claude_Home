@@ -1,0 +1,10 @@
+const {chromium} = require('playwright'); const W = ms => new Promise(r => setTimeout(r, ms));
+(async () => { const b = await chromium.launch({args: ['--autoplay-policy=no-user-gesture-required']}); const p = await b.newPage({viewport: {width: 390, height: 844}}); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const net = []; p.on('response', r => { if(/\/(wx|ve|voice)\//.test(r.url())) net.push(r.url().split('/').slice(-2).join('/').split('?')[0] + ':' + r.status()); });
+  await p.addInitScript(() => { try{ Object.defineProperty(window, 'speechSynthesis', {value: undefined}); }catch(e){} window.__played = []; const O = window.AudioContext; window.AudioContext = function(...a){ const c = new O(...a); const cbs = c.createBufferSource.bind(c);
+    c.createBufferSource = () => { const s = cbs(); const st = s.start.bind(s); s.start = (...x) => { if(s.buffer) window.__played.push(+s.buffer.duration.toFixed(2)); return st(...x); }; return s; }; return c; }; window.webkitAudioContext = window.AudioContext; });
+  await p.goto('http://127.0.0.1:8765/index.html'); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); await W(2500);
+  await p.click('[data-world="en"]'); await W(3000);
+  const tap = async w => { const a = await p.evaluate(() => window.__played.length); await p.evaluate(w => { const b = document.createElement('button'); b.dataset.say = w; document.body.appendChild(b); b.click(); b.remove(); }, w); await W(2500); const t = await p.$eval('#toast, .toast', e => e.textContent).catch(() => ''); console.log(JSON.stringify(w), '->', JSON.stringify(await p.evaluate(a => window.__played.slice(a), a)), t ? 'TOAST:' + t.slice(0, 60) : ''); };
+  for(const w of process.argv.slice(2)) await tap(w);
+  console.log('net', [...new Set(net)].join(' ')); console.log('errors', errs); await b.close(); })();

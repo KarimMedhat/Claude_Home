@@ -10,7 +10,6 @@ const {chromium} = require('playwright'); const fs = require('fs');
     Object.values(D.PARTS).forEach(pt => cols.filter(c => c !== 'white').forEach(c => add('color', `Color the ${pt.en} ${c}.`)));
     partNames.forEach(n => { add('color_fb', `This is the ${n}.`); add('color_fb', `Find the ${n}.`); });
     cols.forEach(c => { add('color_fb', `This is ${c}.`); add('color_fb', `We need ${c}.`); });
-    partNames.forEach(n => cols.forEach(c => add('free_paint', `${c} ${n}`)));
     const pics = new Set(Object.values(W).filter(w => w.e && !w.abs).map(w => w.en));
     D.FAM_RAW.forEach(([id, ws]) => ws.forEach(([en]) => pics.add(en)));
     pics.forEach(w => { add('words', `This is ${w}.`); add('words', `Find ${w}.`); });

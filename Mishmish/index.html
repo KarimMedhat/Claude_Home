@@ -9184,7 +9184,7 @@ function colorScene(id){
     const el = e.target.closest('[data-part]'); if(!el) return;
     const part = el.dataset.part, fb = $('#cfb');
     if(!sel){ fb.style.color = 'var(--grape)'; fb.textContent = 'اختاري لون الأول من الألوان 🎨'; if(name(part)) say(name(part)); return; }
-    if(free){ paint(part, sel); sfxTick(); if(name(part)) say(`${sel.en} ${name(part)}`); return; }
+    if(free){ paint(part, sel); sfxTick(); if(name(part)) say(name(part)); return; }
     const st = steps[s];
     if(part === st.part && sel.en === st.color.en){
       paint(part, sel); hints(false); sfxGood(); burst(el);
@@ -9281,7 +9281,7 @@ function gameColorMish(){
     const el = e.target.closest('[data-part]'); if(!el) return;
     const part = el.dataset.part, fb = $('#cfb');
     if(!sel){ fb.style.color = 'var(--grape)'; fb.textContent = 'اختاري لون الأول من الألوان 🎨'; say(PARTS[part].en); return; }
-    if(free){ paint(part, sel); sfxTick(); say(`${sel.en} ${PARTS[part].en}`); return; }
+    if(free){ paint(part, sel); sfxTick(); say(PARTS[part].en); return; }
     const st = steps[s];
     if(part === st.part && sel.en === st.color.en){
       paint(part, sel); clearHints(); sfxGood(); burst(el);

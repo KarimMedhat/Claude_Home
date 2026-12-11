@@ -3059,8 +3059,8 @@ const voiceChunk = l => VOICE_LOADING[l] || (VOICE_LOADING[l] = fetch('voice/v_'
 /* extra word clips in the same voice for ~35,000 more English words (wx/gNN.mp3 + gNN.i.json = {word: [offset, length]}; wx/map.json says which group holds each first-two-letters),
    so a word from a homework photo is spoken even on a phone with no English voice. Loaded only for a word that has no other clip. */
 const WX_LOADING = {}; let WX_MAP = null;
-const wxMap = () => WX_MAP || (WX_MAP = fetch('wx/map.json?v=1').then(r => r.ok ? r.json() : {}).catch(() => { WX_MAP = null; return {}; }));   /* first two letters -> group file */
-const wxGroup = g => WX_LOADING[g] || (WX_LOADING[g] = Promise.all([fetch('wx/' + g + '.i.json?v=1').then(r => { if(!r.ok) throw new Error('wx'); return r.json(); }), fetch('wx/' + g + '.mp3?v=1').then(r => { if(!r.ok) throw new Error('wx'); return r.arrayBuffer(); })])
+const wxMap = () => WX_MAP || (WX_MAP = fetch('wx/map.json?v=2').then(r => r.ok ? r.json() : {}).catch(() => { WX_MAP = null; return {}; }));   /* first two letters -> group file */
+const wxGroup = g => WX_LOADING[g] || (WX_LOADING[g] = Promise.all([fetch('wx/' + g + '.i.json?v=2').then(r => { if(!r.ok) throw new Error('wx'); return r.json(); }), fetch('wx/' + g + '.mp3?v=2').then(r => { if(!r.ok) throw new Error('wx'); return r.arrayBuffer(); })])
   .then(([ix, buf]) => { for(const k in ix) if(!VOICE[k]){ const [o, l] = ix[k]; VOICE[k] = buf.slice(o, o + l); } }).catch(() => { delete WX_LOADING[g]; }));
 const wxChunk = async p => { const m = await wxMap(); if(m && m[p]) await wxGroup(m[p]); };
 async function prefetchVoice(){ for(const l of 'tsbcpmafwdhlrgeinoyukvjqzx') await voiceChunk(l); }

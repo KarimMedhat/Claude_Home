@@ -3,7 +3,7 @@ const {chromium} = require('playwright'); const fs = require('fs');
   await p.goto('http://127.0.0.1:8765/index.html'); await p.evaluate(() => { localStorage.setItem('mishmish_qa_audio', 'true'); }); await p.reload(); await p.waitForTimeout(3000);
   const out = await p.evaluate(() => {
     const D = window.__EN_DATA, W = window.__WORDS, cat = {}, all = new Set();
-    const add = (c, s) => { s = s.replace(/\s+/g, ' ').trim(); if(all.has(s) || window.__veFind(s)) return; all.add(s); (cat[c] = cat[c] || []).push(s); };
+    const add = (c, s) => { s = s.replace(/\s+/g, ' ').trim(); if(all.has(s)) return; all.add(s); (cat[c] = cat[c] || []).push(s); };
     const cols = D.COLORS.map(c => c.en), pal4 = ['red','blue','green','yellow'];
     const partNames = new Set(Object.values(D.PARTS).map(x => x.en));
     D.CS.forEach(s => { const sc = D.csScene(s.id); Object.values(sc.parts).forEach(pt => { partNames.add(pt[0]); const nat = pt[2].filter(n => cols.includes(n)); (nat.length ? nat : pal4).forEach(c => add('color', `Color the ${pt[0]} ${c}.`)); }); });
@@ -53,6 +53,6 @@ const {chromium} = require('playwright'); const fs = require('fs');
     add('praise', 'Great job, Farha! You are a star!'); add('praise', 'Great job! You are a star!');
     return cat;
   });
-  fs.writeFileSync('dyn2.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync('dyn3.json', JSON.stringify(out, null, 1));
   for(const k in out) console.log(k, out[k].length, out[k].slice(0, 4).join(' | '));
   console.log('TOTAL', Object.values(out).flat().length, 'errors', errs); await b.close(); })();

@@ -1,0 +1,1286 @@
+red head
+blue head
+green head
+yellow head
+orange head
+pink head
+purple head
+brown head
+black head
+gray head
+white head
+red body
+blue body
+green body
+yellow body
+orange body
+pink body
+purple body
+brown body
+black body
+gray body
+white body
+red ears
+blue ears
+green ears
+yellow ears
+orange ears
+pink ears
+purple ears
+brown ears
+black ears
+gray ears
+white ears
+red eyes
+blue eyes
+green eyes
+yellow eyes
+orange eyes
+pink eyes
+purple eyes
+brown eyes
+black eyes
+gray eyes
+white eyes
+red nose
+blue nose
+green nose
+yellow nose
+orange nose
+pink nose
+purple nose
+brown nose
+black nose
+gray nose
+white nose
+red tail
+blue tail
+green tail
+yellow tail
+orange tail
+pink tail
+purple tail
+brown tail
+black tail
+gray tail
+white tail
+red paws
+blue paws
+green paws
+yellow paws
+orange paws
+pink paws
+purple paws
+brown paws
+black paws
+gray paws
+white paws
+red bow
+blue bow
+green bow
+yellow bow
+orange bow
+pink bow
+purple bow
+brown bow
+black bow
+gray bow
+white bow
+red ball
+blue ball
+green ball
+yellow ball
+orange ball
+pink ball
+purple ball
+brown ball
+black ball
+gray ball
+white ball
+red hair
+blue hair
+green hair
+yellow hair
+orange hair
+pink hair
+purple hair
+brown hair
+black hair
+gray hair
+white hair
+red face
+blue face
+green face
+yellow face
+orange face
+pink face
+purple face
+brown face
+black face
+gray face
+white face
+red tongue
+blue tongue
+green tongue
+yellow tongue
+orange tongue
+pink tongue
+purple tongue
+brown tongue
+black tongue
+gray tongue
+white tongue
+red flowers
+blue flowers
+green flowers
+yellow flowers
+orange flowers
+pink flowers
+purple flowers
+brown flowers
+black flowers
+gray flowers
+white flowers
+red butterfly
+blue butterfly
+green butterfly
+yellow butterfly
+orange butterfly
+pink butterfly
+purple butterfly
+brown butterfly
+black butterfly
+gray butterfly
+white butterfly
+red table
+blue table
+green table
+yellow table
+orange table
+pink table
+purple table
+brown table
+black table
+gray table
+white table
+red bread
+blue bread
+green bread
+yellow bread
+orange bread
+pink bread
+purple bread
+brown bread
+black bread
+gray bread
+white bread
+red fruits
+blue fruits
+green fruits
+yellow fruits
+orange fruits
+pink fruits
+purple fruits
+brown fruits
+black fruits
+gray fruits
+white fruits
+red vegetables
+blue vegetables
+green vegetables
+yellow vegetables
+orange vegetables
+pink vegetables
+purple vegetables
+brown vegetables
+black vegetables
+gray vegetables
+white vegetables
+red sweets
+blue sweets
+green sweets
+yellow sweets
+orange sweets
+pink sweets
+purple sweets
+brown sweets
+black sweets
+gray sweets
+white sweets
+red brush
+blue brush
+green brush
+yellow brush
+orange brush
+pink brush
+purple brush
+brown brush
+black brush
+gray brush
+white brush
+red market
+blue market
+green market
+yellow market
+orange market
+pink market
+purple market
+brown market
+black market
+gray market
+white market
+red restaurant
+blue restaurant
+green restaurant
+yellow restaurant
+orange restaurant
+pink restaurant
+purple restaurant
+brown restaurant
+black restaurant
+gray restaurant
+white restaurant
+red soup
+blue soup
+green soup
+yellow soup
+orange soup
+pink soup
+purple soup
+brown soup
+black soup
+gray soup
+white soup
+red coins
+blue coins
+green coins
+yellow coins
+orange coins
+pink coins
+purple coins
+brown coins
+black coins
+gray coins
+white coins
+red money
+blue money
+green money
+yellow money
+orange money
+pink money
+purple money
+brown money
+black money
+gray money
+white money
+red teeth
+blue teeth
+green teeth
+yellow teeth
+orange teeth
+pink teeth
+purple teeth
+brown teeth
+black teeth
+gray teeth
+white teeth
+red milk
+blue milk
+green milk
+yellow milk
+orange milk
+pink milk
+purple milk
+brown milk
+black milk
+gray milk
+white milk
+red water
+blue water
+green water
+yellow water
+orange water
+pink water
+purple water
+brown water
+black water
+gray water
+white water
+red snack
+blue snack
+green snack
+yellow snack
+orange snack
+pink snack
+purple snack
+brown snack
+black snack
+gray snack
+white snack
+red homework
+blue homework
+green homework
+yellow homework
+orange homework
+pink homework
+purple homework
+brown homework
+black homework
+gray homework
+white homework
+red trees
+blue trees
+green trees
+yellow trees
+orange trees
+pink trees
+purple trees
+brown trees
+black trees
+gray trees
+white trees
+red street
+blue street
+green street
+yellow street
+orange street
+pink street
+purple street
+brown street
+black street
+gray street
+white street
+red trash can
+blue trash can
+green trash can
+yellow trash can
+orange trash can
+pink trash can
+purple trash can
+brown trash can
+black trash can
+gray trash can
+white trash can
+red volunteer's shirt
+blue volunteer's shirt
+green volunteer's shirt
+yellow volunteer's shirt
+orange volunteer's shirt
+pink volunteer's shirt
+purple volunteer's shirt
+brown volunteer's shirt
+black volunteer's shirt
+gray volunteer's shirt
+white volunteer's shirt
+red clothes box
+blue clothes box
+green clothes box
+yellow clothes box
+orange clothes box
+pink clothes box
+purple clothes box
+brown clothes box
+black clothes box
+gray clothes box
+white clothes box
+red road
+blue road
+green road
+yellow road
+orange road
+pink road
+purple road
+brown road
+black road
+gray road
+white road
+red cars
+blue cars
+green cars
+yellow cars
+orange cars
+pink cars
+purple cars
+brown cars
+black cars
+gray cars
+white cars
+red neighbors' houses
+blue neighbors' houses
+green neighbors' houses
+yellow neighbors' houses
+orange neighbors' houses
+pink neighbors' houses
+purple neighbors' houses
+brown neighbors' houses
+black neighbors' houses
+gray neighbors' houses
+white neighbors' houses
+red trash
+blue trash
+green trash
+yellow trash
+orange trash
+pink trash
+purple trash
+brown trash
+black trash
+gray trash
+white trash
+red street sign
+blue street sign
+green street sign
+yellow street sign
+orange street sign
+pink street sign
+purple street sign
+brown street sign
+black street sign
+gray street sign
+white street sign
+red factory
+blue factory
+green factory
+yellow factory
+orange factory
+pink factory
+purple factory
+brown factory
+black factory
+gray factory
+white factory
+red cotton
+blue cotton
+green cotton
+yellow cotton
+orange cotton
+pink cotton
+purple cotton
+brown cotton
+black cotton
+gray cotton
+white cotton
+red sugar cane
+blue sugar cane
+green sugar cane
+yellow sugar cane
+orange sugar cane
+pink sugar cane
+purple sugar cane
+brown sugar cane
+black sugar cane
+gray sugar cane
+white sugar cane
+red rice
+blue rice
+green rice
+yellow rice
+orange rice
+pink rice
+purple rice
+brown rice
+black rice
+gray rice
+white rice
+red outfit
+blue outfit
+green outfit
+yellow outfit
+orange outfit
+pink outfit
+purple outfit
+brown outfit
+black outfit
+gray outfit
+white outfit
+red pottery
+blue pottery
+green pottery
+yellow pottery
+orange pottery
+pink pottery
+purple pottery
+brown pottery
+black pottery
+gray pottery
+white pottery
+red poster
+blue poster
+green poster
+yellow poster
+orange poster
+pink poster
+purple poster
+brown poster
+black poster
+gray poster
+white poster
+red bike
+blue bike
+green bike
+yellow bike
+orange bike
+pink bike
+purple bike
+brown bike
+black bike
+gray bike
+white bike
+red plastic bottle
+blue plastic bottle
+green plastic bottle
+yellow plastic bottle
+orange plastic bottle
+pink plastic bottle
+purple plastic bottle
+brown plastic bottle
+black plastic bottle
+gray plastic bottle
+white plastic bottle
+red cloud
+blue cloud
+green cloud
+yellow cloud
+orange cloud
+pink cloud
+purple cloud
+brown cloud
+black cloud
+gray cloud
+white cloud
+red sun
+blue sun
+green sun
+yellow sun
+orange sun
+pink sun
+purple sun
+brown sun
+black sun
+gray sun
+white sun
+red stall
+blue stall
+green stall
+yellow stall
+orange stall
+pink stall
+purple stall
+brown stall
+black stall
+gray stall
+white stall
+red train
+blue train
+green train
+yellow train
+orange train
+pink train
+purple train
+brown train
+black train
+gray train
+white train
+red station
+blue station
+green station
+yellow station
+orange station
+pink station
+purple station
+brown station
+black station
+gray station
+white station
+red buildings
+blue buildings
+green buildings
+yellow buildings
+orange buildings
+pink buildings
+purple buildings
+brown buildings
+black buildings
+gray buildings
+white buildings
+red leaves
+blue leaves
+green leaves
+yellow leaves
+orange leaves
+pink leaves
+purple leaves
+brown leaves
+black leaves
+gray leaves
+white leaves
+red elephant
+blue elephant
+green elephant
+yellow elephant
+orange elephant
+pink elephant
+purple elephant
+brown elephant
+black elephant
+gray elephant
+white elephant
+red giraffe
+blue giraffe
+green giraffe
+yellow giraffe
+orange giraffe
+pink giraffe
+purple giraffe
+brown giraffe
+black giraffe
+gray giraffe
+white giraffe
+red lion
+blue lion
+green lion
+yellow lion
+orange lion
+pink lion
+purple lion
+brown lion
+black lion
+gray lion
+white lion
+red zebra
+blue zebra
+green zebra
+yellow zebra
+orange zebra
+pink zebra
+purple zebra
+brown zebra
+black zebra
+gray zebra
+white zebra
+red monkey
+blue monkey
+green monkey
+yellow monkey
+orange monkey
+pink monkey
+purple monkey
+brown monkey
+black monkey
+gray monkey
+white monkey
+red zoo sign
+blue zoo sign
+green zoo sign
+yellow zoo sign
+orange zoo sign
+pink zoo sign
+purple zoo sign
+brown zoo sign
+black zoo sign
+gray zoo sign
+white zoo sign
+red cage
+blue cage
+green cage
+yellow cage
+orange cage
+pink cage
+purple cage
+brown cage
+black cage
+gray cage
+white cage
+red vet's coat
+blue vet's coat
+green vet's coat
+yellow vet's coat
+orange vet's coat
+pink vet's coat
+purple vet's coat
+brown vet's coat
+black vet's coat
+gray vet's coat
+white vet's coat
+red dog
+blue dog
+green dog
+yellow dog
+orange dog
+pink dog
+purple dog
+brown dog
+black dog
+gray dog
+white dog
+red fish tank
+blue fish tank
+green fish tank
+yellow fish tank
+orange fish tank
+pink fish tank
+purple fish tank
+brown fish tank
+black fish tank
+gray fish tank
+white fish tank
+red fish
+blue fish
+green fish
+yellow fish
+orange fish
+pink fish
+purple fish
+brown fish
+black fish
+gray fish
+white fish
+red cave
+blue cave
+green cave
+yellow cave
+orange cave
+pink cave
+purple cave
+brown cave
+black cave
+gray cave
+white cave
+red entrance
+blue entrance
+green entrance
+yellow entrance
+orange entrance
+pink entrance
+purple entrance
+brown entrance
+black entrance
+gray entrance
+white entrance
+red fox
+blue fox
+green fox
+yellow fox
+orange fox
+pink fox
+purple fox
+brown fox
+black fox
+gray fox
+white fox
+red footprints
+blue footprints
+green footprints
+yellow footprints
+orange footprints
+pink footprints
+purple footprints
+brown footprints
+black footprints
+gray footprints
+white footprints
+red grass
+blue grass
+green grass
+yellow grass
+orange grass
+pink grass
+purple grass
+brown grass
+black grass
+gray grass
+white grass
+red dugong
+blue dugong
+green dugong
+yellow dugong
+orange dugong
+pink dugong
+purple dugong
+brown dugong
+black dugong
+gray dugong
+white dugong
+red sea grass
+blue sea grass
+green sea grass
+yellow sea grass
+orange sea grass
+pink sea grass
+purple sea grass
+brown sea grass
+black sea grass
+gray sea grass
+white sea grass
+red fishing net
+blue fishing net
+green fishing net
+yellow fishing net
+orange fishing net
+pink fishing net
+purple fishing net
+brown fishing net
+black fishing net
+gray fishing net
+white fishing net
+red pyramids
+blue pyramids
+green pyramids
+yellow pyramids
+orange pyramids
+pink pyramids
+purple pyramids
+brown pyramids
+black pyramids
+gray pyramids
+white pyramids
+red Nile River
+blue Nile River
+green Nile River
+yellow Nile River
+orange Nile River
+pink Nile River
+purple Nile River
+brown Nile River
+black Nile River
+gray Nile River
+white Nile River
+red camel
+blue camel
+green camel
+yellow camel
+orange camel
+pink camel
+purple camel
+brown camel
+black camel
+gray camel
+white camel
+red Cairo Tower
+blue Cairo Tower
+green Cairo Tower
+yellow Cairo Tower
+orange Cairo Tower
+pink Cairo Tower
+purple Cairo Tower
+brown Cairo Tower
+black Cairo Tower
+gray Cairo Tower
+white Cairo Tower
+red palm tree
+blue palm tree
+green palm tree
+yellow palm tree
+orange palm tree
+pink palm tree
+purple palm tree
+brown palm tree
+black palm tree
+gray palm tree
+white palm tree
+red school
+blue school
+green school
+yellow school
+orange school
+pink school
+purple school
+brown school
+black school
+gray school
+white school
+red library
+blue library
+green library
+yellow library
+orange library
+pink library
+purple library
+brown library
+black library
+gray library
+white library
+red hospital
+blue hospital
+green hospital
+yellow hospital
+orange hospital
+pink hospital
+purple hospital
+brown hospital
+black hospital
+gray hospital
+white hospital
+red post office
+blue post office
+green post office
+yellow post office
+orange post office
+pink post office
+purple post office
+brown post office
+black post office
+gray post office
+white post office
+red shopping mall
+blue shopping mall
+green shopping mall
+yellow shopping mall
+orange shopping mall
+pink shopping mall
+purple shopping mall
+brown shopping mall
+black shopping mall
+gray shopping mall
+white shopping mall
+red mountain
+blue mountain
+green mountain
+yellow mountain
+orange mountain
+pink mountain
+purple mountain
+brown mountain
+black mountain
+gray mountain
+white mountain
+red monastery
+blue monastery
+green monastery
+yellow monastery
+orange monastery
+pink monastery
+purple monastery
+brown monastery
+black monastery
+gray monastery
+white monastery
+red rocks
+blue rocks
+green rocks
+yellow rocks
+orange rocks
+pink rocks
+purple rocks
+brown rocks
+black rocks
+gray rocks
+white rocks
+red plants
+blue plants
+green plants
+yellow plants
+orange plants
+pink plants
+purple plants
+brown plants
+black plants
+gray plants
+white plants
+red dates
+blue dates
+green dates
+yellow dates
+orange dates
+pink dates
+purple dates
+brown dates
+black dates
+gray dates
+white dates
+red doctor's coat
+blue doctor's coat
+green doctor's coat
+yellow doctor's coat
+orange doctor's coat
+pink doctor's coat
+purple doctor's coat
+brown doctor's coat
+black doctor's coat
+gray doctor's coat
+white doctor's coat
+red nurse's uniform
+blue nurse's uniform
+green nurse's uniform
+yellow nurse's uniform
+orange nurse's uniform
+pink nurse's uniform
+purple nurse's uniform
+brown nurse's uniform
+black nurse's uniform
+gray nurse's uniform
+white nurse's uniform
+red teacher's board
+blue teacher's board
+green teacher's board
+yellow teacher's board
+orange teacher's board
+pink teacher's board
+purple teacher's board
+brown teacher's board
+black teacher's board
+gray teacher's board
+white teacher's board
+red engineer's helmet
+blue engineer's helmet
+green engineer's helmet
+yellow engineer's helmet
+orange engineer's helmet
+pink engineer's helmet
+purple engineer's helmet
+brown engineer's helmet
+black engineer's helmet
+gray engineer's helmet
+white engineer's helmet
+red firefighter's helmet
+blue firefighter's helmet
+green firefighter's helmet
+yellow firefighter's helmet
+orange firefighter's helmet
+pink firefighter's helmet
+purple firefighter's helmet
+brown firefighter's helmet
+black firefighter's helmet
+gray firefighter's helmet
+white firefighter's helmet
+red curtains
+blue curtains
+green curtains
+yellow curtains
+orange curtains
+pink curtains
+purple curtains
+brown curtains
+black curtains
+gray curtains
+white curtains
+red stage
+blue stage
+green stage
+yellow stage
+orange stage
+pink stage
+purple stage
+brown stage
+black stage
+gray stage
+white stage
+red puppets
+blue puppets
+green puppets
+yellow puppets
+orange puppets
+pink puppets
+purple puppets
+brown puppets
+black puppets
+gray puppets
+white puppets
+red camera
+blue camera
+green camera
+yellow camera
+orange camera
+pink camera
+purple camera
+brown camera
+black camera
+gray camera
+white camera
+red children
+blue children
+green children
+yellow children
+orange children
+pink children
+purple children
+brown children
+black children
+gray children
+white children
+red house
+blue house
+green house
+yellow house
+orange house
+pink house
+purple house
+brown house
+black house
+gray house
+white house
+red roof
+blue roof
+green roof
+yellow roof
+orange roof
+pink roof
+purple roof
+brown roof
+black roof
+gray roof
+white roof
+red chair
+blue chair
+green chair
+yellow chair
+orange chair
+pink chair
+purple chair
+brown chair
+black chair
+gray chair
+white chair
+red hammer
+blue hammer
+green hammer
+yellow hammer
+orange hammer
+pink hammer
+purple hammer
+brown hammer
+black hammer
+gray hammer
+white hammer
+red keys
+blue keys
+green keys
+yellow keys
+orange keys
+pink keys
+purple keys
+brown keys
+black keys
+gray keys
+white keys
+red king's crown
+blue king's crown
+green king's crown
+yellow king's crown
+orange king's crown
+pink king's crown
+purple king's crown
+brown king's crown
+black king's crown
+gray king's crown
+white king's crown
+red fire truck
+blue fire truck
+green fire truck
+yellow fire truck
+orange fire truck
+pink fire truck
+purple fire truck
+brown fire truck
+black fire truck
+gray fire truck
+white fire truck
+red ladder
+blue ladder
+green ladder
+yellow ladder
+orange ladder
+pink ladder
+purple ladder
+brown ladder
+black ladder
+gray ladder
+white ladder
+red hose
+blue hose
+green hose
+yellow hose
+orange hose
+pink hose
+purple hose
+brown hose
+black hose
+gray hose
+white hose
+red helmet
+blue helmet
+green helmet
+orange helmet
+pink helmet
+purple helmet
+brown helmet
+black helmet
+gray helmet
+white helmet
+red fire
+blue fire
+green fire
+yellow fire
+orange fire
+pink fire
+purple fire
+brown fire
+black fire
+gray fire
+white fire
+red closet
+blue closet
+green closet
+yellow closet
+orange closet
+pink closet
+purple closet
+brown closet
+black closet
+gray closet
+white closet
+red dress
+blue dress
+green dress
+yellow dress
+orange dress
+pink dress
+purple dress
+brown dress
+black dress
+gray dress
+white dress
+red drawing
+blue drawing
+green drawing
+yellow drawing
+orange drawing
+pink drawing
+purple drawing
+brown drawing
+black drawing
+gray drawing
+white drawing
+red medal
+blue medal
+green medal
+yellow medal
+orange medal
+pink medal
+purple medal
+brown medal
+black medal
+gray medal
+white medal
+red letter
+blue letter
+green letter
+yellow letter
+orange letter
+pink letter
+purple letter
+brown letter
+black letter
+gray letter
+white letter
+red sign
+blue sign
+green sign
+yellow sign
+orange sign
+pink sign
+purple sign
+brown sign
+black sign
+gray sign
+white sign

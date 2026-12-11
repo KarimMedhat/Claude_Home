@@ -3214,13 +3214,26 @@ async function sayDrillList(ws, rate){
 function say(text, rate=0.82, opts){
   if(text == null) return;
   text = String(text).replace(/_{2,}/g, ' blank ');   /* a blank is read as "blank", never as its answer */
-  if(window.__sayLog) window.__sayLog.push(text);
+  if(window.__sayLog && !(opts && opts.drill)) window.__sayLog.push(text);
   if(!S.sound) return;
   if(opts && opts.drill && /,/.test(text)) return void sayDrillList(String(text).split(',').map(x => x.trim()).filter(Boolean), rate);
   const vid = veFind(text);
   if(vid){ stopSpeech(); vePlay(vid).then(d => { if(d === 0){ if(isSentence(text, opts)) saySentenceFallback(text); else sayOld(text, rate); } }); return; }
-  if(isSentence(text, opts)) return saySentenceFallback(text);
+  if(isSentence(text, opts)){
+    /* feedback built from two sentences ("This is the nose. Find the eyes."): play each recorded sentence in turn */
+    const parts = (text.replace(/\b(St|Mr|Mrs|Ms|Dr)\. /g, '$1\u2024 ').match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim().replace(/\u2024/g, '.')).filter(Boolean), ids = parts.map(veFind);
+    if(parts.length > 1 && ids.every(Boolean)){ veSeq(ids).then(ok => { if(ok === false) saySentenceFallback(text); }); return; }
+    return saySentenceFallback(text);
+  }
   sayOld(text, rate);
+}
+async function veSeq(ids){
+  stopSpeech();
+  for(let i = 0; i < ids.length; i++){
+    const d = await vePlay(ids[i]); if(d === null) return null; if(!d) return i ? null : false;
+    const run = veRun; await new Promise(r => setTimeout(r, d * 1000 + 180)); if(run !== veRun) return null;
+  }
+  return true;
 }
 function sayOld(text, rate=0.82){
   if(!S.sound) return;
@@ -10207,7 +10220,7 @@ function examRun(ex, back){
       : wasPaid ? `<p class="muted">🪙 خدتي فلوس الامتحان ده قبل كده</p>` : `<p class="x-try">🪙 الامتحان ده عليه ${money(prize)} جنيه لما تجيبي ${pass}٪ أو أكتر. حاولي تاني!</p>`;
     if(pct >= 90){ meow(); }
     setTimeout(() => { veSup(graded ? veCat(pct) : 'done').then(ok => { if(!ok) say(pct >= 75 ? `Great job! You got ${score} out of ${graded}!` : `You got ${score} out of ${graded}. Let's practice more!`); }); }, 400);
-    const ansOf = it => it.tf ? `${it.q} → ${it.a === 0 ? 'True' : 'False'}` : it.t === 'c' ? it.q.replace('___', it.o[it.a]).replace(/\s*\([^)]*\)\s*$/, '') : it.t === 'b' ? it.w.join(' ') : it.fixed;
+    const ansOf = it => it.tf ? `${it.q} → ${it.a === 0 ? 'True' : 'False'}` : it.t === 'c' ? it.q.replace('___', it.o[it.a]).replace(/\s*\([^)]*\)\s*(?=[.?!]?$)/, '') : it.t === 'b' ? it.w.join(' ') : it.fixed;
     screenEl.innerHTML = `<section class="stage">
       <div class="result sticker">
         <span class="res-ic">${ic}</span>
@@ -12916,7 +12929,7 @@ sciTerms = navWrap(sciTerms, 'sciTerms');
 sciRunQs = navWrap(sciRunQs, 'sciRunQs');
 sciLab = navWrap(sciLab, 'sciLab');
 /* QA only (never on for Farha): with localStorage mishmish_qa_audio=true, window.__arAudit() lists every spoken part with no matching recording */
-if(store.get('qa_audio', false)){ window.__PASSAGES = PASSAGES; window.__WORDS = WORDS; window.__sayLog = []; window.__veFind = veFind; window.__isSentence = isSentence; window.__EN_DATA = {BOOK, STORIES, GRAMMAR, WRITING, PASSAGES, EXAMS, MEXAMS, MONKEY, POSTOFFICE, ALIFIRE, OLDLION, IDLE_LINES, TALK_CHIPS, PRAISE, FAM_RAW, SEC, FND, FND_W, CS, RAW, TOPICS}; }
+if(store.get('qa_audio', false)){ window.__PASSAGES = PASSAGES; window.__WORDS = WORDS; window.__sayLog = []; window.__veFind = veFind; window.__isSentence = isSentence; window.__EN_DATA = {BOOK, STORIES, GRAMMAR, WRITING, PASSAGES, EXAMS, MEXAMS, MONKEY, POSTOFFICE, ALIFIRE, OLDLION, IDLE_LINES, TALK_CHIPS, PRAISE, FAM_RAW, SEC, FND, FND_W, CS, RAW, TOPICS, COLORS, PARTS, ITEMS, ROOM_ITEMS, csScene, egItem, PLURAL, NO_ART, passageExam, lessonExam, PREPS}; }
 if(store.get('qa_audio', false)) window.__arAudit = async () => {
   await Promise.all([arIndex(), arHashLoad()]);
   const have = {}; Object.values(window.__VA_IDX || {}).forEach(c => Object.assign(have, c));

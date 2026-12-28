@@ -3,7 +3,7 @@
 const h = require('fs').readFileSync(__dirname + '/../../index.html', 'utf8');
 const s = h.slice(h.indexOf('/* ============ MATH: explaining the division'), h.indexOf('/* ---- drawing ---- */', h.indexOf('/* ============ MATH: explaining the division')));
 const X = t => `<bdi>${t}</bdi>`, ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), rand = a => a[Math.floor(Math.random() * a.length)];
-const mxF = n => n.toLocaleString('en-US'), mxE = t => t;
+const mxF = n => n.toLocaleString('en-US'), mxE = t => t, MV = {};
 eval(s + ';globalThis.T = {dvEngine, dvMake, DV_BOOK};');
 let bad = 0;
 const run = (alg, n, d) => { const E = T.dvEngine(alg, n, d); let k = 0, A;

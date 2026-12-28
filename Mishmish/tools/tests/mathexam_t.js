@@ -17,7 +17,7 @@ for(let r = 0; r < 300; r++) for(const u of [1, 2, 3, 4, 5, 6, 7, 8]) for(const 
   if(q.t === 'pick' && !q.good.every(g => q.opts.includes(g))) log('PICK', id, '');
 });
 let papers = 0;
-for(let r = 0; r < 200; r++) for(const k of [['u', 1], ['u', 2], ['u', 3], ['u', 4], ['u', 5], ['u', 6], ['u', 7], ['u', 8], ['c', 5], ['f', 0]]){
+for(let r = 0; r < 200; r++) for(const k of [['u', 1], ['u', 2], ['u', 3], ['u', 4], ['u', 5], ['u', 6], ['u', 7], ['u', 8], ['c', 5], ['a', 7], ['b', 7], ['f', 0]]){
   const P = T.mxBuild(...k); let tot = 0;
   for(const q of P){
     let a;

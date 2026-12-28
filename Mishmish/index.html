@@ -1550,6 +1550,11 @@ button.earn-card:hover{transform:translate(-2px,-2px)}
 .mx-uh span{font-size:30px;grid-row:span 2}.mx-uh b{font-size:19px}.mx-uh small{font-size:14px;color:var(--ink-soft);font-weight:700}
 .mx-go{display:flex;justify-content:space-between;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:14px;background:#EEE3FF;color:var(--ink);padding:8px 12px;font-weight:800;font-size:16px;box-shadow:2px 3px 0 var(--ink)}
 .mx-go.alt{background:#DCEBFF}
+.mx-now{padding:14px;display:grid;gap:9px;margin-bottom:14px;background:#E6F7EC}
+.mx-go > span{text-align:start}.mx-go small{display:block;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.mx-go.hot{background:#FFD9B8}
+.mx-chg{justify-self:start;background:none;border:0;color:var(--ink-soft);font-weight:800;font-size:15px;text-decoration:underline;padding:4px 2px;cursor:pointer}
+.mx-pickU{display:grid;gap:8px;margin-top:10px}.mx-pickU .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:start}.mx-pickU small{font-size:13px;font-weight:600}
 .mx-go:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--ink)}
 .mx-best{font-size:14px;font-weight:800;background:#FFFFFF;border:2px solid var(--ink);border-radius:99px;padding:0 8px;white-space:nowrap}
 .mx-best.none{opacity:.7;font-weight:700}.mx-best.ok{background:#FFF0BF}.mx-best.top{background:#C8F0D5}
@@ -6083,7 +6088,7 @@ MXQ[6] = {
       return {t: 'pick', q: `اختاري مضاعفات العدد ${X(k)} الأقل من ${X(lim)} بخلاف الصفر`, opts: mxUniq([...M, ...shuffle(Array.from({length: lim - 1}, (_, i) => i + 1).filter(x => x % k)).slice(0, Math.max(3, 12 - M.length))]).sort((x, y) => x - y), good: M, ex: `${mxL(M)}`}; }
   ]
 };
-MXQ[7] = {
+const MX7 = {
   mc: [
     () => { const a = ri(3, 9), t = ri(1, 9) * 10, u = ri(1, 9);
       return mxMC(`${mxE(`${a} * ${t + u} = (${a} * ……) + (${a} * ${u})`)}`, t, [u, t + u, a], `خاصية التوزيع: نكسر ${X(t + u)} لـ ${X(`${t} + ${u}`)}.`); },
@@ -6126,6 +6131,82 @@ MXQ[7] = {
       return mxNum(`أوجد ناتج: ${mxE(`${a} * ${b} = ……`)}`, a * b, `${X(`${a} × ${b / 10} = ${a * b / 10}`)} ونحط صفر: ${mxN(a * b)}.`); }
   ]
 };
+/* unit 7 in its two parts, like the book: concept 1 = multiplication (lessons 1-5), concept 2 = division (lessons 6-11) */
+const mxDigPerm = n => { const s = String(n); return [s[2] + s[1] + s[0], s[1] + s[0] + s[2], s[0] + s[2] + s[1]].map(Number).filter(v => v !== n && v >= 100); };
+MXQ['7m'] = {
+  mc: [0, 1, 4, 5, 6, 7].map(i => MX7.mc[i]).concat([
+    () => { const h = ri(1, 9), t = ri(1, 9), u = ri(1, 9), d = ri(3, 9), n = h * 100 + t * 10 + u;
+      return mxMC(`${mxE(`…… * ${d} = (${h * 100} * ${d}) + (${t * 10} * ${d}) + (${u} * ${d})`)}`, n, mxDigPerm(n), `نجمع الأجزاء: ${X(`${h * 100} + ${t * 10} + ${u} = ${n}`)}.`); },
+    () => { const n = ri(312, 899), d = ri(3, 9), H = Math.floor(n / 100) * 100;
+      return mxMC(`تقدير حاصل ضرب ${mxE(`${n} * ${d}`)} باستخدام التقدير من أول رقم جهة اليسار هو ……`, H * d, [H * d / 10, (H + 100) * d, (H + 100) * d / 10], `نخلي ${X(n)} تقريبًا ${X(H)}، و${X(`${H} × ${d} = ${mxF(H * d)}`)}.`); },
+    () => { const n = ri(212, 489), d = ri(3, 9), h = Math.floor(n / 100) * 100, r = n - h;
+      return mxMC(`${mxE(`${d} * ${n} = ……`)}`, n * d, [n * d + 100, n * d - 10, n * d + d], `${X(`${d} × ${h} = ${mxF(d * h)}`)} و ${X(`${d} × ${r} = ${d * r}`)}، والمجموع ${mxN(n * d)}.`); }
+  ]),
+  wr: [0, 1, 3, 4, 7].map(i => MX7.wr[i]).concat([
+    () => { let a; do a = ri(21, 98); while(a % 10 === 0); const d = ri(3, 9), R = Math.round(a / 10) * 10;
+      return mxNum(`قدّر حاصل ضرب ${mxE(`${a} * ${d}`)} (باستخدام التقريب لأقرب عشرة)`, R * d, `${X(a)} لأقرب عشرة = ${X(R)}، و${X(`${R} × ${d} = ${R * d}`)}.`); },
+    () => { const a = ri(112, 399), b = ri(2, 9), c = ri(112, 299), e = ri(2, 9);
+      return {t: 'multi', q: 'أوجد ناتج ما يأتي:', parts: [{l: X(`${a} × ${b}`), a: a * b}, {l: X(`${c} × ${e}`), a: c * e}], ex: `${X(`${a} × ${b} = ${mxF(a * b)}`)}، و ${X(`${c} × ${e} = ${mxF(c * e)}`)}.`}; },
+    () => { const k = ri(2, 9) * 10, w = ri(11, 19), who = rand(['عاصم', 'كريم', 'عمر']);
+      return mxNum(`يجري ${who} ${X(k)} كيلومترًا أسبوعيًا، فكم كيلومترًا يجري في ${X(w)} أسبوعًا؟`, k * w, `${X(`${k} × ${w} = ${mxF(k * w)}`)} كيلومتر.`); },
+    () => { const h = ri(11, 15), k = ri(3, 9);
+      return mxNum(`يعمل عامل في المتوسط ${X(h)} ساعة يوميًا. ما عدد الساعات التي يعملها في ${X(k)} أيام؟`, h * k, `${X(`${h} × ${k} = ${h * k}`)} ساعة.`); },
+    () => { const p = ri(3, 9), z = rand([10, 100, 1000]);
+      return mxNum(`إذا كان ثمن القلم الواحد ${X(p)} جنيهات، فما ثمن ${X(z)} ${cw(z, 'أقلام', 'قلم')} من نفس النوع؟`, p * z, `${X(`${p} × ${mxF(z)} = ${mxF(p * z)}`)} جنيه (نحط ${z === 10 ? 'صفر' : z === 100 ? 'صفرين' : 'تلات أصفار'} جنب ${X(p)}).`); }
+  ])
+};
+MXQ['7d'] = {
+  mc: [2, 3, 8].map(i => MX7.mc[i]).concat([
+    () => { const d = ri(3, 9), q = ri(3, 9);
+      return mxMC(`${mxE(`${d * q} / ${d} = ……`)}`, q, [d, q + 1, q - 1], `${X(`${d} × ${q} = ${d * q}`)}، يبقى ${X(`${d * q} ÷ ${d} = ${q}`)}.`); },
+    () => { const q = ri(12, 99), d = rand([3, 4, 5, 6, 7, 8, 9, 10]), n = q * d, w = rand(['خارج القسمة', 'المقسوم عليه']), r = w === 'خارج القسمة' ? q : d;
+      return mxMC(`إذا كان ${mxE(`${mxF(n)} / ${d} = ${q}`)}، فإن ${w} هو ……`, r, [n, q, d, q + d].filter(x => x !== r), `في ${mxE(`${mxF(n)} / ${d} = ${q}`)}: المقسوم ${mxN(n)}، والمقسوم عليه ${X(d)}، وخارج القسمة ${X(q)}.`); },
+    () => { const d = ri(2, 9), t = ri(2, 9);
+      return mxMC(`${mxE(`${d * t * 10} / ${d} = ……`)}`, t * 10, [t, t * 100, d * 10].filter(x => x !== t * 10), `${X(`${d * t} ÷ ${d} = ${t}`)}، يبقى ${X(`${d * t * 10} ÷ ${d} = ${t * 10}`)}.`); },
+    () => { const d = ri(2, 9), q = rand([ri(101, 109), ri(111, 199)]), n = d * q, h = Math.floor(q / 100) * 100, r = q - h;
+      return mxMC(`${mxE(`${mxF(n)} / ${d} = ……`)}`, q, [q + 10, q + 1, Math.floor(q / 10)], `نكسر ${mxN(n)}: ${X(`${h * d} ÷ ${d} = ${h}`)} و ${X(`${r * d} ÷ ${d} = ${r}`)}، يبقى ${X(`${h} + ${r} = ${q}`)}.`); },
+    () => { const d = ri(3, 9); let q; do q = ri(21, 99); while(q % 10 === 0); const r = ri(0, d - 1), n = d * q + r, T = Math.floor(q / 10) * 10;
+      const pr = (a, b) => `${X(a)} و ${X(b)}`;
+      return mxMC(`عند قسمة ${X(n)} على ${X(d)} سيكون خارج القسمة بين …… و ……`, pr(T, T + 10), [pr(T + 10, T + 20), T > 10 ? pr(T - 10, T) : pr(T + 20, T + 30), pr(T * 10, T * 10 + 100)],
+        `${X(`${d} × ${T} = ${d * T}`)} و ${X(`${d} × ${T + 10} = ${d * (T + 10)}`)}، و${X(n)} بينهم.`); },
+    () => { const a = ri(2, 9), b = ri(2, 9), z = rand([10, 100]);
+      return mxMC(`إذا كان ${mxE(`${a * b} / ${a} = ${b}`)}، فإن ${mxE(`${mxF(a * b * z)} / ${a} = ……`)}`, b * z, [b, b * z * 10, a * z].filter(x => x !== b * z), `نفس النمط: نحط ${z === 10 ? 'صفر' : 'صفرين'} جنب ${X(b)}، يبقى ${mxN(b * z)}.`); },
+    () => { const d = ri(3, 9), q = ri(13, 79), n = d * q;
+      return mxMC(`للتحقق من صحة ناتج ${mxE(`${n} / ${d} = ${q}`)} نحسب ……`, mxE(`${q} * ${d}`), [mxE(`${q} + ${d}`), mxE(`${n} * ${d}`), mxE(`${n} - ${q}`)], `القسمة عكس الضرب: ${mxE(`${q} * ${d} = ${n}`)}، يبقى الناتج صح.`); },
+    () => { const d = ri(3, 9);
+      return mxMC(`أكبر باقٍ ممكن عند القسمة على ${X(d)} هو ……`, d - 1, [d, d + 1, 1].filter(x => x !== d - 1), `الباقي لازم يكون أصغر من المقسوم عليه، فأكبر باقٍ ${X(d - 1)}.`); },
+    () => { const d = ri(3, 9), q = ri(12, 60), n = d * q;
+      return mxMC(`${mxE(`${n} / …… = ${q}`)}`, d, [q, n, d + 1].filter(x => x !== d), `${X(`${q} × ${d} = ${n}`)}، يبقى ${mxE(`${n} / ${d} = ${q}`)}.`); }
+  ]),
+  wr: [2, 5, 6].map(i => MX7.wr[i]).concat([
+    () => { const h = ri(1, 2), t = ri(1, 9), u = ri(1, 9), d = ri(2, 6), q = h * 100 + t * 10 + u, n = q * d;
+      return {t: 'multi', q: `استخدم نموذج مساحة المستطيل لإيجاد ناتج: ${mxE(`${mxF(n)} / ${d}`)}`,
+        parts: [{l: X(`${h * 100 * d} ÷ ${d}`), a: h * 100}, {l: X(`${t * 10 * d} ÷ ${d}`), a: t * 10}, {l: X(`${u * d} ÷ ${d}`), a: u}, {l: 'الناتج', a: q}],
+        ex: `نكسر ${mxN(n)} لـ ${X(`${h * 100 * d} + ${t * 10 * d} + ${u * d}`)}، ونقسم كل جزء على ${X(d)}: ${X(`${h * 100} + ${t * 10} + ${u} = ${q}`)}.`}; },
+    () => { const d1 = ri(2, 9), t1 = ri(2, 9), d2 = ri(2, 9), t2 = ri(2, 9);
+      return {t: 'multi', q: 'أوجد ناتج كل مما يأتي:', parts: [{l: X(`${d1 * t1 * 10} ÷ ${d1}`), a: t1 * 10}, {l: X(`${d2 * t2 * 10} ÷ ${d2}`), a: t2 * 10}],
+        ex: `${X(`${d1 * t1} ÷ ${d1} = ${t1}`)} ونحط صفر: ${X(t1 * 10)}. و ${X(`${d2 * t2} ÷ ${d2} = ${t2}`)} ونحط صفر: ${X(t2 * 10)}.`}; },
+    () => { const d = ri(3, 6), q = ri(102, 249), n = d * q, who = rand(['سمر', 'منى', 'هدى']);
+      return mxNum(`وزعت ${who} ${mxN(n)} جنيهًا على ${X(d)} أبناء لها بالتساوي. فكم جنيهًا نصيب كل ابن؟`, q, `${X(`${mxF(n)} ÷ ${d} = ${q}`)} جنيه.`); },
+    () => { const d = ri(4, 9), q = ri(2, 9) * 10, n = d * q, who = rand(['أحمد', 'عمر', 'يوسف']);
+      return mxNum(`أراد ${who} توزيع ${X(n)} كتابًا بالتساوي على ${X(d)} صناديق. فكم كتابًا في كل صندوق؟`, q, `${X(`${n} ÷ ${d} = ${q}`)} كتاب.`); },
+    () => { const d = ri(3, 9), q = ri(101, 189), n = d * q;
+      return mxNum(`زرع محمود ${mxN(n)} شجرة في ${X(d)} صفوف بالتساوي. فكم شجرة في كل صف؟`, q, `${X(`${mxF(n)} ÷ ${d} = ${q}`)} شجرة.`); },
+    () => { const d = ri(3, 9), q = ri(12, 99), n = d * q;
+      return mxNum(`أوجد العدد الذي إذا ضُرب في ${X(d)} كان الناتج ${mxN(n)}`, q, `${X(`${n} ÷ ${d} = ${q}`)}، والتحقق: ${X(`${q} × ${d} = ${n}`)}.`); },
+    () => { const d = ri(3, 9), q = ri(25, 48), n = d * q;
+      return mxNum(`قامت الإدارة بتوزيع ${mxN(n)} تلميذًا على ${X(d)} فصول بالتساوي. فكم تلميذًا في كل فصل؟`, q, `${X(`${n} ÷ ${d} = ${q}`)} تلميذ.`); },
+    () => { const d = ri(4, 9); let n; do n = ri(30, 95); while(n % d === 0); const q = Math.floor(n / d), r = n % d;
+      return mxNum(`لدى مخبز ${X(n)} قطعة كعك، ويوضع في كل علبة ${X(d)} قطع. ما أقل عدد من العلب يكفي لكل القطع؟`, q + 1, `${X(`${n} ÷ ${d} = ${q}`)} والباقي ${X(r)}، والقطع الباقية محتاجة علبة كمان: ${X(`${q} + 1 = ${q + 1}`)} ${cw(q + 1, 'علب', 'علبة')}.`); },
+    () => { const d = ri(3, 9), q = ri(105, 199), r = ri(1, d - 1), n = d * q + r;
+      return {t: 'multi', q: `أوجد خارج القسمة والباقي: ${mxE(`${mxF(n)} / ${d}`)}`, parts: [{l: 'خارج القسمة', a: q}, {l: 'الباقي', a: r}], ex: `${X(`${d} × ${q} = ${mxF(d * q)}`)}، والباقي ${X(`${mxF(n)} − ${mxF(d * q)} = ${r}`)}.`}; },
+    () => { const d = ri(3, 8); let n; do n = ri(25, 70); while(n % d === 0);
+      return mxNum(`وزع بائع ${X(n)} برتقالة على ${X(d)} أكياس بالتساوي. فكم برتقالة تتبقى معه؟`, n % d, `${X(`${d} × ${Math.floor(n / d)} = ${d * Math.floor(n / d)}`)}، والباقي ${X(`${n} − ${d * Math.floor(n / d)} = ${n % d}`)} برتقالة.`); }
+  ])
+};
+MXQ[7] = {mc: [...MXQ['7m'].mc, ...MXQ['7d'].mc], wr: [...MXQ['7m'].wr, ...MXQ['7d'].wr]};
+/* a unit's two concept tests (the book has them for every unit; we have the question pools for unit 7) */
+const MX_CONCEPT = {7: {a: {t: 'المفهوم الأول: الضرب', s: 'الضرب في عدد مكون من رقم أو رقمين', p: '7m'}, b: {t: 'المفهوم الثاني: القسمة', s: 'القسمة على عدد مكون من رقم واحد', p: '7d'}}};
 MXQ[8] = {
   mc: [
     () => { const t = rand(['a-b+c', 'a+b-c', 'a-b+c/d', 'a+b*c', 'a*b+c', 'a-b*c', 'a+b/c']), e = mxExpr(t), ops = e.s.match(/[-+*/]/g), first = ops.find(o => o === '*' || o === '/') || ops[0];
@@ -6168,7 +6249,7 @@ MXQ[8] = {
 
 /* ---- building a paper: 9 + 7 questions from one unit, or a mix ---- */
 function mxBuild(kind, n){
-  const units = kind === 'u' ? [n] : kind === 'c' ? Array.from({length: n}, (_, i) => i + 1) : [1, 2, 3, 4, 5, 6, 7, 8];
+  const units = kind === 'a' || kind === 'b' ? [MX_CONCEPT[n][kind].p] : kind === 'u' ? [n] : kind === 'c' ? Array.from({length: n}, (_, i) => i + 1) : [1, 2, 3, 4, 5, 6, 7, 8];
   const draw = (sec, k) => {
     const bag = shuffle(units.flatMap(u => MXQ[u][sec].map((f, i) => ({f, u, key: u + sec + i}))));
     /* in a mix, take round-robin so each unit appears */
@@ -6179,20 +6260,29 @@ function mxBuild(kind, n){
     return out.map(b => { for(let t = 0; t < 6; t++){ try{ const q = b.f(); if(q && (q.t !== 'mc' || q.opts.length >= 2)) return {...q, u: b.u}; }catch(e){} } return null; }).filter(Boolean);
   };
   const A = draw('mc', 9).map(q => ({...q, mk: 1, sec: 1})), B = draw('wr', 7).map(q => ({...q, mk: 3, sec: 2}));
-  if(kind !== 'u'){ A.sort((x, y) => x.u - y.u); B.sort((x, y) => x.u - y.u); }
+  if(kind === 'c' || kind === 'f'){ A.sort((x, y) => x.u - y.u); B.sort((x, y) => x.u - y.u); }
   return [...A, ...B];
 }
 const mxKey = (kind, n) => kind === 'f' ? 'f' : kind + n;
-const mxTitle = (kind, n) => kind === 'f' ? 'امتحان آخر الترم (شامل)' : kind === 'u' ? `اختبار الوحدة ${MX_ORD[n]}` : `اختبار حتى الوحدة ${MX_ORD[n]}`;
+const mxTitle = (kind, n) => kind === 'f' ? 'امتحان آخر الترم (شامل)' : kind === 'a' || kind === 'b' ? `اختبار ${MX_CONCEPT[n][kind].t}` : kind === 'u' ? `اختبار الوحدة ${MX_ORD[n]}` : `اختبار حتى الوحدة ${MX_ORD[n]}`;
 const mxBest = key => +((MS().ex || {})[key]) || 0, mxSat = key => (MS().ex || {})[key] != null;
 
 /* ---- the hub ---- */
+const mxNow = () => { const v = +((MS().ex || {}).now); return v >= 1 && v <= 8 ? v : 7; };
 function mExHub(){
   setTop(true); mNew(); curWorld = 'math';
+  const now = mxNow(), NU = MX_UNITS.find(U => U.n === now), C = MX_CONCEPT[now];
   const tag = key => { const b = mxBest(key); return mxSat(key) ? `<span class="mx-best ${b >= 27 ? 'top' : b >= 20 ? 'ok' : ''}">${b} / 30</span>` : '<span class="mx-best none">لسه</span>'; };
   screenEl.innerHTML = `<section class="mw mx-hub">
     <h2 class="m-title">📝 امتحانات الأضواء</h2>
     <p class="m-secret">كل امتحان زي اختبارات كتاب الأضواء بالظبط: من ${X(30)} درجة. <b>أولاً</b> اختاري الإجابة الصحيحة (${X(9)} درجات)، و<b>ثانياً</b> أجيبي عن الأسئلة (${X(21)} درجة). ولما تخلّصي وتسلّمي الورقة، مشمش هتصحح وتوريكي الحل الصح لكل غلطة. وكل مرة الأرقام بتتغير، فتقدري تمتحني تاني وتاني ✏️</p>
+    <div class="mx-now sticker">
+      <p class="mx-uh"><span aria-hidden="true">📌</span> <b>بتذاكري دلوقتي: الوحدة ${MX_ORD[now]}</b><small>${NU.t}</small></p>
+      ${C ? ['b', 'a'].map(k => `<button class="mx-go${k === 'b' ? ' hot' : ''}" data-mx="${k}${now}"><span>اختبار ${C[k].t}<small>${C[k].s}</small></span>${tag(k + now)}</button>`).join('') : ''}
+      <button class="mx-go" data-mx="u${now}"><span>اختبار الوحدة ${MX_ORD[now]} كاملة</span>${tag('u' + now)}</button>
+      ${now > 1 ? `<button class="mx-go alt" data-mx="c${now}"><span>حتى الوحدة ${MX_ORD[now]}</span>${tag('c' + now)}</button>` : ''}
+      <button class="mx-chg" id="mxChg">غيّري الوحدة</button>
+    </div>
     <button class="mx-final sticker" data-mx="f"><span class="mx-fico" aria-hidden="true">🏆</span><span><b>امتحان آخر الترم (شامل)</b><small>زي امتحانات المحافظات: أسئلة من الـ${X(8)} وحدات كلهم</small></span>${tag('f')}</button>
     <h3 class="sec-title">امتحانات الوحدات</h3>
     <div class="mx-units">${MX_UNITS.map(U => `<div class="mx-unit sticker">
@@ -6202,6 +6292,10 @@ function mExHub(){
     </div>`).join('')}</div>
   </section>`;
   screenEl.querySelectorAll('[data-mx]').forEach(b => b.onclick = () => { const k = b.dataset.mx; mExam(k[0], +k.slice(1) || 0); });
+  $('#mxChg').onclick = () => {
+    const m = modal(`<div class="mw mw-m"><h3>بتذاكري أنهي وحدة دلوقتي؟</h3><div class="mx-pickU">${MX_UNITS.map(U => `<button class="btn${U.n === now ? ' primary' : ''}" data-nu="${U.n}">${U.ico} الوحدة ${MX_ORD[U.n]}<small>${U.t}</small></button>`).join('')}</div></div>`);
+    m.querySelectorAll('[data-nu]').forEach(b => b.onclick = () => { const M = MS(); M.ex.now = +b.dataset.nu; mSave(); m.remove(); mExHub(); });
+  };
 }
 
 /* ---- sitting the exam ---- */

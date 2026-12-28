@@ -2,7 +2,7 @@
    answers every question correctly and expects 30/30; also checks every question maker gives sane questions. */
 const fs = require('fs');
 const h = fs.readFileSync(__dirname + '/../../index.html', 'utf8');
-const s = h.slice(h.indexOf('/* ============ MATH EXAMS: Al-Adwaa Math'), h.indexOf('/* ============ SCIENCE WORLD (Arabic)'));
+const s = h.slice(h.indexOf('/* ============ MATH EXAMS: Al-Adwaa Math'), h.indexOf('/* ============ MATH: explaining the division'));
 const X = t => `<bdi class="mx">${t}</bdi>`, ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), rand = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const MS = () => ({ex: {}}), isObj = x => x && typeof x === 'object';

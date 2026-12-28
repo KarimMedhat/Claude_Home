@@ -950,7 +950,7 @@ button.earn-card:hover{transform:translate(-2px,-2px)}
 .world-head p{margin:4px 0 0}
 @media (max-width:760px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.world .w-ico{font-size:42px}}
 .bank-sync{font-size:13px;font-weight:700;color:var(--ink-soft)}
-.bank-sync.ok{color:#1E8E4E}
+.bank-sync.ok{color:#1E8E4E}.bank-sync.ro{color:#B4441E;font-weight:700}
 .bank-win{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:12px 18px;background:#FFF1C7;font-size:19px;margin:0}
 @media (max-width:760px){
   .bank-head{grid-template-columns:1fr;justify-items:center;text-align:center}
@@ -2850,6 +2850,10 @@ const save = k => { store.set(k, S[k]); progStamp(k); };
 const PROG_KEYS = ['starLedger','owned','equip','gallery','tricky','mish','room','treats','pet','day','name','readWords','famDone','storyDone','wl','gDone','vDone','writings','exams','pDone','wDone','sci','spellOk','gymExt','fnd','fndHard','catProf','pets','math','sxToday'];
 const PROG_META = Object.assign({ts:{}, resetTs:0, joined:false}, store.get('sync_meta', {}));
 let progDoc = null, progTimer = null, progWriting = false, progDirty = false, progState = 'wait';
+/* read-only: this account can see the shared copy but the server refuses its writes (e.g. an account from outside the owner's
+   organization while the artifact is also shared by a public link). Its play stays on this phone and joins the shared copy
+   at the first write that goes through, after the account is given edit access. */
+let progRO = false;
 function progStamp(k){ if(PROG_KEYS.includes(k)){ PROG_META.ts[k] = Date.now(); store.set('sync_meta', PROG_META); progSchedule(); } }
 function progSchedule(){ clearTimeout(progTimer); progTimer = setTimeout(progPush, 1500); }
 const progBody = () => { const data = {}; PROG_KEYS.forEach(k => { if(S[k] !== undefined) data[k] = S[k]; }); return JSON.parse(JSON.stringify({data, ts:PROG_META.ts, resetTs:PROG_META.resetTs})); };
@@ -2863,7 +2867,8 @@ async function progPush(){
   try{
     try{ const snap = await progDoc.get(); if(snap && snap.exists){ const r = progApply(thaw(snap.data())); if(r.changed) liveRefresh(); } }catch(e){}
     await progDoc.set(progBody()); progState = 'ok'; progPaint();
-  }catch(e){ if(e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')){ progDoc = null; progState = 'local'; progPaint(); } }
+  }catch(e){ if(e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')){ progDoc = null; progRO = e.code === 'invalid_argument'; progState = progRO ? 'ro' : 'local'; progPaint();
+    if(progRO && !progPush.told){ progPush.told = true; try{ toast('⚠️ الموبايل ده مش بيبعت نجوم فرحة للموبايلات التانية. التفاصيل في «ركن الأهل»'); }catch(x){} } } }
   finally{ progWriting = false; if(progDirty){ progDirty = false; progPush(); } }
 }
 /* something changed on the other phone: redraw the page she is on if it is a menu or a map (never in the middle of a lesson, game or exam) */
@@ -2879,7 +2884,9 @@ function liveRefresh(){
 }
 function progPaint(){
   const el = $('#progSync'); if(!el) return;
-  el.textContent = progState === 'ok' ? '☁️ اللعبة كلها محفوظة على كل الأجهزة' : progState === 'wait' ? '☁️ بنوصل اللعبة بكل الأجهزة...' : '📱 اللعبة محفوظة على الجهاز ده بس دلوقتي';
+  el.textContent = progState === 'ok' ? '☁️ اللعبة كلها محفوظة على كل الأجهزة' : progState === 'wait' ? '☁️ بنوصل اللعبة بكل الأجهزة...'
+    : progState === 'ro' ? '⚠️ الحساب اللي فاتح اللعبة هنا بيشوف تقدّم فرحة بس، ومش مسموح له يحفظ عليه. اللي فرحة بتكسبه هنا محفوظ على الموبايل ده، وهيتجمع مع الباقي أول ما صاحب اللعبة يدي الحساب ده صلاحية Editor ويقفل المشاركة باللينك العام.'
+    : '📱 اللعبة محفوظة على الجهاز ده بس دلوقتي';
   el.className = 'bank-sync ' + progState;
 }
 /* Data from the shared store arrives frozen (read-only). Everything the game keeps must be its own editable copy,
@@ -2991,7 +2998,7 @@ function progBackups(){
     if(snap.metadata && (snap.metadata.fromCache || snap.metadata.hasPendingWrites)) return;
     clearTimeout(timer);
     const {changed, push} = progApply(snap.exists ? thaw(snap.data()) : null);
-    progState = 'ok'; progPaint();
+    progState = progRO ? 'ro' : 'ok'; progPaint();
     if(push) progPush();
     if(changed) liveRefresh();           /* menus and maps redraw at once; a lesson, game or exam is never interrupted */
   }, () => { clearTimeout(timer); progDoc = null; progState = 'local'; progPaint(); });

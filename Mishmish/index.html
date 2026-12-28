@@ -1545,8 +1545,7 @@ button.earn-card:hover{transform:translate(-2px,-2px)}
 .mx-opts.dz-col{grid-template-columns:1fr}
 .mx-opts.dz-col .mx-opt{text-align:start;font-size:17px;font-weight:700;padding:10px 12px}
 .mx-opts.dz-tf{grid-template-columns:1fr 1fr}
-.dz-ls{margin-top:2px}.dz-ls summary{cursor:pointer;font-weight:800;color:var(--ink-soft);padding:4px 2px}
-.dz-ls .mx-go{margin-top:8px}
+.dz-lh{margin:4px 2px 0;font-weight:800;color:var(--ink-soft);font-size:15px}
 .m-d4{background:#FFF0D9}
 .dv-words{padding:14px;display:grid;gap:8px;margin-bottom:12px;background:#FFF8E6}
 .dv-words p{margin:0}
@@ -5749,7 +5748,7 @@ function mScale(){
    The answers that the book wants written (explain, define, relation) are offered as choices, so the game can mark them.
    The bank below is written from the book's lesson summaries and its exam questions (SB, grouped by unit and lesson);
    options are shuffled when a paper is made, the right one is always written first in the bank.
-   Progress: S.soc (synced) = {ex: {key: best mark out of 15}, now: the unit she is studying}. */
+   Progress: S.soc (synced) = {ex: {key: best mark out of 15}}. */
 const SOC_UNITS = [
   {n: 1, t: 'اتجاهاتنا ترسم خطواتنا', ico: '🧭', ls: ['الأماكن والاتجاهات من حولنا', 'الخريطة في حياتنا', 'تطور الخريطة', 'مصادر جمع المعلومات']},
   {n: 2, t: 'مدينتنا وحياتنا اليومية', ico: '🏙️', ls: ['كيف تبدو مدينتنا؟', 'تطور مدينتنا', 'الأماكن الخدمية في مدينتنا', 'مدينتنا في المستقبل', 'أين تقع محافظتي؟']},
@@ -6561,13 +6560,12 @@ const dzTitle = key => key === 'f' ? 'امتحان آخر الترم (شامل)'
   : `اختبار الدرس ${SOC_LORD[+key[2]]}: ${SOC_UNITS[+key[1] - 1].ls[+key[2] - 1]}`;
 const DZS = () => { if(!isObj(S.soc)) S.soc = {}; if(!isObj(S.soc.ex)) S.soc.ex = {}; return S.soc; };
 const dzSave = () => save('soc');
-const dzNow = () => { const v = +DZS().now; return v >= 1 && v <= 3 ? v : 3; };
 const dzAlive = t => t === mTok && !!$('.dz');
 
 /* ---- the world ---- */
 function socialWorld(keep){
   setTop(true, keep === true); const tok = mNew(); curWorld = 'soc';
-  const X5 = DZS(), now = dzNow(), NU = SOC_UNITS[now - 1];
+  const X5 = DZS();
   const tag = key => X5.ex[key] != null ? `<span class="mx-best ${X5.ex[key] >= 14 ? 'top' : X5.ex[key] >= 10 ? 'ok' : ''}">${X5.ex[key]} / 15</span>` : '<span class="mx-best none">لسه</span>';
   const done = Object.keys(X5.ex).length, total = SOC_UNITS.reduce((s, U) => s + U.ls.length, 0) + 3 + 2 + 1;
   const lessonBtns = U => U.ls.map((t, i) => `<button class="mx-go" data-dz="l${U.n}${i + 1}"><span>الدرس ${SOC_LORD[i + 1]}<small>${t}</small></span>${tag(`l${U.n}${i + 1}`)}</button>`).join('');
@@ -6576,14 +6574,7 @@ function socialWorld(keep){
       <div class="mh-cat">${catSVG(S.mish, lookNoBg())}<span class="m-hat" aria-hidden="true">🌍</span></div>
       <div class="mh-txt"><h2>عالم الدراسات</h2>
         <p>امتحانات زي اختبارات كتاب الأضواء بالظبط: كل امتحان من ١٥ درجة، ٣ أسئلة. ولما تسلّمي الورقة، مشمش هتصحح وتوريكي الإجابة الصح لكل غلطة.</p>
-        <small>${done ? `حليتي ${done} من ${total} امتحان` : 'ابدئي بالوحدة اللي بتذاكريها 👇'}</small></div>
-    </div>
-    <div class="mx-now sticker">
-      <p class="mx-uh"><span aria-hidden="true">📌</span> <b>بتذاكري دلوقتي: الوحدة ${SOC_ORD[now]}</b><small>${NU.t}</small></p>
-      <button class="mx-go hot" data-dz="u${now}"><span>اختبار الوحدة ${SOC_ORD[now]} كاملة</span>${tag('u' + now)}</button>
-      ${now > 1 ? `<button class="mx-go alt" data-dz="c${now}"><span>حتى الوحدة ${SOC_ORD[now]}</span>${tag('c' + now)}</button>` : ''}
-      ${lessonBtns(NU)}
-      <button class="mx-chg" id="dzChg">غيّري الوحدة</button>
+        <small>${done ? `حليتي ${done} من ${total} امتحان` : 'اختاري الامتحان اللي عايزاه 👇'}</small></div>
     </div>
     <button class="mx-final sticker" data-dz="f"><span class="mx-fico" aria-hidden="true">🏆</span><span><b>امتحان آخر الترم (شامل)</b><small>أسئلة من الوحدات التلاتة كلها</small></span>${tag('f')}</button>
     <h3 class="sec-title">كل الوحدات</h3>
@@ -6591,14 +6582,10 @@ function socialWorld(keep){
       <p class="mx-uh"><span aria-hidden="true">${U.ico}</span> <b>الوحدة ${SOC_ORD[U.n]}</b><small>${U.t}</small></p>
       <button class="mx-go" data-dz="u${U.n}"><span>اختبار الوحدة</span>${tag('u' + U.n)}</button>
       ${U.n > 1 ? `<button class="mx-go alt" data-dz="c${U.n}"><span>حتى الوحدة ${SOC_ORD[U.n]}</span>${tag('c' + U.n)}</button>` : ''}
-      <details class="dz-ls"><summary>اختبارات الدروس (${U.ls.length})</summary>${lessonBtns(U)}</details>
+      <p class="dz-lh">اختبارات الدروس</p>${lessonBtns(U)}
     </div>`).join('')}</div>
   </section>`;
   screenEl.querySelectorAll('[data-dz]').forEach(b => b.onclick = () => dzExam(b.dataset.dz));
-  $('#dzChg').onclick = () => {
-    const m = modal(`<div class="mw-m"><h3>بتذاكري أنهي وحدة دلوقتي؟</h3><div class="mx-pickU">${SOC_UNITS.map(U => `<button class="btn${U.n === now ? ' primary' : ''}" data-nu="${U.n}">${U.ico} الوحدة ${SOC_ORD[U.n]}<small>${U.t}</small></button>`).join('')}</div></div>`);
-    m.querySelectorAll('[data-nu]').forEach(b => b.onclick = () => { DZS().now = +b.dataset.nu; dzSave(); m.remove(); socialWorld(true); });
-  };
 }
 
 /* ---- taking a paper ---- */
